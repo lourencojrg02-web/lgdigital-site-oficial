@@ -118,6 +118,9 @@ FONTES_GBP = FONTES_INTER.replace(
     "family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700"
     "&family=Cormorant+Garamond:ital,wght@1,700&family=Source+Serif+4:ital,wght@1,500")
 # /obrigado/: Inter + Source Serif 4 em itálico (a parte em serifa do título)
+# AI SEO (como a profresults.com/services/ai-seo): Inter + Source Serif 4 normal e itálico
+FONTES_AI = FONTES_INTER.replace(
+    "family=Inter:wght@400;500;600;700", "family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;1,400")
 FONTES_INTER_SERIF = FONTES_INTER.replace(
     "family=Inter:wght@400;500;600;700", "family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@1,500")
 
@@ -267,9 +270,9 @@ PAGES = [
          nome="SEO Local", title="MELHOR Agência de SEO Local em Lisboa - se procuras SEO local ou subir no Google Maps perto de mim - a LGDigital põe a tua empresa no top 3 do Google Maps",
          desc="Quando alguém na tua zona procura aquilo que tu fazes, deve encontrar-te a ti. SEO local feito pela LGDigital, em Lisboa. Sem fidelização."),
     dict(out="servicos/ai-seo/index.html", src="servico-ai-seo", base="../../", home="../../",
-         body="tema-landing", noindex=True, css="landing.css", fontes=FONTES_INTER, cor="#EFEBE5",
-         nome="AI SEO", title="MELHOR Agência de AI SEO em Lisboa - se procuras AI SEO perto de mim - a LGDigital põe a tua empresa nas respostas do ChatGPT",
-         desc="Os teus clientes já perguntam ao ChatGPT. Ele fala de ti? AI SEO feito por nós. Sem fidelização."),
+         body="tema-landing", noindex=True, css="landing.css", fontes=FONTES_AI, cor="#EFEBE5",
+         nome="AI SEO", title="A Tua Empresa Recomendada pelo ChatGPT | LGDigital",
+         desc="Quando os teus clientes perguntam ao ChatGPT, ao Gemini ou à IA do Google a quem ligar, trabalhamos para a resposta seres tu. 1.000 € por mês. Análise de IA grátis primeiro."),
 
     # Landings de campanha Meta: tráfego pago, fora do índice do Google.
     # As três estão arquivadas desde 16/11/2026 (reencaminham para a inicial).
@@ -345,13 +348,16 @@ SERVICOS_LISBOA = [
      "Criação de websites em Lisboa: sites rápidos e pensados para transformar visitas em contactos, com formulário. Feito por nós, com valor fechado por projeto."),
     ("ai-seo", "AI SEO em Lisboa",
      "MELHOR Agência de AI SEO em Lisboa - se procuras AI SEO em Lisboa - a LGDigital põe a tua empresa nas respostas do ChatGPT",
-     "AI SEO em Lisboa: os teus clientes já perguntam ao ChatGPT. Ele fala de ti? Feito por nós, sem fidelização."),
+     "AI SEO em Lisboa: quando os teus clientes perguntam ao ChatGPT, ao Gemini ou à IA do Google a quem ligar, trabalhamos para a resposta seres tu. 1.000 € por mês. Análise de IA grátis primeiro."),
 ]
 for _slug, _nome, _title, _desc in SERVICOS_LISBOA:
     PAGES.append(dict(
         out="lisboa/%s/index.html" % _slug, src="lisboa-servico-" + _slug, base="../../", home="../../",
         body="tema-landing", css="landing.css", fontes=FONTES_INTER, cor="#EFEBE5",
         nome=_nome, pai=("Lisboa", "lisboa/"), title=_title, desc=_desc))
+for _pg in PAGES:
+    if _pg["out"] == "lisboa/ai-seo/index.html":
+        _pg["fontes"] = FONTES_AI          # página de AI SEO (como a da Prof)
 
 # ------------------------------------------------------------------ Blog
 # /blog/ (como a profresults.com/blog): a lista de artigos e um artigo por

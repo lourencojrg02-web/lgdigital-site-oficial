@@ -1,0 +1,207 @@
+<script>
+/* AI SEO: título com as IAs a rodar, Mês 1 / Mês 6, caixa do fim e formulário da análise grátis */
+(function () {
+  // webhook do Make que recebe as análises de IA grátis (o Lourenço manda o endereço)
+  var WEBHOOK_ANALISE_IA = '';
+  var calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1) título: "recomendada pelo ChatGPT / pelo Gemini / ..."
+  var rot = document.querySelector('.ai-rot');
+  if (rot && !calmo) {
+    var NOMES = ['pelo ChatGPT', 'pelo Gemini', 'pelo Perplexity', 'pela IA do Google', 'pelo Claude', 'pelo Copilot'];
+    var ni = 0, nc = NOMES[0].length, apagar = false;
+    (function escreve() {
+      var w = NOMES[ni];
+      if (apagar) { nc--; if (nc <= 0) { apagar = false; ni = (ni + 1) % NOMES.length; } }
+      else { nc++; if (nc >= w.length) { nc = w.length; rot.textContent = w; apagar = true; return setTimeout(escreve, 2200); } }
+      rot.textContent = NOMES[ni].slice(0, Math.max(nc, 0)) || ' ';
+      setTimeout(escreve, apagar ? 35 : 75);
+    })();
+  }
+
+  // 2) Mês 1 / Mês 6
+  var meses = document.querySelector('.ai-meses');
+  if (meses) {
+    [].forEach.call(meses.querySelectorAll('[data-ver-mes]'), function (b) {
+      b.addEventListener('click', function () {
+        meses.setAttribute('data-mes', b.getAttribute('data-ver-mes'));
+        [].forEach.call(meses.querySelectorAll('[data-ver-mes]'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      });
+    });
+  }
+
+  // 3) caixa do fim: exemplos a escrever-se sozinhos
+  var para = document.getElementById('ai-para');
+  if (para && !calmo) {
+    var EX = ['melhor canalizador em Lisboa', 'contabilista para a minha padaria no Porto', 'quem repara esquentadores depressa em Almada', 'dentista aberto até tarde em Braga'];
+    var ei = 0, ec = 0, edel = false;
+    (function ph() {
+      if (document.activeElement === para || para.value) { para.placeholder = EX[0]; return setTimeout(ph, 800); }
+      var w = EX[ei];
+      if (edel) { ec--; if (ec <= 0) { edel = false; ei = (ei + 1) % EX.length; } }
+      else { ec++; if (ec >= w.length) { edel = true; para.placeholder = w; return setTimeout(ph, 1800); } }
+      para.placeholder = EX[ei].slice(0, Math.max(ec, 0));
+      setTimeout(ph, edel ? 30 : 70);
+    })();
+  }
+
+  // 4) formulário da análise grátis (6 perguntas)
+  var dlg = document.getElementById('ai-dlg');
+  if (!dlg) return;
+  var ecra = dlg.querySelector('.ai-dlg-ecra');
+  var barra = dlg.querySelector('.ai-dlg-barra span');
+  var PASSOS = [
+    { id: 'recomendar', q: 'Quando alguém pergunta ao ChatGPT...', dica: 'Para o que é que te deve recomendar?', campo: { label: 'ex.: melhor canalizador em Lisboa' } },
+    { id: 'clientes', q: 'Onde estão os teus clientes?', campo: { label: 'Cidade ou zona' } },
+    { id: 'site', q: 'Qual é o teu site?', campo: { label: 'Site', inputmode: 'url', autocomplete: 'url' } },
+    { id: 'concorrente', q: 'Quem é que o ChatGPT recomenda agora?', dica: 'O nome de um concorrente, ou “não faço ideia”. As duas respostas servem.', campo: { label: 'Concorrente' } },
+    { id: 'orcamento', exclui: 'Não', opcoes: ['Sim', 'Não'], q: 'O AI SEO custa 1.000 € por mês. Isso funciona para ti?' },
+    { id: 'contacto', q: 'Para onde enviamos a tua análise?', campos: [
+      { id: 'nome', label: 'Nome', autocomplete: 'name', obrigatorio: true },
+      { id: 'empresa', label: 'Empresa', autocomplete: 'organization', obrigatorio: true },
+      { id: 'email', label: 'Email', type: 'email', autocomplete: 'email', obrigatorio: true },
+      { id: 'telefone', label: 'Telefone', type: 'tel', autocomplete: 'tel', opcional: true }
+    ] }
+  ];
+  var respostas = {}, i = 0, terminado = false;
+
+  function el(tag, attrs, txt) {
+    var e = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  function progresso(n) { barra.style.width = (n / PASSOS.length * 100) + '%'; }
+  function titulo(t) { var h = el('h3', { tabindex: '-1' }, t); ecra.appendChild(h); return h; }
+  function botaoVoltar(acoes) {
+    var b = el('button', { type: 'button', 'class': 'ai-dlg-voltar' }, '← Voltar');
+    b.addEventListener('click', function () { i--; mostra(true); });
+    acoes.appendChild(b);
+  }
+
+  function mostra(foco) {
+    var p = PASSOS[i];
+    progresso(i);
+    ecra.textContent = '';
+    ecra.appendChild(el('p', { 'class': 'ai-dlg-conta' }, 'Pergunta ' + (i + 1) + ' de ' + PASSOS.length));
+    var h = titulo(p.q);
+    if (p.dica) ecra.appendChild(el('p', { 'class': 'ai-dlg-dica' }, p.dica));
+    var erro = el('p', { 'class': 'ai-dlg-erro', role: 'alert' });
+    var acoes = el('div', { 'class': 'ai-dlg-acoes' });
+    var campos = [];
+    if (p.opcoes) {
+      var ops = el('div', { 'class': 'ai-dlg-ops' });
+      p.opcoes.forEach(function (o) {
+        var b = el('button', { type: 'button', 'class': 'ai-dlg-op', 'aria-pressed': String(respostas[p.id] === o) }, o);
+        b.addEventListener('click', function () { respostas[p.id] = o; avanca(p); });
+        ops.appendChild(b);
+      });
+      ecra.appendChild(ops);
+      if (i > 0) botaoVoltar(acoes);
+      ecra.appendChild(acoes);
+    } else {
+      var form = el('form', { 'class': 'ai-dlg-campos', novalidate: '' });
+      var defs = p.campos || [{ id: p.id, label: p.campo.label, inputmode: p.campo.inputmode, autocomplete: p.campo.autocomplete, obrigatorio: true, sozinho: true }];
+      defs.forEach(function (d) {
+        var lab = el('label', {}, d.sozinho ? '' : d.label);
+        if (d.opcional) lab.appendChild(el('small', {}, ' (opcional)'));
+        var inp = el('input', { name: d.id, maxlength: '200' });
+        inp.type = d.type || 'text';
+        if (d.sozinho) inp.setAttribute('placeholder', d.label);
+        if (d.sozinho) inp.setAttribute('aria-label', p.dica || p.q);
+        if (d.inputmode) inp.setAttribute('inputmode', d.inputmode);
+        if (d.autocomplete) inp.setAttribute('autocomplete', d.autocomplete);
+        inp.value = respostas[d.id] || '';
+        inp.dataset.obrigatorio = d.obrigatorio ? '1' : '';
+        lab.appendChild(inp);
+        form.appendChild(lab);
+        campos.push(inp);
+      });
+      var seg = el('button', { type: 'submit', 'class': 'lp-btn ai-btn' }, i === PASSOS.length - 1 ? 'Enviar' : 'Seguinte');
+      acoes.appendChild(seg);
+      if (i > 0) botaoVoltar(acoes);
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var mau = campos.filter(function (c) {
+          var v = c.value.trim();
+          return (c.dataset.obrigatorio && !v) || (c.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v));
+        })[0];
+        if (mau) {
+          erro.textContent = mau.type === 'email' && mau.value.trim() ? 'Esse email não parece estar certo.' : 'Preenche isto para continuar.';
+          mau.focus();
+          return;
+        }
+        campos.forEach(function (c) { respostas[c.name] = c.value.trim(); });
+        avanca(p);
+      });
+      form.appendChild(erro);
+      form.appendChild(acoes);
+      ecra.appendChild(form);
+    }
+    if (foco) (campos[0] || ecra.querySelector('.ai-dlg-op') || h).focus();
+  }
+
+  function avanca(p) {
+    if (p.exclui && respostas[p.id] === p.exclui) return naoServe();
+    i++;
+    if (i < PASSOS.length) return mostra(true);
+    terminado = true;
+    progresso(PASSOS.length);
+    ecra.textContent = '';
+    if (!WEBHOOK_ANALISE_IA) {
+      // ainda sem webhook: em vez de perder o contacto, manda marcar a chamada
+      titulo('Falta só um passo.').focus();
+      ecra.appendChild(el('p', {}, 'Marca uma chamada comigo e fazemos a análise juntos.'));
+      ecra.appendChild(el('a', { 'class': 'lp-btn ai-btn', href: 'https://cal.com/lourenco-gaspar-tmrt3u/30min', target: '_blank', rel: 'noopener' }, 'Marcar chamada'));
+      return;
+    }
+    envia('qualificado');
+    titulo('Recebido.').focus();
+    ecra.appendChild(el('p', {}, 'Estamos a perguntar às IAs sobre ti. A tua análise chega ao teu email em 2 dias úteis.'));
+    ecra.appendChild(el('p', {}, 'Falamos em breve, Lourenço'));
+  }
+
+  function naoServe() {
+    terminado = true;
+    progresso(PASSOS.length);
+    ecra.textContent = '';
+    titulo('Justo. Obrigado pela sinceridade.').focus();
+    ecra.appendChild(el('p', {}, 'Então, por agora, isto não é para ti. No blog escrevo sobre o que está a funcionar no Google, nos anúncios e na pesquisa com IA. É grátis.'));
+    var a = el('a', { 'class': 'lp-btn ai-btn', href: '{{base}}blog/' }, 'Ler o blog');
+    ecra.appendChild(a);
+    envia('nao-qualificado');               // só para o Lourenço ler; quem visita não perde nada
+  }
+
+  function envia(resultado) {
+    if (!WEBHOOK_ANALISE_IA) return;
+    var params = new URLSearchParams(location.search);
+    var dados = new URLSearchParams();
+    ['recomendar', 'clientes', 'site', 'concorrente', 'orcamento', 'nome', 'empresa', 'email', 'telefone']
+      .forEach(function (k) { dados.append(k, respostas[k] || ''); });
+    dados.append('resultado', resultado);
+    dados.append('tipo', 'analise-ia');
+    dados.append('origem', location.pathname.replace(/^\/|\/$/g, ''));
+    dados.append('pagina', location.href.split('#')[0]);
+    dados.append('data', new Date().toISOString());
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'].forEach(function (k) {
+      if (params.get(k)) dados.append(k, params.get(k));
+    });
+    try { fetch(WEBHOOK_ANALISE_IA, { method: 'POST', mode: 'no-cors', body: dados, keepalive: true }).catch(function () {}); } catch (e) {}
+  }
+
+  function abre(preenchido) {
+    if (!terminado) {
+      if (preenchido) { respostas.recomendar = preenchido; i = Math.max(i, 1); }
+      mostra(false);
+    }
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    setTimeout(function () { var f = ecra.querySelector('input') || ecra.querySelector('.ai-dlg-op') || ecra.querySelector('h3'); if (f) f.focus(); }, 30);
+  }
+  [].forEach.call(document.querySelectorAll('[data-abrir-ia]'), function (b) { b.addEventListener('click', function () { abre(); }); });
+  dlg.querySelector('.ai-dlg-fechar').addEventListener('click', function () { dlg.close ? dlg.close() : dlg.removeAttribute('open'); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg && dlg.close) dlg.close(); });   // clicar fora fecha
+
+  var caixa = document.getElementById('ai-pergunta');
+  if (caixa) caixa.addEventListener('submit', function (e) { e.preventDefault(); abre(para.value.trim()); });
+})();
+</script>
