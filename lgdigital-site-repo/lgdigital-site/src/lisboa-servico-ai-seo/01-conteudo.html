@@ -1,23 +1,23 @@
 <!-- ==================== /lisboa/ai-seo/ (AI SEO em Lisboa) ==================== -->
-<!-- A mesma página da /servicos/ai-seo/ (igual à profresults.com/services/ai-seo),
-     com "AI SEO em Lisboa" no título e "Vê também" com os serviços em Lisboa.
-     Fica no Google (a /servicos/ai-seo/ não). Conteúdo em _partials/ai-seo-*.html. -->
+<!-- A mesma página da /servicos/ai-seo/ (igual à profresults.com/services/ai-seo).
+     Fica no Google (a /servicos/ai-seo/ não): por isso o H1 tem "AI SEO em Lisboa:"
+     escondido (só para o Google e leitores de ecrã) e há "Vê também" com os serviços
+     em Lisboa no fim. Conteúdo em _partials/ai-seo-*.html. -->
 @include _partials/ai-seo-topo.html
-    <h1 class="ai-h1"><span class="ai-h1-pre">AI SEO em Lisboa<span class="lp-sr">:</span></span> A tua empresa recomendada <span class="ai-rot">pelo ChatGPT</span></h1>
+    <h1><span class="sr">AI SEO em Lisboa: </span>A tua empresa<br>recomendada pelo<br><span class="ai"><i aria-hidden="true"></i><span id="aiName">ChatGPT</span><span class="caret" aria-hidden="true"></span></span></h1>
 @include _partials/ai-seo-corpo.html
 
-  <nav class="ai-ver" aria-label="Outros serviços em Lisboa">
-    <span>Vê também:</span>
-    <a href="{{base}}lisboa/seo/">SEO em Lisboa</a>
-    <a href="{{base}}lisboa/seo-local/">SEO Local em Lisboa</a>
-    <a href="{{base}}lisboa/google-ads/">Google Ads em Lisboa</a>
-    <a href="{{base}}lisboa/meta-ads/">Meta Ads em Lisboa</a>
-    <a href="{{base}}lisboa/websites/">Criação de Websites em Lisboa</a>
-    <a href="{{base}}lisboa/">Agência de Marketing Digital em Lisboa</a>
-  </nav>
-
+<nav class="wrap ver" aria-label="Outros serviços em Lisboa">
+  <span>Vê também:</span>
+  <a href="{{base}}lisboa/seo/">SEO em Lisboa</a>
+  <a href="{{base}}lisboa/seo-local/">SEO Local em Lisboa</a>
+  <a href="{{base}}lisboa/google-ads/">Google Ads em Lisboa</a>
+  <a href="{{base}}lisboa/meta-ads/">Meta Ads em Lisboa</a>
+  <a href="{{base}}lisboa/websites/">Criação de Websites em Lisboa</a>
+  <a href="{{base}}lisboa/">Agência de Marketing Digital em Lisboa</a>
+</nav>
 </main>
 
-@include _partials/lp-rodape.html
+@include _partials/ai-seo-fim.html
 
 @include _partials/ai-seo-script.html

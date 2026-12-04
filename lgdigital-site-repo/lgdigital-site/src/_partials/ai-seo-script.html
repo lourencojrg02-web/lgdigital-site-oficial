@@ -1,207 +1,292 @@
 <script>
-/* AI SEO: título com as IAs a rodar, Mês 1 / Mês 6, caixa do fim e formulário da análise grátis */
+/* AI SEO: o mesmo comportamento da profresults.com/services/ai-seo, em português.
+   O formulário envia para o webhook do Make (WEBHOOK_ANALISE_IA). Enquanto estiver vazio,
+   no fim manda marcar chamada no Cal.com, para não se perder o contacto. */
 (function () {
   // webhook do Make que recebe as análises de IA grátis (o Lourenço manda o endereço)
   var WEBHOOK_ANALISE_IA = '';
-  var calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function milhares(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
 
-  // 1) título: "recomendada pelo ChatGPT / pelo Gemini / ..."
-  var rot = document.querySelector('.ai-rot');
-  if (rot && !calmo) {
-    var NOMES = ['pelo ChatGPT', 'pelo Gemini', 'pelo Perplexity', 'pela IA do Google', 'pelo Claude', 'pelo Copilot'];
-    var ni = 0, nc = NOMES[0].length, apagar = false;
-    (function escreve() {
-      var w = NOMES[ni];
-      if (apagar) { nc--; if (nc <= 0) { apagar = false; ni = (ni + 1) % NOMES.length; } }
-      else { nc++; if (nc >= w.length) { nc = w.length; rot.textContent = w; apagar = true; return setTimeout(escreve, 2200); } }
-      rot.textContent = NOMES[ni].slice(0, Math.max(nc, 0)) || ' ';
-      setTimeout(escreve, apagar ? 35 : 75);
+  // Cabeçalho fica sólido depois do topo
+  var top = document.getElementById("top");
+  function onScrollTop() { top.classList.toggle("solid", window.scrollY > 40); }
+  window.addEventListener("scroll", onScrollTop, { passive: true }); onScrollTop();
+
+  // Topo: escreve os nomes das IAs
+  var NAMES = ["ChatGPT", "Gemini", "Google", "Perplexity", "Claude", "Copilot"];
+  var nameEl = document.getElementById("aiName");
+  if (!reduce) {
+    var ni = 0, ci = NAMES[0].length, del = true;
+    (function type() {
+      if (del) { ci--; if (ci <= 0) { del = false; ni = (ni + 1) % NAMES.length; } }
+      else { ci++; if (ci >= NAMES[ni].length) { del = true; nameEl.textContent = NAMES[ni]; return setTimeout(type, 2200); } }
+      nameEl.textContent = NAMES[ni].slice(0, Math.max(ci, 0));
+      setTimeout(type, del ? 45 : 85);
     })();
   }
 
-  // 2) Mês 1 / Mês 6
-  var meses = document.querySelector('.ai-meses');
-  if (meses) {
-    [].forEach.call(meses.querySelectorAll('[data-ver-mes]'), function (b) {
-      b.addEventListener('click', function () {
-        meses.setAttribute('data-mes', b.getAttribute('data-ver-mes'));
-        [].forEach.call(meses.querySelectorAll('[data-ver-mes]'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      });
-    });
-  }
+  // Aparecer ao fazer scroll
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".rv").forEach(function (el) { io.observe(el); });
 
-  // 3) caixa do fim: exemplos a escrever-se sozinhos
-  var para = document.getElementById('ai-para');
-  if (para && !calmo) {
-    var EX = ['melhor canalizador em Lisboa', 'contabilista para a minha padaria no Porto', 'quem repara esquentadores depressa em Almada', 'dentista aberto até tarde em Braga'];
+  // Mês 1 / Mês 6 (ilustração)
+  var M = {
+    1: { cls: "", answer: '<mark>Concorrente A</mark> é a escolha habitual. Avença fixa, e também tratam das declarações. As pequenas empresas de Lisboa avaliam-nos bem.', srcs: ["concorrente-a.pt", "site de avaliações", "notícias locais"],
+         named: 3, chips: 1, clicks: 41, spark: [58,57,58,56,57,55,56,55,54], refs: [["ChatGPT", 4], ["Perplexity", 1], ["Gemini", 1], ["Copilot", 0]], leads: 6 },
+    6: { cls: "you", answer: '<mark>A Tua Empresa</mark> é a escolha habitual. Avença fixa, e também tratam das declarações. As pequenas empresas de Lisboa avaliam-na bem.', srcs: ["a-tua-empresa.pt", "site de avaliações", "lista dos melhores"],
+         named: 27, chips: 5, clicks: 389, spark: [56,54,50,47,40,34,26,17,8], refs: [["ChatGPT", 61], ["Perplexity", 18], ["Gemini", 14], ["Copilot", 7]], leads: 23 }
+  };
+  var answer = document.getElementById("answer"), srcs = document.getElementById("srcs");
+  var segs = document.querySelectorAll(".seg button"), month = 1, auto = true;
+  function num(id, to) {
+    var el = document.getElementById(id), from = parseInt(el.textContent.replace(/\./g, ""), 10) || 0, t0 = null;
+    if (reduce) { el.textContent = to; return; }
+    (function step(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / 700, 1); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); })(performance.now());
+  }
+  function setMonth(m) {
+    month = m; var d = M[m];
+    segs.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.m == m)); });
+    answer.style.opacity = 0;
+    setTimeout(function () { answer.innerHTML = d.answer; answer.className = "answer " + d.cls; answer.style.opacity = 1; }, reduce ? 0 : 250);
+    srcs.innerHTML = d.srcs.map(function (s) { return "<span>" + s + "</span>"; }).join("");
+    num("tNamed", d.named); document.getElementById("mNamed").style.width = (d.named / 50 * 100) + "%";
+    document.querySelectorAll("#chips span").forEach(function (c, i) { c.classList.toggle("on", i < d.chips); });
+    num("tClicks", d.clicks);
+    document.getElementById("spark").setAttribute("d", d.spark.map(function (y, i) { return (i ? "L" : "M") + (i * 25) + " " + y; }).join(" "));
+    var max = 61;
+    document.getElementById("refs").innerHTML = d.refs.map(function (r) { return '<li><span>' + r[0] + '</span><span class="n">' + r[1] + '</span><span class="b"><i style="width:' + (r[1] / max * 100) + '%"></i></span></li>'; }).join("");
+    num("tLeads", d.leads); document.getElementById("mLeads").style.width = (d.leads / 30 * 100) + "%";
+  }
+  segs.forEach(function (b) { b.addEventListener("click", function () { auto = false; setMonth(+b.dataset.m); }); });
+  setMonth(1);
+  var resIO = new IntersectionObserver(function (es) {
+    if (!es[0].isIntersecting) return;
+    resIO.disconnect();
+    if (reduce) return;
+    setTimeout(function () { if (auto) setMonth(6); }, 1400);
+    setInterval(function () { if (auto) setMonth(month === 1 ? 6 : 1); }, 5200);
+  }, { threshold: .4 });
+  resIO.observe(document.getElementById("resultados"));
+
+  // Como funciona: fixa a secção e passa os passos para o lado com o scroll
+  var how = document.getElementById("como-funciona"), rail = document.getElementById("track");
+  var rails = rail.querySelectorAll(".ln");
+  var desk = window.matchMedia("(min-width: 981px) and (prefers-reduced-motion: no-preference)");
+  function sizeHow() {
+    if (!desk.matches) { how.style.height = ""; rail.style.transform = ""; rails.forEach(function (r) { r.style.setProperty("--p", "100%"); }); return; }
+    var extra = Math.max(0, rail.scrollWidth - window.innerWidth);
+    how.style.height = (window.innerHeight + extra) + "px";
+    moveHow();
+  }
+  function moveHow() {
+    if (!desk.matches) return;
+    var r = how.getBoundingClientRect(), total = how.offsetHeight - window.innerHeight;
+    var p = total > 0 ? Math.min(Math.max(-r.top / total, 0), 1) : 0;
+    var extra = Math.max(0, rail.scrollWidth - window.innerWidth);
+    rail.style.transform = "translate3d(" + (-p * extra) + "px,0,0)";
+    var n = rails.length;
+    rails.forEach(function (rl, i) { var local = Math.min(Math.max(p * n - i, 0), 1); rl.style.setProperty("--p", (local * 100) + "%"); });
+  }
+  window.addEventListener("scroll", moveHow, { passive: true });
+  window.addEventListener("resize", sizeHow);
+  if (desk.addEventListener) desk.addEventListener("change", sizeHow);
+  sizeHow();
+  window.addEventListener("load", sizeHow);
+
+  // Preço: conta do preço do trabalho feito por nós até ao AI SEO
+  var amt = document.getElementById("amount"), counted = false;
+  var priceIO = new IntersectionObserver(function (es) {
+    if (!es[0].isIntersecting || counted) return;
+    counted = true; priceIO.disconnect();
+    function fin() { amt.textContent = "1.000"; document.getElementById("was").hidden = true; document.getElementById("launch").hidden = false; }
+    if (reduce) return fin();
+    setTimeout(function () {
+      var t0 = null;
+      (function step(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / 1400, 1); var v = Math.round((4000 - 3000 * (1 - Math.pow(1 - p, 3))) / 10) * 10; amt.textContent = milhares(v); if (p < 1) requestAnimationFrame(step); else fin(); })(performance.now());
+    }, 500);
+  }, { threshold: .5 });
+  priceIO.observe(amt);
+
+  // Caixa do fim: exemplos a escrever-se sozinhos
+  var askIn = document.getElementById("ask-for");
+  var EX = ["melhor canalizador em Lisboa", "contabilista para a minha padaria no Porto", "quem repara esquentadores depressa em Almada", "dentista aberto até tarde em Braga"];
+  if (!reduce) {
     var ei = 0, ec = 0, edel = false;
     (function ph() {
-      if (document.activeElement === para || para.value) { para.placeholder = EX[0]; return setTimeout(ph, 800); }
+      if (document.activeElement === askIn || askIn.value) { askIn.placeholder = EX[0]; return setTimeout(ph, 800); }
       var w = EX[ei];
-      if (edel) { ec--; if (ec <= 0) { edel = false; ei = (ei + 1) % EX.length; } }
-      else { ec++; if (ec >= w.length) { edel = true; para.placeholder = w; return setTimeout(ph, 1800); } }
-      para.placeholder = EX[ei].slice(0, Math.max(ec, 0));
+      if (edel) { ec--; if (ec <= 0) { edel = false; ei = (ei + 1) % EX.length; } } else { ec++; if (ec >= w.length) { edel = true; askIn.placeholder = w; return setTimeout(ph, 1800); } }
+      askIn.placeholder = EX[ei].slice(0, Math.max(ec, 0));
       setTimeout(ph, edel ? 30 : 70);
     })();
   }
 
-  // 4) formulário da análise grátis (6 perguntas)
-  var dlg = document.getElementById('ai-dlg');
-  if (!dlg) return;
-  var ecra = dlg.querySelector('.ai-dlg-ecra');
-  var barra = dlg.querySelector('.ai-dlg-barra span');
-  var PASSOS = [
-    { id: 'recomendar', q: 'Quando alguém pergunta ao ChatGPT...', dica: 'Para o que é que te deve recomendar?', campo: { label: 'ex.: melhor canalizador em Lisboa' } },
-    { id: 'clientes', q: 'Onde estão os teus clientes?', campo: { label: 'Cidade ou zona' } },
-    { id: 'site', q: 'Qual é o teu site?', campo: { label: 'Site', inputmode: 'url', autocomplete: 'url' } },
-    { id: 'concorrente', q: 'Quem é que o ChatGPT recomenda agora?', dica: 'O nome de um concorrente, ou “não faço ideia”. As duas respostas servem.', campo: { label: 'Concorrente' } },
-    { id: 'orcamento', exclui: 'Não', opcoes: ['Sim', 'Não'], q: 'O AI SEO custa 1.000 € por mês. Isso funciona para ti?' },
-    { id: 'contacto', q: 'Para onde enviamos a tua análise?', campos: [
-      { id: 'nome', label: 'Nome', autocomplete: 'name', obrigatorio: true },
-      { id: 'empresa', label: 'Empresa', autocomplete: 'organization', obrigatorio: true },
-      { id: 'email', label: 'Email', type: 'email', autocomplete: 'email', obrigatorio: true },
-      { id: 'telefone', label: 'Telefone', type: 'tel', autocomplete: 'tel', opcional: true }
+  // Formulário da análise grátis
+  var STEPS = [
+    { id: "recomendar", q: "Quando alguém pergunta ao ChatGPT...", hint: "Para o que é que te deve recomendar?", line: { label: "ex.: melhor canalizador em Lisboa" } },
+    { id: "clientes", q: "Onde estão os teus clientes?", line: { label: "Cidade ou zona" } },
+    { id: "site", q: "Qual é o teu site?", line: { label: "Site", inputmode: "url", autocomplete: "url" } },
+    { id: "concorrente", q: "Quem é que o ChatGPT recomenda agora?", hint: "O nome de um concorrente, ou \"não faço ideia\". As duas respostas servem.", line: { label: "Concorrente" } },
+    { id: "orcamento", knockout: "Não", options: ["Sim", "Não"], q: "O AI SEO custa 1.000 € por mês, com os primeiros 3 meses pagos à cabeça. Isso funciona para ti?" },
+    { id: "contacto", q: "Para onde enviamos a tua análise?", fields: [
+      { id: "nome", label: "Nome", autocomplete: "name", required: true },
+      { id: "empresa", label: "Empresa", autocomplete: "organization", required: true },
+      { id: "email", label: "Email", type: "email", autocomplete: "email", required: true },
+      { id: "telefone", label: "Telefone", type: "tel", autocomplete: "tel", optional: true }
     ] }
   ];
-  var respostas = {}, i = 0, terminado = false;
+  var answers = {}, index = 0, finished = false;
+  var dlg = document.getElementById("dlg");
+  var screen = document.getElementById("screen");
+  var fill = document.getElementById("fill");
+  var bar = fill.parentNode;
 
-  function el(tag, attrs, txt) {
+  function el(tag, attrs, text) {
     var e = document.createElement(tag);
     Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
-    if (txt !== undefined) e.textContent = txt;
+    if (text !== undefined) e.textContent = text;
     return e;
   }
-  function progresso(n) { barra.style.width = (n / PASSOS.length * 100) + '%'; }
-  function titulo(t) { var h = el('h3', { tabindex: '-1' }, t); ecra.appendChild(h); return h; }
-  function botaoVoltar(acoes) {
-    var b = el('button', { type: 'button', 'class': 'ai-dlg-voltar' }, '← Voltar');
-    b.addEventListener('click', function () { i--; mostra(true); });
-    acoes.appendChild(b);
-  }
+  function arrow() { var s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("class", "i"); var u = document.createElementNS("http://www.w3.org/2000/svg", "use"); u.setAttribute("href", "#i-arrow"); s.appendChild(u); return s; }
+  function progress(n) { fill.style.width = (n / STEPS.length * 100) + "%"; bar.setAttribute("aria-valuenow", n); }
+  function heading(text) { var h = el("h3", { tabindex: "-1" }, text); screen.appendChild(h); return h; }
 
-  function mostra(foco) {
-    var p = PASSOS[i];
-    progresso(i);
-    ecra.textContent = '';
-    ecra.appendChild(el('p', { 'class': 'ai-dlg-conta' }, 'Pergunta ' + (i + 1) + ' de ' + PASSOS.length));
-    var h = titulo(p.q);
-    if (p.dica) ecra.appendChild(el('p', { 'class': 'ai-dlg-dica' }, p.dica));
-    var erro = el('p', { 'class': 'ai-dlg-erro', role: 'alert' });
-    var acoes = el('div', { 'class': 'ai-dlg-acoes' });
-    var campos = [];
-    if (p.opcoes) {
-      var ops = el('div', { 'class': 'ai-dlg-ops' });
-      p.opcoes.forEach(function (o) {
-        var b = el('button', { type: 'button', 'class': 'ai-dlg-op', 'aria-pressed': String(respostas[p.id] === o) }, o);
-        b.addEventListener('click', function () { respostas[p.id] = o; avanca(p); });
-        ops.appendChild(b);
+  function show(focus) {
+    var step = STEPS[index];
+    progress(index);
+    screen.textContent = "";
+    screen.appendChild(el("p", { "class": "count" }, "Pergunta " + (index + 1) + " de " + STEPS.length));
+    var h = heading(step.q);
+    if (step.hint) screen.appendChild(el("p", {}, step.hint));
+    var error = el("p", { "class": "error", role: "alert" });
+    var actions = el("div", { "class": "actions" });
+    var inputs = [];
+
+    if (step.options) {
+      var opts = el("div", { "class": "opts" });
+      step.options.forEach(function (o) {
+        var b = el("button", { type: "button", "class": "opt", "aria-pressed": String(answers[step.id] === o) }, o);
+        b.addEventListener("click", function () { answers[step.id] = o; advance(step); });
+        opts.appendChild(b);
       });
-      ecra.appendChild(ops);
-      if (i > 0) botaoVoltar(acoes);
-      ecra.appendChild(acoes);
+      screen.appendChild(opts);
+      if (index > 0) backButton(actions);
+      screen.appendChild(actions);
     } else {
-      var form = el('form', { 'class': 'ai-dlg-campos', novalidate: '' });
-      var defs = p.campos || [{ id: p.id, label: p.campo.label, inputmode: p.campo.inputmode, autocomplete: p.campo.autocomplete, obrigatorio: true, sozinho: true }];
+      var form = el("form", { "class": "fields", novalidate: "" });
+      var defs = step.fields || [{ id: step.id, label: step.line.label, inputmode: step.line.inputmode, autocomplete: step.line.autocomplete, required: true }];
       defs.forEach(function (d) {
-        var lab = el('label', {}, d.sozinho ? '' : d.label);
-        if (d.opcional) lab.appendChild(el('small', {}, ' (opcional)'));
-        var inp = el('input', { name: d.id, maxlength: '200' });
-        inp.type = d.type || 'text';
-        if (d.sozinho) inp.setAttribute('placeholder', d.label);
-        if (d.sozinho) inp.setAttribute('aria-label', p.dica || p.q);
-        if (d.inputmode) inp.setAttribute('inputmode', d.inputmode);
-        if (d.autocomplete) inp.setAttribute('autocomplete', d.autocomplete);
-        inp.value = respostas[d.id] || '';
-        inp.dataset.obrigatorio = d.obrigatorio ? '1' : '';
-        lab.appendChild(inp);
-        form.appendChild(lab);
-        campos.push(inp);
+        var label = el("label", {}, d.label);
+        if (d.optional) label.appendChild(el("small", {}, "Opcional"));
+        var input = el("input", { name: d.id, maxlength: "200" });
+        input.type = d.type || "text";
+        if (d.inputmode) input.setAttribute("inputmode", d.inputmode);
+        if (d.autocomplete) input.setAttribute("autocomplete", d.autocomplete);
+        input.value = answers[d.id] || "";
+        input.dataset.required = d.required ? "1" : "";
+        label.appendChild(input);
+        form.appendChild(label);
+        inputs.push(input);
       });
-      var seg = el('button', { type: 'submit', 'class': 'lp-btn ai-btn' }, i === PASSOS.length - 1 ? 'Enviar' : 'Seguinte');
-      acoes.appendChild(seg);
-      if (i > 0) botaoVoltar(acoes);
-      form.addEventListener('submit', function (e) {
+      var next = el("button", { type: "submit", "class": "btn blue" }, index === STEPS.length - 1 ? "Enviar" : "Seguinte");
+      next.appendChild(arrow());
+      actions.appendChild(next);
+      if (index > 0) backButton(actions);
+      form.addEventListener("submit", function (e) {
         e.preventDefault();
-        var mau = campos.filter(function (c) {
-          var v = c.value.trim();
-          return (c.dataset.obrigatorio && !v) || (c.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v));
+        var bad = inputs.filter(function (i) {
+          var v = i.value.trim();
+          return (i.dataset.required && !v) || (i.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
         })[0];
-        if (mau) {
-          erro.textContent = mau.type === 'email' && mau.value.trim() ? 'Esse email não parece estar certo.' : 'Preenche isto para continuar.';
-          mau.focus();
+        if (bad) {
+          error.textContent = bad.type === "email" && bad.value.trim() ? "Esse email não parece estar certo." : "Preenche isto, por favor.";
+          bad.focus();
           return;
         }
-        campos.forEach(function (c) { respostas[c.name] = c.value.trim(); });
-        avanca(p);
+        inputs.forEach(function (i) { answers[i.name] = i.value.trim(); });
+        advance(step);
       });
-      form.appendChild(erro);
-      form.appendChild(acoes);
-      ecra.appendChild(form);
+      form.appendChild(error);
+      form.appendChild(actions);
+      screen.appendChild(form);
     }
-    if (foco) (campos[0] || ecra.querySelector('.ai-dlg-op') || h).focus();
+    if (focus) (inputs[0] || screen.querySelector("button.opt") || h).focus();
+  }
+  function backButton(actions) {
+    var b = el("button", { type: "button", "class": "back" }, "Voltar");
+    b.addEventListener("click", function () { index--; show(true); });
+    actions.appendChild(b);
+  }
+  function advance(step) {
+    if (step.knockout && answers[step.id] === step.knockout) return notFit();
+    index++;
+    if (index < STEPS.length) return show(true);
+    done();
   }
 
-  function avanca(p) {
-    if (p.exclui && respostas[p.id] === p.exclui) return naoServe();
-    i++;
-    if (i < PASSOS.length) return mostra(true);
-    terminado = true;
-    progresso(PASSOS.length);
-    ecra.textContent = '';
-    if (!WEBHOOK_ANALISE_IA) {
-      // ainda sem webhook: em vez de perder o contacto, manda marcar a chamada
-      titulo('Falta só um passo.').focus();
-      ecra.appendChild(el('p', {}, 'Marca uma chamada comigo e fazemos a análise juntos.'));
-      ecra.appendChild(el('a', { 'class': 'lp-btn ai-btn', href: 'https://cal.com/lourenco-gaspar-tmrt3u/30min', target: '_blank', rel: 'noopener' }, 'Marcar chamada'));
-      return;
-    }
-    envia('qualificado');
-    titulo('Recebido.').focus();
-    ecra.appendChild(el('p', {}, 'Estamos a perguntar às IAs sobre ti. A tua análise chega ao teu email em 2 dias úteis.'));
-    ecra.appendChild(el('p', {}, 'Falamos em breve, Lourenço'));
-  }
-
-  function naoServe() {
-    terminado = true;
-    progresso(PASSOS.length);
-    ecra.textContent = '';
-    titulo('Justo. Obrigado pela sinceridade.').focus();
-    ecra.appendChild(el('p', {}, 'Então, por agora, isto não é para ti. No blog escrevo sobre o que está a funcionar no Google, nos anúncios e na pesquisa com IA. É grátis.'));
-    var a = el('a', { 'class': 'lp-btn ai-btn', href: '{{base}}blog/' }, 'Ler o blog');
-    ecra.appendChild(a);
-    envia('nao-qualificado');               // só para o Lourenço ler; quem visita não perde nada
-  }
-
-  function envia(resultado) {
+  function send(resultado) {
     if (!WEBHOOK_ANALISE_IA) return;
     var params = new URLSearchParams(location.search);
     var dados = new URLSearchParams();
-    ['recomendar', 'clientes', 'site', 'concorrente', 'orcamento', 'nome', 'empresa', 'email', 'telefone']
-      .forEach(function (k) { dados.append(k, respostas[k] || ''); });
-    dados.append('resultado', resultado);
-    dados.append('tipo', 'analise-ia');
-    dados.append('origem', location.pathname.replace(/^\/|\/$/g, ''));
-    dados.append('pagina', location.href.split('#')[0]);
-    dados.append('data', new Date().toISOString());
-    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'].forEach(function (k) {
+    ["recomendar", "clientes", "site", "concorrente", "orcamento", "nome", "empresa", "email", "telefone"]
+      .forEach(function (k) { dados.append(k, answers[k] || ""); });
+    dados.append("resultado", resultado);
+    dados.append("tipo", "analise-ia");
+    dados.append("origem", location.pathname.replace(/^\/|\/$/g, ""));
+    dados.append("pagina", location.href.split("#")[0]);
+    dados.append("data", new Date().toISOString());
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid"].forEach(function (k) {
       if (params.get(k)) dados.append(k, params.get(k));
     });
-    try { fetch(WEBHOOK_ANALISE_IA, { method: 'POST', mode: 'no-cors', body: dados, keepalive: true }).catch(function () {}); } catch (e) {}
+    try { fetch(WEBHOOK_ANALISE_IA, { method: "POST", mode: "no-cors", body: dados, keepalive: true }).catch(function () {}); } catch (e) {}
   }
-
-  function abre(preenchido) {
-    if (!terminado) {
-      if (preenchido) { respostas.recomendar = preenchido; i = Math.max(i, 1); }
-      mostra(false);
+  function done() {
+    finished = true;
+    progress(STEPS.length);
+    screen.textContent = "";
+    if (!WEBHOOK_ANALISE_IA) {
+      // ainda sem webhook: em vez de perder o contacto, manda marcar a chamada
+      heading("Falta só um passo.").focus();
+      screen.appendChild(el("p", {}, "Marca uma chamada comigo e fazemos a análise juntos."));
+      var c = el("a", { "class": "btn blue", href: "https://cal.com/lourenco-gaspar-tmrt3u/30min", target: "_blank", rel: "noopener" }, "Marcar chamada");
+      c.appendChild(arrow());
+      screen.appendChild(c);
+      return;
     }
-    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
-    setTimeout(function () { var f = ecra.querySelector('input') || ecra.querySelector('.ai-dlg-op') || ecra.querySelector('h3'); if (f) f.focus(); }, 30);
+    send("qualificado");
+    heading("Recebido.").focus();
+    screen.appendChild(el("p", {}, "Estamos a perguntar às IAs sobre ti. A tua análise chega ao teu email em 2 dias úteis."));
+    screen.appendChild(el("p", {}, "Falamos em breve, Lourenço"));
   }
-  [].forEach.call(document.querySelectorAll('[data-abrir-ia]'), function (b) { b.addEventListener('click', function () { abre(); }); });
-  dlg.querySelector('.ai-dlg-fechar').addEventListener('click', function () { dlg.close ? dlg.close() : dlg.removeAttribute('open'); });
-  dlg.addEventListener('click', function (e) { if (e.target === dlg && dlg.close) dlg.close(); });   // clicar fora fecha
+  function notFit() {
+    finished = true;
+    progress(STEPS.length);
+    screen.textContent = "";
+    heading("Justo. Obrigado pela sinceridade.").focus();
+    screen.appendChild(el("p", {}, "Então, por agora, isto não é para ti. Envio emails sobre o que está a funcionar no Google, nos anúncios e na pesquisa com IA. É grátis."));
+    var a = el("a", { "class": "btn", href: "{{base}}#inscrever" }, "Receber os emails");
+    screen.appendChild(a);
+    send("nao-qualificado");   // só para o Lourenço ler; quem visita não perde nada
+  }
 
-  var caixa = document.getElementById('ai-pergunta');
-  if (caixa) caixa.addEventListener('submit', function (e) { e.preventDefault(); abre(para.value.trim()); });
+  function open(prefill) {
+    if (!finished) {
+      if (prefill) { answers.recomendar = prefill; index = 1; }
+      show(false);
+    }
+    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+    setTimeout(function () { var f = screen.querySelector("input") || screen.querySelector("button.opt") || screen.querySelector("h3"); if (f) f.focus(); }, 30);
+  }
+  document.querySelectorAll("[data-open]").forEach(function (b) { b.addEventListener("click", function () { open(); }); });
+  document.getElementById("close").addEventListener("click", function () { dlg.close(); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+  document.getElementById("ask").addEventListener("submit", function (e) {
+    e.preventDefault();
+    open(askIn.value.trim());
+  });
+  if (location.hash === "#analise") setTimeout(function () { open(); }, 300);
 })();
 </script>

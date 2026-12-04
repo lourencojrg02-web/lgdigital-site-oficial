@@ -119,8 +119,9 @@ FONTES_GBP = FONTES_INTER.replace(
     "&family=Cormorant+Garamond:ital,wght@1,700&family=Source+Serif+4:ital,wght@1,500")
 # /obrigado/: Inter + Source Serif 4 em itálico (a parte em serifa do título)
 # AI SEO (como a profresults.com/services/ai-seo): Inter + Source Serif 4 normal e itálico
+# AI SEO (/servicos/ai-seo/ e /lisboa/ai-seo/): as fontes da profresults.com/services/ai-seo
 FONTES_AI = FONTES_INTER.replace(
-    "family=Inter:wght@400;500;600;700", "family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;1,400")
+    "family=Inter:wght@400;500;600;700", "family=Inter:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500")
 FONTES_INTER_SERIF = FONTES_INTER.replace(
     "family=Inter:wght@400;500;600;700", "family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@1,500")
 
@@ -270,7 +271,7 @@ PAGES = [
          nome="SEO Local", title="MELHOR Agência de SEO Local em Lisboa - se procuras SEO local ou subir no Google Maps perto de mim - a LGDigital põe a tua empresa no top 3 do Google Maps",
          desc="Quando alguém na tua zona procura aquilo que tu fazes, deve encontrar-te a ti. SEO local feito pela LGDigital, em Lisboa. Sem fidelização."),
     dict(out="servicos/ai-seo/index.html", src="servico-ai-seo", base="../../", home="../../",
-         body="tema-landing", noindex=True, css="landing.css", fontes=FONTES_AI, cor="#EFEBE5",
+         noindex=True, css="ai-seo.css", fontes=FONTES_AI, cor="#f7f2ea",
          nome="AI SEO", title="A Tua Empresa Recomendada pelo ChatGPT | LGDigital",
          desc="Quando os teus clientes perguntam ao ChatGPT, ao Gemini ou à IA do Google a quem ligar, trabalhamos para a resposta seres tu. 1.000 € por mês. Análise de IA grátis primeiro."),
 
@@ -357,7 +358,9 @@ for _slug, _nome, _title, _desc in SERVICOS_LISBOA:
         nome=_nome, pai=("Lisboa", "lisboa/"), title=_title, desc=_desc))
 for _pg in PAGES:
     if _pg["out"] == "lisboa/ai-seo/index.html":
-        _pg["fontes"] = FONTES_AI          # página de AI SEO (como a da Prof)
+        # página de AI SEO (igual à da Prof): folha e fontes próprias
+        _pg.update(fontes=FONTES_AI, css="ai-seo.css", cor="#f7f2ea")
+        _pg.pop("body", None)
 
 # ------------------------------------------------------------------ Blog
 # /blog/ (como a profresults.com/blog): a lista de artigos e um artigo por

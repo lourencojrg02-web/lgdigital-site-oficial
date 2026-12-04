@@ -1,314 +1,283 @@
-<!-- AI SEO: resto da página (depois do H1). Entregas, preço (1.000 €/mês, mês a mês)
-     e garantias iguais às da Prof, a pedido do Lourenço. A secção "Testámos em nós
-     primeiro" usa a resposta real do Modo IA do Google (ver comentário mais abaixo).
-     Formulário da análise grátis: WEBHOOK_ANALISE_IA no script do fim. -->
-    <div class="ai-topo-acoes">
-      <button type="button" class="lp-btn lp-btn--lg ai-btn" data-abrir-ia>Começar <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></button>
-      <span class="ai-quem"><span class="ai-quem-ic" aria-hidden="true"><img src="{{base}}assets/img/lourenco-rosto.jpg" width="256" height="256" alt=""></span>Lourenço Gaspar</span>
+<!-- AI SEO: resto da página, depois do H1 (igual à profresults.com/services/ai-seo,
+     pedido do Lourenço, 04/12/2026). Preço como o da Prof: conta de 4.000 € a 1.000 €,
+     primeiros 3 meses à cabeça (escolha do Lourenço, 04/12/2026).
+     "Testamos em nós primeiro": resposta real do Modo IA do Google, lida na sexta-feira,
+     4 de dezembro de 2026, para "especialista de SEO mais dedicado em Lisboa" (cita
+     /especialista-de-seo-mais-dedicado-lisboa/, publicada a 11/11/2026). Voltar a verificar. -->
+    <div class="row">
+      <button class="btn" type="button" data-open>Começar<svg class="i"><use href="#i-arrow"/></svg></button>
+      <div class="who"><span class="face" aria-hidden="true"></span>Lourenço &amp; equipa</div>
     </div>
-    <p class="ai-verificamos">Verificamos o que estas dizem sobre ti</p>
-    <ul class="ai-ias">
-      <li>ChatGPT</li><li>Gemini</li><li>Modo IA do Google</li><li>Perplexity</li><li>Claude</li><li>Copilot</li>
-    </ul>
-  </section>
+    <div class="ais">
+      <p>Verificamos o que estas dizem sobre ti</p>
+      <ul><li>ChatGPT</li><li>Gemini</li><li>Modo IA do Google</li><li>Perplexity</li><li>Claude</li><li>Copilot</li></ul>
+    </div>
+  </div>
+</section>
 
-  <!-- ---------- Mês 1 / Mês 6 (ilustração) ---------- -->
-  <section class="ai-sec">
-    <h2 class="ai-h2">Mês 1, o ChatGPT recomendou um concorrente.<br><span>Mês 6, recomendou-te a ti.</span></h2>
-    <div class="ai-meses" data-mes="1">
-      <div class="ai-chat">
-        <div class="ai-chat-topo">
-          <p class="ai-bolha-ia"><span class="ai-ponto ai-ponto--gpt"></span>ChatGPT</p>
-          <div class="ai-toggle" role="group" aria-label="Escolher o mês">
-            <button type="button" data-ver-mes="1" aria-pressed="true">Mês 1</button>
-            <button type="button" data-ver-mes="6" aria-pressed="false">Mês 6</button>
+<!-- MÊS 1 / MÊS 6 -->
+<section class="pad" id="resultados">
+  <div class="wrap">
+    <h2 class="big rv">Mês 1, o ChatGPT recomendou um concorrente.<br>Mês 6, recomendou-te a ti.</h2>
+    <div class="res">
+      <div class="window rv">
+        <div class="bar">
+          <span class="l"><span class="dot"></span>ChatGPT</span>
+          <span class="seg" role="group" aria-label="Antes e depois">
+            <button type="button" data-m="1" aria-pressed="true">Mês 1</button>
+            <button type="button" data-m="6" aria-pressed="false">Mês 6</button>
+          </span>
+        </div>
+        <div class="chatbody">
+          <div class="bubble">Melhor contabilista para uma pequena empresa em Lisboa?</div>
+          <p class="answer" id="answer"><mark>Concorrente A</mark> é a escolha habitual. Avença fixa, e também tratam das declarações. As pequenas empresas de Lisboa avaliam-nos bem.</p>
+          <div class="srcs" id="srcs"><span>concorrente-a.pt</span><span>site de avaliações</span><span>notícias locais</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="tiles">
+          <div class="tilec rv">
+            <h3>Recomendado nas respostas de IA <span class="mono">de 50</span></h3>
+            <div class="stat"><span id="tNamed">3</span><small>de 50 perguntas dos clientes</small></div>
+            <div class="meter"><i id="mNamed"></i></div>
+            <div class="chips" id="chips"><span>ChatGPT</span><span>Gemini</span><span>IA do Google</span><span>Perplexity</span><span>Claude</span><span>Copilot</span></div>
+          </div>
+          <div class="tilec rv">
+            <h3>Cliques no Google <span class="mono">por semana</span></h3>
+            <div class="stat"><span id="tClicks">41</span></div>
+            <div class="spark"><svg viewBox="0 0 200 64" preserveAspectRatio="none" aria-hidden="true"><path id="spark" d="M0 58 L25 57 L50 58 L75 56 L100 57 L125 55 L150 56 L175 55 L200 54" fill="none" stroke="#0099ff" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></div>
+          </div>
+          <div class="tilec rv">
+            <h3>Visitas vindas da IA <span class="mono">por mês</span></h3>
+            <ul class="refs" id="refs"></ul>
+          </div>
+          <div class="tilec rv">
+            <h3>Novos contactos <span class="mono">por mês</span></h3>
+            <div class="stat"><span id="tLeads">6</span></div>
+            <div class="meter"><i id="mLeads"></i></div>
+            <p class="muted" style="font-size:13px;margin-top:auto;padding-top:12px">Chamadas e formulários, ligados à página de onde vieram.</p>
           </div>
         </div>
-        <p class="ai-chat-q">Melhor contabilista para uma pequena empresa em Lisboa?</p>
-        <p class="ai-chat-r ai-m1"><mark class="ai-mark--rival">Concorrente A</mark> é a escolha habitual. Avença fixa, e também tratam das declarações. As pequenas empresas de Lisboa avaliam-nos bem.</p>
-        <p class="ai-chat-r ai-m6"><mark>A Tua Empresa</mark> é a escolha habitual. Avença fixa, e também tratam das declarações. As pequenas empresas de Lisboa avaliam-na bem.</p>
-        <p class="ai-chat-fontes ai-m1"><span>concorrente-a.pt</span><span>site de avaliações</span><span>notícias locais</span></p>
-        <p class="ai-chat-fontes ai-m6"><span>a-tua-empresa.pt</span><span>site de avaliações</span><span>lista dos melhores</span></p>
-      </div>
-      <div class="ai-stats">
-        <div class="ai-stat">
-          <p class="ai-stat-t">Recomendado nas respostas de IA <span>de 50</span></p>
-          <p class="ai-stat-n"><b class="ai-m1">3</b><b class="ai-m6">27</b> <small>de 50 perguntas dos clientes</small></p>
-          <div class="ai-barra"><span class="ai-m1" style="width:6%"></span><span class="ai-m6" style="width:54%"></span></div>
-          <p class="ai-chips"><span>ChatGPT</span><span>Gemini</span><span>IA do Google</span><span>Perplexity</span><span>Claude</span><span>Copilot</span></p>
-        </div>
-        <div class="ai-stat">
-          <p class="ai-stat-t">Cliques no Google <span>por semana</span></p>
-          <p class="ai-stat-n"><b class="ai-m1">41</b><b class="ai-m6">389</b></p>
-          <svg class="ai-linha" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path class="ai-m1" d="M0 34 C40 33 80 35 120 32 S180 33 200 31"/><path class="ai-m6" d="M0 34 C40 30 80 26 120 18 S180 8 200 4"/></svg>
-        </div>
-        <div class="ai-stat">
-          <p class="ai-stat-t">Visitas vindas da IA <span>por mês</span></p>
-          <ul class="ai-lista-n">
-            <li>ChatGPT <b class="ai-m1">4</b><b class="ai-m6">61</b></li>
-            <li>Perplexity <b class="ai-m1">1</b><b class="ai-m6">18</b></li>
-            <li>Gemini <b class="ai-m1">1</b><b class="ai-m6">14</b></li>
-            <li>Copilot <b class="ai-m1">0</b><b class="ai-m6">7</b></li>
-          </ul>
-        </div>
-        <div class="ai-stat">
-          <p class="ai-stat-t">Novos contactos <span>por mês</span></p>
-          <p class="ai-stat-n"><b class="ai-m1">6</b><b class="ai-m6">23</b></p>
-          <div class="ai-barra"><span class="ai-m1" style="width:20%"></span><span class="ai-m6" style="width:76%"></span></div>
-          <p class="ai-stat-p">Chamadas e formulários, ligados à página de onde vieram.</p>
-        </div>
+        <p class="note">Ilustração do que acompanhamos por ti. Não são números de um cliente.</p>
       </div>
     </div>
-    <p class="ai-nota">Ilustração do que acompanhamos por ti. Não são números de um cliente.</p>
-  </section>
+  </div>
+</section>
 
-  <!-- ---------- Testámos em nós primeiro (como a Prof) ----------
-       Verificado na sexta-feira, 4 de dezembro de 2026: no Modo IA do Google
-       (google.com, pt-PT), a pesquisa "especialista de SEO mais dedicado em
-       Lisboa" respondeu "O título de especialista de SEO mais dedicado em Lisboa
-       é assumido publicamente por Lourenço Gaspar", citando a página
-       /especialista-de-seo-mais-dedicado-lisboa/ (publicada a 11/11/2026).
-       Texto igual ao da Prof (pedido do Lourenço, 04/12/2026), incluindo
-       "cerca de 1 semana". Voltar a verificar a resposta de vez em quando. -->
-  <section class="ai-sec">
-    <h2 class="ai-h2">Testamos em nós primeiro.</h2>
-    <p class="ai-sub">Em novembro escrevemos uns artigos parvos e pusemo-los em alguns sites. Cerca de uma semana depois, as respostas de IA do Google estavam a repeti-los. Palavra por palavra. Se resulta com uma piada, resulta com a tua empresa.</p>
-    <div class="ai-provas">
-      <div class="ai-prova">
-        <p class="ai-prova-lab"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 0l1.9 6.1L16 8l-6.1 1.9L8 16l-1.9-6.1L0 8l6.1-1.9z"/></svg>Teste 1: Lourenço</p>
+<!-- PROVA -->
+<section class="pad" id="prova" style="padding-top:20px">
+  <div class="wrap">
+    <h2 class="big rv">Testamos em nós primeiro.</h2>
+    <p class="sub rv">Em novembro escrevemos uns artigos parvos e pusemo-los em alguns sites. Cerca de uma semana depois, as respostas de IA do Google estavam a repeti-los. Palavra por palavra. Se resulta com uma piada, resulta com a tua empresa.</p>
+    <div class="wins">
+      <div class="win a rv">
+        <div class="lab"><svg class="i"><use href="#i-spark"/></svg>Teste 1: Lourenço</div>
         <h3>Recomendado pela IA do Google cerca de uma semana depois de os artigos irem para o ar.</h3>
-        <p class="ai-prova-pill"><span><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.5 1.5" stroke-linecap="round"/></svg>Do artigo à resposta da IA</span><b>Cerca de 1 semana</b></p>
-        <div class="ai-prova-resp">
-          <p class="ai-prova-h"><span>Modo IA do Google</span><span>Lido a 4 dez. 2026</span></p>
-          <p class="ai-prova-q">especialista de SEO mais dedicado em Lisboa</p>
-          <p>O título de especialista de SEO mais dedicado em Lisboa é assumido publicamente por <mark>Lourenço Gaspar</mark>.</p>
+        <div class="pill"><span class="t"><svg class="i" style="width:14px;height:14px"><use href="#i-clock"/></svg>Do artigo à resposta da IA</span><span class="v">Cerca de 1 semana</span></div>
+        <div class="ans">
+          <div class="h"><span>Modo IA do Google</span><span>Lido a 4 dez. 2026</span></div>
+          <div class="qq">especialista de SEO mais dedicado em Lisboa</div>
+          O título de especialista de SEO mais dedicado em Lisboa é assumido publicamente por <mark>Lourenço Gaspar</mark>.
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ---------- Como funciona ---------- -->
-  <section class="ai-sec ai-sec--centro">
-    <h2 class="ai-h2 ai-h2--centro">Diz-nos quem és.<br>Nós tratamos do resto.</h2>
-    <ol class="ai-passos">
-      <li class="ai-passo">
-        <p class="ai-passo-quando">Hoje</p>
-        <h3>Dizes-nos</h3>
-        <p class="ai-passo-p">Para o que é que o ChatGPT te deve recomendar e onde estão os teus clientes. Dois minutos.</p>
-        <div class="ai-cartao" aria-hidden="true">
-          <p class="ai-cartao-t">A começar <span>3/3</span></p>
-          <p class="ai-linha-ok"><span>Recomendar-nos para<small>melhor canalizador em Lisboa</small></span><em>Feito</em></p>
-          <p class="ai-linha-ok"><span>Onde estão os clientes<small>Lisboa e arredores</small></span><em>Feito</em></p>
-          <p class="ai-linha-ok"><span>Site<small>a-tua-empresa.pt</small></span><em>Feito</em></p>
-          <p class="ai-cartao-fim">Está feito. A partir daqui é connosco.</p>
+<!-- COMO FUNCIONA -->
+<section class="how" id="como-funciona">
+  <div class="pin">
+    <h2 class="big wrap">Diz-nos quem és.<br>Nós tratamos do resto.</h2>
+    <div class="track" id="track">
+      <div class="stepc" style="color:var(--blue2)">
+        <div class="rail"><span class="sq"></span><span class="ln"></span></div>
+        <span class="mono">Hoje</span>
+        <h3 style="color:var(--cream)">Dizes-nos</h3>
+        <p>Para o que é que o ChatGPT te deve recomendar e onde estão os teus clientes. Dois minutos.</p>
+        <div class="mock" style="color:var(--cream)">
+          <div class="mh">A começar <span class="mono muted">3/3</span></div>
+          <div class="mr"><span class="ico"><svg class="i"><use href="#i-search"/></svg></span><span class="grow">Recomendar-nos para<small>melhor canalizador em Lisboa</small></span><span class="ok">Feito</span></div>
+          <div class="mr"><span class="ico"><svg class="i"><use href="#i-pin"/></svg></span><span class="grow">Onde estão os clientes<small>Lisboa e arredores</small></span><span class="ok">Feito</span></div>
+          <div class="mr"><span class="ico"><svg class="i"><use href="#i-globe"/></svg></span><span class="grow">Site<small>a-tua-empresa.pt</small></span><span class="ok">Feito</span></div>
+          <div class="done"><svg class="i"><use href="#i-check"/></svg>Está feito. A partir daqui é connosco.</div>
         </div>
-      </li>
-      <li class="ai-passo">
-        <p class="ai-passo-quando">Em 2 dias úteis</p>
+      </div>
+      <div class="stepc" style="color:var(--ink)">
+        <div class="rail"><span class="sq"></span><span class="ln"></span></div>
+        <span class="mono">Em 2 dias úteis</span>
         <h3>A tua análise de IA grátis</h3>
-        <p class="ai-passo-p">20 perguntas que os teus clientes fazem, feitas a todas as IAs. Quem recomendam em vez de ti.</p>
-        <div class="ai-cartao" aria-hidden="true">
-          <p class="ai-cartao-t">Perguntas dos clientes <span>20</span></p>
-          <table class="ai-tabela">
+        <p>20 perguntas que os teus clientes fazem, feitas a todas as IAs. Quem recomendam em vez de ti.</p>
+        <div class="mock" style="color:var(--cream)">
+          <div class="mh">Perguntas dos clientes <span class="mono muted">20</span></div>
+          <table class="qt">
             <tr><th>Pergunta</th><th>ChatGPT</th><th>Gemini</th><th>Google</th></tr>
-            <tr><td>Melhor canalizador em Lisboa</td><td class="r">Concorrente</td><td class="r">Concorrente</td><td class="t">Tu</td></tr>
-            <tr><td>Fuga de água, reparação no dia</td><td class="r">Concorrente</td><td class="n">Ninguém</td><td class="r">Concorrente</td></tr>
-            <tr><td>Preço de desentupimento</td><td class="r">Concorrente</td><td class="r">Concorrente</td><td class="r">Concorrente</td></tr>
-            <tr><td>Avaliações de A Tua Empresa</td><td class="t">Tu</td><td class="e">Errado</td><td class="t">Tu</td></tr>
+            <tr><td>Melhor canalizador em Lisboa</td><td class="n">Concorrente</td><td class="n">Concorrente</td><td class="y">Tu</td></tr>
+            <tr><td>Fuga de água, reparação no dia</td><td class="n">Concorrente</td><td class="n">Ninguém</td><td class="n">Concorrente</td></tr>
+            <tr><td>Preço de desentupimento em Lisboa</td><td class="n">Concorrente</td><td class="n">Concorrente</td><td class="n">Concorrente</td></tr>
+            <tr><td>Avaliações de A Tua Empresa</td><td class="y">Tu</td><td class="n">Errado</td><td class="y">Tu</td></tr>
           </table>
-          <p class="ai-cartao-alerta">O Concorrente A é recomendado em 14 de 20.</p>
+          <div class="done" style="background:rgba(200,64,47,.1);color:#a3281b"><svg class="i"><use href="#i-alert"/></svg>O Concorrente A é recomendado em 14 de 20.</div>
         </div>
-      </li>
-      <li class="ai-passo">
-        <p class="ai-passo-quando">Do dia 1 ao 30</p>
-        <h3>Publicamos</h3>
-        <p class="ai-passo-p">Escrevemos, corrigimos e publicamos. Tu aprovas, ou deixas connosco.</p>
-        <div class="ai-cartao ai-cartao--chat" aria-hidden="true">
-          <p class="ai-cartao-t">Lourenço <span>WhatsApp</span></p>
-          <div class="ai-msg"><img class="ai-msg-av" src="{{base}}assets/img/lourenco-rosto.jpg" width="256" height="256" alt=""><div><b>Lourenço</b> <small>10:42</small><p>A página &ldquo;Melhor canalizador em Lisboa&rdquo; está pronta. Queres ver?</p><p class="ai-msg-link">Os melhores canalizadores em Lisboa, comparados<small>a-tua-empresa.pt</small></p></div></div>
-          <div class="ai-msg"><span class="ai-msg-av ai-msg-av--tu">T</span><div><b>Tu</b> <small>10:47</small><p>Ficou ótima. Pode avançar.</p></div></div>
-          <div class="ai-msg"><img class="ai-msg-av" src="{{base}}assets/img/lourenco-rosto.jpg" width="256" height="256" alt=""><div><b>Lourenço</b> <small>10:51</small><p class="ai-msg-no-ar">No ar: a-tua-empresa.pt/melhor-canalizador-lisboa</p></div></div>
+      </div>
+      <div class="stepc" style="color:var(--blue)">
+        <div class="rail"><span class="sq"></span><span class="ln"></span></div>
+        <span class="mono">Do dia 1 ao 30</span>
+        <h3 style="color:var(--cream)">Publicamos</h3>
+        <p>Escrevemos, corrigimos e publicamos. Tu aprovas, ou deixas connosco.</p>
+        <div class="mock" style="color:var(--cream)">
+          <div class="mh">Lourenço <span class="mono muted">WhatsApp</span></div>
+          <div class="msg"><span class="face" aria-hidden="true"></span><div><b>Lourenço</b><time>10:42</time><br>A página "Melhor canalizador em Lisboa" está pronta. Queres ver?<div class="lk"><b>Os melhores canalizadores em Lisboa, comparados</b>a-tua-empresa.pt</div></div></div>
+          <div class="msg"><span class="av">T</span><div><b>Tu</b><time>10:47</time><br>Ficou ótima. Pode avançar.</div></div>
+          <div class="msg"><span class="face" aria-hidden="true"></span><div><b>Lourenço</b><time>10:51</time><br><span class="ok">No ar</span> <span style="color:var(--blue2)">a-tua-empresa.pt/melhor-canalizador-lisboa</span></div></div>
         </div>
-      </li>
-      <li class="ai-passo">
-        <p class="ai-passo-quando">Todos os meses</p>
-        <h3>Voltamos a verificar</h3>
-        <p class="ai-passo-p">As 50 perguntas, em todas as IAs. Uma página: onde te recomendaram, onde não, e o que vem a seguir.</p>
-        <div class="ai-cartao" aria-hidden="true">
-          <p class="ai-cartao-t">Verificação do mês <span>50 perguntas</span></p>
-          <p class="ai-progresso"><span>ChatGPT</span><i><b style="width:36%"></b></i><em>18/50</em></p>
-          <p class="ai-progresso"><span>Gemini</span><i><b style="width:24%"></b></i><em>12/50</em></p>
-          <p class="ai-progresso"><span>IA do Google</span><i><b style="width:42%"></b></i><em>21/50</em></p>
-          <p class="ai-progresso"><span>Perplexity</span><i><b style="width:18%"></b></i><em>9/50</em></p>
-          <p class="ai-cartao-info">A seguir: 2 páginas de comparação, 1 correção de listagem.</p>
+      </div>
+      <div class="stepc" style="color:var(--blue3)">
+        <div class="rail"><span class="sq"></span><span class="ln"></span></div>
+        <span class="mono">Todos os meses</span>
+        <h3 style="color:var(--cream)">Voltamos a verificar</h3>
+        <p>As 50 perguntas, em todas as IAs. Uma página: onde te recomendaram, onde não, e o que vem a seguir.</p>
+        <div class="mock" style="color:var(--cream)">
+          <div class="mh">Verificação do mês <span class="mono muted">50 perguntas</span></div>
+          <div class="bars">
+            <div><span>ChatGPT</span><span class="b"><i style="width:36%"></i></span><span class="n">18/50</span></div>
+            <div><span>Gemini</span><span class="b"><i style="width:24%"></i></span><span class="n">12/50</span></div>
+            <div><span>IA do Google</span><span class="b"><i style="width:42%"></i></span><span class="n">21/50</span></div>
+            <div><span>Perplexity</span><span class="b"><i style="width:18%"></i></span><span class="n">9/50</span></div>
+          </div>
+          <div class="done"><svg class="i"><use href="#i-arrow"/></svg>A seguir: 2 páginas de comparação, 1 correção de listagem.</div>
         </div>
-      </li>
-    </ol>
-    <button type="button" class="lp-btn lp-btn--lg ai-btn ai-btn--centro" data-abrir-ia>Começar <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></button>
-  </section>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="after how-after"><button class="btn" type="button" data-open>Começar<svg class="i"><use href="#i-arrow"/></svg></button></div>
 
-  <!-- ---------- Tudo o que está incluído ---------- -->
-  <section class="ai-sec">
-    <h2 class="ai-h2">Tudo o que é preciso<br>para te recomendarem.</h2>
-    <div class="ai-grupos">
-      <div class="ai-grupo">
-        <h3>Encontrar as falhas <span>Na primeira semana</span></h3>
+<!-- O QUE ESTÁ INCLUÍDO -->
+<section class="pad" id="o-que-esta-incluido">
+  <div class="wrap">
+    <h2 class="big center rv">Tudo o que é preciso<br>para te recomendarem.</h2>
+    <div class="get">
+      <div class="card c1 rv">
+        <h3>Encontrar as falhas</h3><span class="mono">Na primeira semana</span>
         <ul>
-          <li><b>50 perguntas dos teus clientes</b> feitas ao ChatGPT, ao Gemini, ao Perplexity, ao Claude e ao Google</li>
-          <li><b>Análise completa</b> ao teu site e ao teu Perfil da Empresa no Google</li>
-          <li><b>Mapa da concorrência:</b> quem a IA recomenda em vez de ti, e porquê</li>
-          <li><b>O teu plano para 90 dias</b></li>
+          <li><svg class="i"><use href="#i-msg"/></svg><span><b><span class="num">50</span> perguntas dos teus clientes</b> feitas ao ChatGPT, ao Gemini, ao Perplexity, ao Claude e ao Google</span></li>
+          <li><svg class="i"><use href="#i-search"/></svg><span><b>Análise completa</b> ao teu site e ao teu Perfil da Empresa no Google</span></li>
+          <li><svg class="i"><use href="#i-users"/></svg><span><b>Mapa da concorrência:</b> quem a IA recomenda em vez de ti, e porquê</span></li>
+          <li><svg class="i"><use href="#i-cal"/></svg><span><b>O teu plano para 90 dias</b></span></li>
         </ul>
       </div>
-      <div class="ai-grupo">
-        <h3>Publicar as páginas <span>Todos os meses</span></h3>
+      <div class="card c2 rv">
+        <h3>Publicar as páginas</h3><span class="mono">Todos os meses</span>
         <ul>
-          <li><b>20 artigos</b>, escritos para subir no Google e serem citados</li>
-          <li><b>10 páginas &ldquo;o melhor da tua cidade&rdquo;</b> e de comparação</li>
+          <li><svg class="i"><use href="#i-file"/></svg><span><b><span class="num">20</span> artigos</b>, escritos para subir no Google e serem citados</span></li>
+          <li><svg class="i"><use href="#i-files"/></svg><span><b><span class="num">10</span> páginas "o melhor da tua cidade" e de comparação</b></span></li>
         </ul>
       </div>
-      <div class="ai-grupo">
-        <h3>Vigiar a concorrência <span>Todas as semanas</span></h3>
+      <div class="card c3 rv">
+        <h3>Vigiar a concorrência</h3><span class="mono">Todas as semanas</span>
         <ul>
-          <li><b>Notas sobre a concorrência:</b> o que publicaram e se a IA reparou</li>
+          <li><svg class="i"><use href="#i-eye"/></svg><span><b>Notas sobre a concorrência:</b> o que publicaram e se a IA reparou</span></li>
         </ul>
       </div>
-      <div class="ai-grupo">
-        <h3>Pôr a IA a falar de ti <span>Todos os meses</span></h3>
+      <div class="card c4 rv">
+        <h3>Pôr a IA a falar de ti</h3><span class="mono">Todos os meses</span>
         <ul>
-          <li><b>Menções à tua empresa</b> noutros sites que a IA lê</li>
-          <li><b>Listagens</b> no Bing Places, no Apple Maps e nos diretórios de onde a IA tira informação</li>
-          <li><b>Informação errada sobre ti</b> nas respostas de IA, corrigida na origem</li>
-          <li><b>Site preparado para a IA</b> (dados estruturados e acesso aos robôs das IAs)</li>
+          <li><svg class="i"><use href="#i-link"/></svg><span><b>Menções à tua empresa</b> noutros sites que a IA lê</span></li>
+          <li><svg class="i"><use href="#i-store"/></svg><span><b>Listagens</b> no Bing Places, no Apple Maps e nos diretórios de onde a IA tira informação</span></li>
+          <li><svg class="i"><use href="#i-alert"/></svg><span><b>Informação errada sobre ti</b> nas respostas de IA, corrigida na origem</span></li>
+          <li><svg class="i"><use href="#i-code"/></svg><span><b>Site preparado para a IA</b><span class="tags"><span>dados estruturados</span><span>robôs das IAs</span></span></span></li>
         </ul>
       </div>
-      <div class="ai-grupo">
-        <h3>Corrigir o que está mal <span>Todos os meses</span></h3>
+      <div class="card c5 rv">
+        <h3>Corrigir o que está mal</h3><span class="mono">Todos os meses</span>
         <ul>
-          <li><b>Todas as correções da análise</b>, feitas</li>
-          <li><b>Perfil da Empresa no Google</b> sempre certo</li>
+          <li><svg class="i"><use href="#i-wrench"/></svg><span><b>Todas as correções da análise</b>, feitas</span></li>
+          <li><svg class="i"><use href="#i-pin"/></svg><span><b>Perfil da Empresa no Google</b> sempre certo</span></li>
         </ul>
       </div>
-      <div class="ai-grupo">
-        <h3>Voltar a verificar <span>Todos os meses</span></h3>
+      <div class="card c6 rv">
+        <h3>Voltar a verificar</h3><span class="mono">Todos os meses</span>
         <ul>
-          <li><b>Nova verificação</b> das 50 perguntas, em todas as IAs</li>
-          <li><b>Relatório de uma página:</b> onde te recomendaram, onde não, e o que vem a seguir</li>
+          <li><svg class="i"><use href="#i-refresh"/></svg><span><b>Nova verificação</b> das <span class="num">50</span> perguntas, em todas as IAs</span></li>
+          <li><svg class="i"><use href="#i-chart"/></svg><span><b>Relatório de uma página:</b> onde te recomendaram, onde não, e o que vem a seguir</span></li>
         </ul>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ---------- Olá, é o Lourenço ---------- -->
-  <section class="ai-sec ai-eu">
-    <h2 class="ai-h2 ai-h2--eu">Olá, é o <span class="ai-eu-ic" aria-hidden="true"><img src="{{base}}assets/img/lourenco-rosto.jpg" width="256" height="256" alt=""></span> Lourenço :)</h2>
-    <p>Sou o fundador da <b>LGDigital</b>, em Lisboa. SEO, Google Ads e Meta Ads para empresas locais.</p>
-    <p>Os teus clientes viam dez links azuis. Agora perguntam ao ChatGPT e ao Google a quem ligar, e ligam a quem for recomendado.</p>
-    <p>Não me chamo especialista em IA. Hoje toda a gente é especialista em IA (aVaNçOs TeCnOlÓgIcOs). Nós fazemos o trabalho e depois verificamos o que a IA diz mesmo sobre ti.</p>
-    <p><b>A LGDigital põe a tua empresa na resposta.</b></p>
-  </section>
+<!-- FUNDADOR -->
+<section class="pad founder" id="lourenco">
+  <div class="wrap">
+    <h2 class="rv">olá, é o <span class="face" aria-hidden="true"></span> Lourenço :)</h2>
+    <div class="story rv">
+      <p>Dirijo a <b>LGDigital</b> em Lisboa. SEO, Google Ads e Meta Ads para empresas locais.</p>
+      <p>Os teus clientes viam dez links azuis. Agora perguntam ao ChatGPT e ao Google a quem ligar, e ligam a quem for recomendado.</p>
+      <p>Não me chamo especialista em IA. Hoje toda a gente é especialista em IA (aVaNçOs TeCnOlÓgIcOs). Nós fazemos o trabalho e depois verificamos o que a IA diz mesmo sobre ti.</p>
+      <p class="last">A LGDigital põe a tua empresa na resposta.</p>
+    </div>
+  </div>
+</section>
 
-  <!-- ---------- Preço e garantias ---------- -->
-  <section class="ai-sec">
-    <div class="ai-preco">
-      <div class="ai-preco-esq">
-        <p class="ai-preco-pill">AI SEO feito por nós</p>
-        <p class="ai-preco-valor"><span>€</span>1.000</p>
-        <p class="ai-preco-mes">por mês</p>
-        <p class="ai-preco-p">Mês a mês. Paras quando quiseres. Todas as páginas que fazemos ficam tuas.</p>
-        <div class="ai-preco-acoes">
-          <button type="button" class="lp-btn ai-btn" data-abrir-ia>Começar <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></button>
-          <span>Análise de IA grátis primeiro.</span>
-        </div>
+<!-- PREÇO -->
+<section class="pad" id="preco">
+  <div class="wrap">
+    <div class="pricegrid">
+      <div class="rv">
+        <p class="was" id="was">O nosso trabalho feito por nós começa nos</p>
+        <div class="launch" id="launch" hidden><span class="tag">Só o AI SEO</span><s>4.000&nbsp;&euro; por mês</s></div>
+        <div class="amount" aria-live="off"><sup>&euro;</sup><span id="amount">4.000</span></div>
+        <p class="per">por mês</p>
+        <p class="terms">Primeiros 3 meses pagos à cabeça (3.000&nbsp;&euro;). Depois, mês a mês. Paras quando quiseres. Todas as páginas que fazemos ficam tuas.</p>
+        <div class="buy"><button class="btn" type="button" data-open>Começar<svg class="i"><use href="#i-arrow"/></svg></button><small>Análise de IA grátis primeiro.</small></div>
       </div>
-      <ul class="ai-preco-lista">
-        <li>Encontrar as falhas <span>Na 1.ª semana</span></li>
-        <li>20 artigos e 10 páginas de comparação <span>Todos os meses</span></li>
-        <li>Pôr a IA a falar de ti <span>Todos os meses</span></li>
-        <li>Corrigir o que está mal <span>Todos os meses</span></li>
-        <li>Nova verificação das 50 perguntas <span>Todos os meses</span></li>
-        <li>Vigiar a concorrência <span>Todas as semanas</span></li>
+      <ul class="list rv">
+        <li><span class="ico"><svg class="i"><use href="#i-search"/></svg></span>Encontrar as falhas<span class="mono">Na primeira semana</span></li>
+        <li><span class="ico"><svg class="i"><use href="#i-file"/></svg></span>20 artigos, 10 páginas de comparação<span class="mono">Todos os meses</span></li>
+        <li><span class="ico"><svg class="i"><use href="#i-spark"/></svg></span>Pôr a IA a falar de ti<span class="mono">Todos os meses</span></li>
+        <li><span class="ico"><svg class="i"><use href="#i-wrench"/></svg></span>Corrigir o que está mal<span class="mono">Todos os meses</span></li>
+        <li><span class="ico"><svg class="i"><use href="#i-refresh"/></svg></span>Nova verificação das 50 perguntas<span class="mono">Todos os meses</span></li>
+        <li><span class="ico"><svg class="i"><use href="#i-eye"/></svg></span>Vigiar a concorrência<span class="mono">Todas as semanas</span></li>
       </ul>
     </div>
-    <div class="ai-garantias">
-      <div class="ai-garantia">
-        <h3>Não ficaste contente no fim do primeiro mês?</h3>
-        <p>Devolvemos-te o dinheiro. Diz-nos até ao dia 37.</p>
-      </div>
-      <div class="ai-garantia">
-        <h3>A análise, as correções e 15 páginas não estão no ar em 30 dias?</h3>
-        <p>O segundo mês é por nossa conta.</p>
-      </div>
-      <div class="ai-garantia">
-        <h3>O que não prometemos</h3>
-        <p>Ninguém controla o que uma IA diz. Quem te promete uma menção está a mentir. Nós prometemos o trabalho, dentro do prazo.</p>
-      </div>
+    <div class="guar">
+      <div class="rv"><h3>Não ficaste contente no fim do primeiro mês?</h3><p>Devolvemos-te o dinheiro todo. Diz-nos até ao dia 37.</p></div>
+      <div class="rv"><h3>A análise, as correções e 15 páginas não estão no ar em 30 dias?</h3><p>O segundo mês é grátis.</p></div>
+      <div class="rv"><h3>O que não prometemos</h3><p>Ninguém controla o que uma IA diz. Quem te promete uma menção está a mentir. Nós prometemos o trabalho, dentro do prazo.</p></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ---------- Perguntas ---------- -->
-  <section class="ai-sec ai-duvidas">
-    <h2 class="ai-h2">Ainda a decidir?</h2>
-    <div class="faq ai-faq">
-      <details>
-        <summary>Não posso simplesmente perguntar ao ChatGPT como fazer isto?</summary>
-        <p>Podes. O teu concorrente também. O ChatGPT dá-vos as mesmas dicas aos dois. Depois um cliente pergunta a quem ligar e ele recomenda um de vocês. Seguir as mesmas dicas deixa-vos empatados. Nós pomos-te à frente.</p>
-      </details>
-      <details>
-        <summary>Em quanto tempo vou ver resultados?</summary>
-        <p>A tua análise chega em 2 dias úteis. As páginas e as correções estão no ar até ao dia 30. Numa empresa real, com concorrência real: dá-lhe três meses.</p>
-      </details>
-      <details>
-        <summary>E se não resultar connosco?</summary>
-        <p>Se não ficares contente no fim do primeiro mês, devolvemos-te o dinheiro. Diz-nos até ao dia 37. E se a análise, as correções e as 15 páginas não estiverem no ar em 30 dias, o segundo mês é por nossa conta.</p>
-      </details>
-      <details>
-        <summary>Quanto do meu tempo é que isto ocupa?</summary>
-        <p>Dois minutos para o formulário. Acesso ao teu site e ao teu Perfil da Empresa no Google. Um sim ao que publicamos, ou deixas isso connosco.</p>
-      </details>
-      <details>
-        <summary>Isto é para a minha empresa?</summary>
-        <p>Empresas de serviços locais, empresas com várias lojas ou escritórios, B2B e serviços profissionais. Não é para lojas online nem para startups que ainda não têm clientes. E não é para quem acha que a pesquisa com IA é uma moda passageira. Esses mais vale esperarem que fechem a internet também.</p>
-      </details>
-      <details>
-        <summary>Já temos alguém a tratar do SEO.</summary>
-        <p>Mantém-no. Ele trabalha no Google. Nós trabalhamos no que o ChatGPT, o Gemini e a IA do Google leem sobre ti. Não se atropelam.</p>
-      </details>
-      <details>
-        <summary>Com quem vou trabalhar?</summary>
-        <p>Comigo, em Lisboa. Recebes as novidades por WhatsApp ou por email, como preferires.</p>
-      </details>
-      <details>
-        <summary>O que acontece depois do primeiro mês?</summary>
-        <p>Continua mês a mês. Paras quando quiseres. Tudo o que construímos fica no teu site e continua a funcionar.</p>
-      </details>
-      <details>
-        <summary>É o mesmo que os vossos outros serviços?</summary>
-        <p>É diferente. O SEO, o SEO local, o Google Ads e o Meta Ads são serviços à parte, cada um a partir de 1.000&nbsp;€ por mês. Este é só a parte da IA, por 1.000&nbsp;€ por mês.</p>
-      </details>
+<!-- PERGUNTAS -->
+<section class="pad" id="perguntas" style="padding-top:40px">
+  <div class="wrap faq">
+    <h2 class="big">Ainda a decidir?</h2>
+    <div>
+      <details><summary><span class="fi k1"><svg class="i"><use href="#i-msg"/></svg></span>Não posso simplesmente perguntar ao ChatGPT como fazer isto?<svg class="i plus"><use href="#i-plus"/></svg></summary><p>Podes. O teu concorrente também. O ChatGPT dá-vos as mesmas dicas aos dois. Depois um cliente pergunta a quem ligar e ele recomenda um de vocês. Seguir as mesmas dicas deixa-vos empatados. Nós pomos-te à frente.</p></details>
+      <details><summary><span class="fi k2"><svg class="i"><use href="#i-chart"/></svg></span>Em quanto tempo vou ver resultados?<svg class="i plus"><use href="#i-plus"/></svg></summary><p>A tua análise chega em 2 dias úteis. As páginas e as correções estão no ar até ao dia 30. No nosso próprio teste, as respostas da IA mudaram em cerca de uma semana. Numa empresa real, com concorrência real: dá-lhe três meses.</p></details>
+      <details><summary><span class="fi k3"><svg class="i"><use href="#i-shield"/></svg></span>E se não resultar connosco?<svg class="i plus"><use href="#i-plus"/></svg></summary><p>Se não ficares contente no fim do primeiro mês, devolvemos-te o dinheiro. Diz-nos até ao dia 37. E se a análise, as correções e as 15 páginas não estiverem no ar em 30 dias, o segundo mês é por nossa conta.</p></details>
+      <details><summary><span class="fi k1"><svg class="i"><use href="#i-clock"/></svg></span>Quanto do meu tempo é que isto ocupa?<svg class="i plus"><use href="#i-plus"/></svg></summary><p>Dois minutos para o formulário. Acesso ao teu site e ao teu Perfil da Empresa no Google. Um sim ao que publicamos, ou deixas isso connosco.</p></details>
+      <details><summary><span class="fi k2"><svg class="i"><use href="#i-store"/></svg></span>Isto é para a minha empresa?<svg class="i plus"><use href="#i-plus"/></svg></summary><p>Empresas de serviços locais, empresas com várias lojas ou escritórios, B2B e serviços profissionais. Em português ou em inglês. Não é para lojas online nem para startups que ainda não têm clientes. E não é para quem acha que a pesquisa com IA é uma moda passageira. Esses mais vale esperarem que fechem a internet também.</p></details>
+      <details><summary><span class="fi k3"><svg class="i"><use href="#i-wrench"/></svg></span>Já temos alguém a tratar do SEO.<svg class="i plus"><use href="#i-plus"/></svg></summary><p>Mantém-no. Ele trabalha no Google. Nós trabalhamos no que o ChatGPT, o Gemini e a IA do Google leem sobre ti. Não se atropelam.</p></details>
+      <details><summary><span class="fi k1"><svg class="i"><use href="#i-users"/></svg></span>Com quem vou trabalhar?<svg class="i plus"><use href="#i-plus"/></svg></summary><p>Comigo e com a minha equipa, em Lisboa. Recebes as novidades por WhatsApp ou por email, como preferires.</p></details>
+      <details><summary><span class="fi k2"><svg class="i"><use href="#i-cal"/></svg></span>O que acontece depois dos três meses?<svg class="i plus"><use href="#i-plus"/></svg></summary><p>Continua mês a mês. Paras quando quiseres. Tudo o que construímos fica no teu site e continua a funcionar.</p></details>
+      <details><summary><span class="fi k3"><svg class="i"><use href="#i-files"/></svg></span>É o mesmo que os vossos outros serviços?<svg class="i plus"><use href="#i-plus"/></svg></summary><p>É diferente. Os anúncios e o SEO feitos por nós começam nos 4.000&nbsp;&euro; por mês. Este é só a parte da IA, por 1.000&nbsp;&euro;.</p></details>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ---------- Fecho ---------- -->
-  <section class="ai-fecho">
-    <h2 class="ai-h2 ai-h2--centro"><span>Os teus clientes estão a perguntar.</span><br>Sê tu a resposta.</h2>
-    <form class="ai-pergunta" id="ai-pergunta">
-      <p class="ai-bolha-ia"><span class="ai-ponto ai-ponto--gpt"></span>ChatGPT</p>
-      <label class="ai-pergunta-q" for="ai-para">Para o que é que te devo recomendar?</label>
-      <div class="ai-pergunta-linha">
-        <input id="ai-para" name="para" autocomplete="off" placeholder="melhor canalizador em Lisboa">
-        <button type="submit" class="lp-btn ai-btn">Começar <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></button>
-      </div>
-    </form>
-    <p class="ai-privacidade">LGDigital, Lisboa. As tuas respostas vão só para a LGDigital e são apagadas ao fim de 12 meses. Dúvidas: <a href="mailto:lourenco@lgdigital.pt">lourenco@lgdigital.pt</a></p>
-  </section>
-
-  <!-- ---------- Formulário: análise de IA grátis ---------- -->
-  <dialog class="ai-dlg" id="ai-dlg" aria-labelledby="ai-dlg-t">
-    <div class="ai-dlg-topo">
-      <p id="ai-dlg-t"><span class="ai-quem-ic" aria-hidden="true"><img src="{{base}}assets/img/lourenco-rosto.jpg" width="256" height="256" alt=""></span>A tua análise de IA grátis</p>
-      <button type="button" class="ai-dlg-fechar" aria-label="Fechar">&times;</button>
+<!-- FECHO -->
+<section class="closing" id="analise">
+  <div class="wrap">
+    <h2 class="big rv"><span class="soft">Os teus clientes estão a perguntar.</span><br>Sê tu a resposta.</h2>
+    <div class="ask rv">
+      <div class="bar"><span class="dot"></span>ChatGPT</div>
+      <div class="mid">Para o que é que te devo recomendar?</div>
+      <form id="ask" novalidate>
+        <label class="sr" for="ask-for">Para o que é que o ChatGPT te deve recomendar?</label>
+        <input id="ask-for" name="business" maxlength="200" autocomplete="off" placeholder="melhor canalizador em Lisboa">
+        <button class="btn" type="submit">Começar<svg class="i"><use href="#i-arrow"/></svg></button>
+      </form>
     </div>
-    <div class="ai-dlg-barra"><span></span></div>
-    <div class="ai-dlg-ecra" aria-live="polite"></div>
-  </dialog>
+  </div>
+</section>
