@@ -692,8 +692,8 @@ article.lx-serv:hover{transform:none;box-shadow:none;}
 @keyframes ai-pisca{50%{opacity:0;}}
 .ai-topo-acoes{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;margin-top:40px;}
 .ai-quem{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#505050;}
-.ai-quem-ic{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:#000;}
-.ai-quem-ic img{width:15px;height:auto;}
+.ai-quem-ic{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;overflow:hidden;background:#DDD8D0;}
+.ai-quem-ic img{width:100%;height:100%;object-fit:cover;}
 .ai-verificamos{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;margin-top:56px;
   font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#8A847A;}
 .ai-verificamos::before,.ai-verificamos::after{content:"";width:90px;height:1px;background:#CFC8BD;}
@@ -734,6 +734,21 @@ article.lx-serv:hover{transform:none;box-shadow:none;}
 .ai-lista-n b{font-weight:600;}
 .ai-stat-p{margin-top:10px;font-size:12px;line-height:1.4;color:#8A847A;}
 .ai-nota{margin-top:14px;font-size:12px;color:#8A847A;}
+/* Testámos em nós primeiro (como a Prof) */
+.ai-sub{max-width:640px;margin-top:14px;font-size:17px;line-height:1.55;color:#5D5850;}
+.ai-provas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:44px;}
+.ai-prova{display:flex;flex-direction:column;padding:26px;border-radius:22px;background:#DFF1FF;}
+.ai-prova-lab{display:flex;align-items:center;gap:8px;font-size:15px;color:#0B0B0A;}
+.ai-prova-lab svg{color:#0099FF;}
+.ai-prova h3{margin-top:16px;font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-weight:400;font-size:26px;line-height:1.1;color:#0B0B0A;}
+.ai-prova-pill{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;margin-top:22px;padding:12px 14px;border-radius:12px;background:#0099FF;color:#fff;font-size:15px;}
+.ai-prova-pill span{display:inline-flex;align-items:center;gap:7px;}
+.ai-prova-pill b{font-weight:500;}
+.ai-prova-resp{margin-top:auto;padding:16px;border:1px solid rgba(0,119,199,.18);border-radius:14px;background:#fff;font-size:14px;line-height:1.5;color:#0B0B0A;}
+.ai-prova-pill+.ai-prova-resp{margin-top:40px;}
+.ai-prova-h{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:12px;}
+.ai-prova-q{margin-bottom:8px;font-weight:500;}
+.ai-prova-resp mark{padding:0 4px;border-radius:4px;background:rgba(0,153,255,.25);color:#0B0B0A;}
 
 /* como funciona */
 .ai-passos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:48px 0 0;padding:0;list-style:none;text-align:left;}
@@ -756,7 +771,10 @@ article.lx-serv:hover{transform:none;box-shadow:none;}
 .ai-tabela td.n{color:#8A847A;}
 .ai-tabela td.e{color:#B54708;}
 .ai-cartao-alerta{margin-top:10px;padding:8px 10px;border-radius:8px;background:#FDECEC;color:#B42318;font-size:12px;}
-.ai-msg{padding:7px 0;font-size:12.5px;line-height:1.45;}
+.ai-msg{display:flex;align-items:flex-start;gap:9px;padding:7px 0;font-size:12.5px;line-height:1.45;}
+.ai-msg>div{min-width:0;flex:1;}
+.ai-msg-av{flex:none;width:28px;height:28px;border-radius:50%;object-fit:cover;}
+.ai-msg-av--tu{display:grid;place-items:center;background:#455EF9;color:#fff;font-size:12px;font-weight:600;}
 .ai-msg small{margin-left:4px;font-size:11px;color:#8A847A;}
 .ai-msg p{margin-top:2px;}
 .ai-msg-link{margin-top:6px !important;padding:6px 8px;border-left:3px solid #455EF9;background:#F5F7FF;color:#0B57D0;font-size:12px;}
@@ -781,8 +799,8 @@ article.lx-serv:hover{transform:none;box-shadow:none;}
 /* olá, é o Lourenço */
 .ai-eu{max-width:660px;margin:0 auto;text-align:center;}
 .ai-h2--eu{font-size:80px;line-height:1.05;}
-.ai-eu-ic{display:inline-grid;place-items:center;width:.8em;height:.8em;border-radius:50%;background:#000;vertical-align:-.06em;}
-.ai-eu-ic img{width:.46em;height:auto;}
+.ai-eu-ic{display:inline-block;width:.9em;height:.9em;border-radius:50%;overflow:hidden;vertical-align:-.12em;background:#DDD8D0;}
+.ai-eu-ic img{display:block;width:100%;height:100%;object-fit:cover;}
 .ai-eu p{margin-top:18px;font-size:17px;line-height:1.6;color:#505050;}
 .ai-eu b{color:#0B0B0A;}
 
@@ -877,6 +895,8 @@ article.lx-serv:hover{transform:none;box-shadow:none;}
   .ai-ias{gap:8px 18px;font-size:15px;}
   .ai-sec{padding-top:80px;}
   .ai-h2{font-size:36px;}
+  .ai-provas{grid-template-columns:1fr;}
+  .ai-prova h3{font-size:22px;}
   .ai-h2--eu{font-size:48px;}
   .ai-stats,.ai-grupos,.ai-garantias{grid-template-columns:1fr;}
   .ai-passos{grid-auto-columns:minmax(270px,86%);}
