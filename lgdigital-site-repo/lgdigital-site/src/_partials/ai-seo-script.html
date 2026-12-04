@@ -75,9 +75,16 @@
   var how = document.getElementById("como-funciona"), rail = document.getElementById("track");
   var rails = rail.querySelectorAll(".ln");
   var desk = window.matchMedia("(min-width: 981px) and (prefers-reduced-motion: no-preference)");
+  // quanto a fila tem de andar: até ao último cartão + a margem da direita,
+  // contando com a barra de scroll (senão o último cartão fica cortado)
+  function trackExtra() {
+    var pr = parseFloat(getComputedStyle(rail).paddingRight) || 0;
+    var last = rail.lastElementChild;
+    return Math.max(0, last.offsetLeft + last.offsetWidth + pr - document.documentElement.clientWidth);
+  }
   function sizeHow() {
     if (!desk.matches) { how.style.height = ""; rail.style.transform = ""; rails.forEach(function (r) { r.style.setProperty("--p", "100%"); }); return; }
-    var extra = Math.max(0, rail.scrollWidth - window.innerWidth);
+    var extra = trackExtra();
     how.style.height = (window.innerHeight + extra) + "px";
     moveHow();
   }
@@ -85,7 +92,7 @@
     if (!desk.matches) return;
     var r = how.getBoundingClientRect(), total = how.offsetHeight - window.innerHeight;
     var p = total > 0 ? Math.min(Math.max(-r.top / total, 0), 1) : 0;
-    var extra = Math.max(0, rail.scrollWidth - window.innerWidth);
+    var extra = trackExtra();
     rail.style.transform = "translate3d(" + (-p * extra) + "px,0,0)";
     var n = rails.length;
     rails.forEach(function (rl, i) { var local = Math.min(Math.max(p * n - i, 0), 1); rl.style.setProperty("--p", (local * 100) + "%"); });
