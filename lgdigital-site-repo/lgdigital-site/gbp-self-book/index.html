@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,700&family=Source+Serif+4:ital,wght@1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/landing.css?v=a884206d">
+<link rel="stylesheet" href="../assets/css/landing.css?v=c3de7ce8">
 
 </head>
 <body class="tema-landing">
@@ -91,25 +91,41 @@
   <section class="gbp-sec">
     <p class="gbp-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M 5 10 L 8.5 13.5 L 15 7 M 20 10 C 20 15.523 15.523 20 10 20 C 4.477 20 0 15.523 0 10 C 0 4.477 4.477 0 10 0 C 15.523 0 20 4.477 20 10 Z" transform="translate(2 2)"/></svg>O Top 3</p>
     <h2 class="gbp-h2">O Que é o <em class="gbp-serif">Top 3</em> do Google?</h2>
-    <div class="gbp-cartoes">
-      <article class="gbp-cartao">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/><path d="M21 21l-4.35-4.35"/></svg>
-        <h3>1. Alguém procura o que fazes</h3>
-        <p>Quando alguém pesquisa "canalizador perto de mim" ou "dentista em Lisboa", o Google
-          mostra um mapa com só 3 empresas, antes dos sites.</p>
-      </article>
-      <article class="gbp-cartao">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><path d="M12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>
-        <h3>2. Só 3 empresas aparecem</h3>
-        <p>Esse é o top 3. Quem lá está recebe as chamadas e os pedidos de orçamento. Quem está
-          em 4.º só aparece a quem carrega em "Mais empresas".</p>
-      </article>
-      <article class="gbp-cartao">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-        <h3>3. Nós pomos-te lá</h3>
-        <p>Tratamos do teu Perfil da Empresa no Google, do teu site e dos diretórios para seres
-          uma dessas 3 empresas na tua zona. Em 90 dias, ou continuamos de graça até lá chegares.</p>
-      </article>
+    <div class="gbp-t3">
+      <div class="gbp-t3-google" aria-hidden="true">
+        <p class="gbp-t3-pesq"><svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/><path d="M21 21l-4.35-4.35"/></svg>canalizador perto de mim</p>
+        <p class="gbp-t3-tit">Empresas</p>
+        <ol>
+        <li class="gbp-t3-emp gbp-t3-emp--tu">
+          <span class="gbp-t3-n">1</span>
+          <span class="gbp-t3-info"><b>A Tua Empresa</b><span><i>★★★★★</i> 5,0 · Aberto</span></span>
+          <span class="gbp-t3-lig">Ligar</span>
+        </li>
+        <li class="gbp-t3-emp">
+          <span class="gbp-t3-n">2</span>
+          <span class="gbp-t3-info"><b>Concorrente</b><span><i>★★★★☆</i> 4,6 · Aberto</span></span>
+          <span class="gbp-t3-lig">Ligar</span>
+        </li>
+        <li class="gbp-t3-emp">
+          <span class="gbp-t3-n">3</span>
+          <span class="gbp-t3-info"><b>Concorrente</b><span><i>★★★★☆</i> 4,4 · Aberto</span></span>
+          <span class="gbp-t3-lig">Ligar</span>
+        </li>
+        </ol>
+        <p class="gbp-t3-mais">Mais empresas &rarr;</p>
+        <p class="gbp-t3-fora"><span class="gbp-t3-n">4</span> Daqui para baixo, quase ninguém vê</p>
+      </div>
+      <ol class="gbp-t3-passos">
+        <li><span>01</span><div><h3>Alguém procura o que fazes</h3>
+          <p>Quando alguém pesquisa "canalizador perto de mim" ou "dentista em Lisboa", o Google
+          mostra um mapa com só 3 empresas, antes dos sites.</p></div></li>
+        <li><span>02</span><div><h3>Só 3 empresas aparecem</h3>
+          <p>Esse é o top 3. Quem lá está recebe as chamadas e os pedidos de orçamento. Quem está
+          em 4.º só aparece a quem carrega em "Mais empresas".</p></div></li>
+        <li><span>03</span><div><h3>Nós pomos-te lá</h3>
+          <p>Tratamos do teu Perfil da Empresa no Google, do teu site e dos diretórios para seres
+          uma dessas 3 empresas na tua zona. Em 90 dias, ou continuamos de graça até lá chegares.</p></div></li>
+      </ol>
     </div>
   </section>
 

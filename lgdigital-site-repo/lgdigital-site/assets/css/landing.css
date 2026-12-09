@@ -369,6 +369,34 @@ a.lp-pessoa:hover .lp-pessoa-foto img{transform:scale(1.03);}
 .gbp-plano-lista li::before{content:"";position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;
   background:#329625 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;}
 .gbp-plano-btn{width:100%;}
+/* /gbp-self-book/: secção "O Que é o Top 3" (lista do Google à esquerda, passos à direita) */
+.gbp-t3{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:56px;align-items:center;margin-top:40px;text-align:left;}
+.gbp-t3-google{padding:22px;border-radius:16px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.08);}
+.gbp-t3-pesq{display:flex;align-items:center;gap:10px;padding:12px 18px;border:1px solid #E6E1D8;border-radius:50px;font-size:15px;color:#3A362F;}
+.gbp-t3-pesq svg{flex:none;width:18px;height:18px;color:#5F5A52;}
+.gbp-t3-tit{margin:20px 0 8px;font-size:18px;font-weight:600;}
+.gbp-t3-google ol{margin:0;padding:0;list-style:none;}
+.gbp-t3-emp{display:flex;align-items:center;gap:14px;padding:14px 10px;border-top:1px solid #EEE;}
+.gbp-t3-emp--tu{margin:0 -10px;padding:14px 20px;border:0;border-radius:12px;background:#EEF6EF;box-shadow:inset 0 0 0 2px #329625;}
+.gbp-t3-emp--tu + .gbp-t3-emp{border-top:0;}
+.gbp-t3-n{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#8C877F;color:#fff;font-size:14px;font-weight:700;}
+.gbp-t3-emp--tu .gbp-t3-n{background:#329625;}
+.gbp-t3-info{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;}
+.gbp-t3-info b{font-size:16px;font-weight:600;}
+.gbp-t3-info span{font-size:13px;color:#7A746A;}
+.gbp-t3-info i{font-style:normal;color:#F5B400;letter-spacing:1px;}
+.gbp-t3-lig{flex:none;padding:6px 14px;border-radius:50px;background:#000;color:#fff;font-size:13px;font-weight:600;}
+.gbp-t3-emp:not(.gbp-t3-emp--tu) .gbp-t3-lig{background:#fff;color:#000;box-shadow:inset 0 0 0 1px #D6D0C6;}
+.gbp-t3-mais{margin-top:6px;padding:12px 10px 0;border-top:1px solid #EEE;font-size:14px;font-weight:600;color:#1A73E8;}
+.gbp-t3-fora{display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px 10px;border:1px dashed #D6D0C6;border-radius:12px;
+  font-size:14px;color:#A39D93;opacity:.8;}
+.gbp-t3-fora .gbp-t3-n{background:#D6D0C6;}
+.gbp-t3-passos{display:flex;flex-direction:column;gap:30px;margin:0;padding:0;list-style:none;}
+.gbp-t3-passos li{display:flex;gap:20px;}
+.gbp-t3-passos li > span{flex:none;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:700;font-size:40px;line-height:.9;color:#455EF9;}
+.gbp-t3-passos h3{margin:0;font-size:20px;font-weight:600;line-height:1.2;}
+.gbp-t3-passos p{margin-top:8px;font-size:16px;line-height:1.45;color:#505050;}
+
 .gbp-plano-topo{display:flex;flex-direction:column;align-items:center;}
 .gbp-plano-topo .gbp-h1{margin-top:20px;}
 .gbp-plano-topo .gbp-plano-tag{font-size:18px;vertical-align:8px;}
@@ -384,12 +412,16 @@ a.lp-pessoa:hover .lp-pessoa-foto img{transform:scale(1.03);}
 .gbp-inc li svg{flex:none;width:18px;height:18px;margin-top:1px;color:#329625;}
 .gbp-inc-sep{grid-column:1 / -1;margin-top:20px;font-size:20px;font-weight:600;text-align:center;}
 .gbp-plano-outros{margin-top:18px;font-size:15px;}
+.gbp-form--plano{margin-top:28px;}
+.gbp-form--plano .gbp-form-fim{justify-content:center;}
+@media(max-width:560px){.gbp-form--plano{grid-template-columns:1fr;}.gbp-form--plano .lp-btn{width:100%;}}
 .gbp-plano-outros a{color:#000;text-decoration:underline;text-underline-offset:3px;}
 .gbp-passos li b + span{margin-left:0;}
 
 @media(max-width:1000px){
   .gbp-dif{grid-template-columns:1fr;gap:24px;}
   .gbp-planos{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto;}
+  .gbp-t3{grid-template-columns:1fr;gap:40px;max-width:560px;margin-left:auto;margin-right:auto;}
   .gbp-topo-lado{grid-template-columns:1fr;gap:32px;}
 }
 @media(max-width:720px){
