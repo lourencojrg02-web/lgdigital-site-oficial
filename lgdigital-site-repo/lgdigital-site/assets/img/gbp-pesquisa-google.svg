@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 530" width="730" height="530" role="img" aria-labelledby="t d">
+  <title id="t">Pesquisa no Google com a tua empresa em 1.º lugar</title>
+  <desc id="d">Ilustração de uma pesquisa "canalizador perto de mim" no Google: um mapa e as 3 empresas do top 3, com a tua empresa em primeiro lugar.</desc>
+  <defs>
+    <clipPath id="c"><rect width="730" height="530" rx="16"/></clipPath>
+    <clipPath id="m"><rect x="30" y="170" width="670" height="118" rx="12"/></clipPath>
+    <linearGradient id="fim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#c)" font-family="Arial, Helvetica, sans-serif">
+    <rect width="730" height="530" fill="#fff"/>
+
+    <!-- caixa de pesquisa -->
+    <rect x="30" y="26" width="670" height="52" rx="26" fill="#fff" stroke="#DFE1E5" stroke-width="1.5"/>
+    <text x="58" y="58" font-size="18" fill="#202124">canalizador perto de mim</text>
+    <circle cx="664" cy="49" r="8" fill="none" stroke="#4285F4" stroke-width="2.6"/>
+    <path d="M670 55l7 7" stroke="#4285F4" stroke-width="2.6" stroke-linecap="round"/>
+
+    <!-- separadores -->
+    <g font-size="14" fill="#5F6368">
+      <text x="44" y="116" fill="#1A73E8" font-weight="700">Tudo</text>
+      <text x="108" y="116">Mapas</text>
+      <text x="180" y="116">Imagens</text>
+      <text x="262" y="116">Notícias</text>
+    </g>
+    <rect x="38" y="125" width="44" height="3" rx="1.5" fill="#1A73E8"/>
+    <rect x="0" y="128" width="730" height="1" fill="#EBEBEB"/>
+
+    <text x="30" y="157" font-size="20" fill="#202124">Empresas</text>
+
+    <!-- mapa -->
+    <g clip-path="url(#m)">
+      <rect x="30" y="170" width="670" height="118" fill="#E8EAED"/>
+      <path d="M520 170c40 20 110 10 180 40v78H470c10-40 10-90 50-118z" fill="#D4E8D0"/>
+      <path d="M30 255c80-15 160-5 230 10s120 20 150 23H30z" fill="#C6DDF2"/>
+      <g fill="none" stroke="#fff" stroke-linecap="round">
+        <path d="M30 205H700M30 245H700M150 170V288M330 170V288M560 170V288" stroke-width="8"/>
+        <path d="M30 185L700 270M90 170L260 288M440 170L380 288M620 170L700 230" stroke-width="5"/>
+      </g>
+      <g fill="#EA4335" stroke="#fff" stroke-width="1.5">
+        <path d="M380 196c-9 0-16 7-16 16 0 12 16 26 16 26s16-14 16-26c0-9-7-16-16-16z"/>
+        <path d="M250 218c-8 0-14 6-14 14 0 10 14 23 14 23s14-13 14-23c0-8-6-14-14-14z"/>
+        <path d="M510 226c-8 0-14 6-14 14 0 10 14 23 14 23s14-13 14-23c0-8-6-14-14-14z"/>
+      </g>
+      <g fill="#fff" font-size="11" font-weight="700" text-anchor="middle">
+        <text x="380" y="216">1</text><text x="250" y="236">2</text><text x="510" y="244">3</text>
+      </g>
+    </g>
+
+    <!-- 1.º: a tua empresa -->
+    <rect x="22" y="300" width="686" height="70" rx="12" fill="#EEF6EF" stroke="#329625" stroke-width="2"/>
+    <text x="44" y="328" font-size="18" fill="#1A0DAB" font-weight="700">A Tua Empresa</text>
+    <rect x="188" y="313" width="34" height="20" rx="10" fill="#329625"/>
+    <text x="205" y="327" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1.º</text>
+    <text x="44" y="352" font-size="14" fill="#70757A">5,0 <tspan fill="#FBBC04">★★★★★</tspan> (87) · Canalizador</text>
+    <text x="312" y="352" font-size="14" fill="#188038">Aberto</text>
+
+    <!-- 2.º e 3.º -->
+    <rect x="30" y="384" width="670" height="1" fill="#EBEBEB"/>
+    <text x="44" y="412" font-size="18" fill="#1A0DAB">Concorrente</text>
+    <text x="44" y="436" font-size="14" fill="#70757A">4,6 <tspan fill="#FBBC04">★★★★★</tspan> (52) · Canalizador</text>
+    <text x="312" y="436" font-size="14" fill="#188038">Aberto</text>
+    <rect x="30" y="452" width="670" height="1" fill="#EBEBEB"/>
+    <text x="44" y="480" font-size="18" fill="#1A0DAB">Concorrente</text>
+    <text x="44" y="504" font-size="14" fill="#70757A">4,4 <tspan fill="#FBBC04">★★★★☆</tspan> (31) · Canalizador</text>
+    <text x="312" y="504" font-size="14" fill="#188038">Aberto</text>
+
+    <!-- botões Website / Direções -->
+    <g fill="none" stroke="#DADCE0" stroke-width="1.5">
+      <circle cx="590" cy="335" r="18" fill="#fff"/><circle cx="650" cy="335" r="18" fill="#fff"/>
+      <circle cx="590" cy="420" r="18"/><circle cx="650" cy="420" r="18"/>
+      <circle cx="590" cy="488" r="18"/><circle cx="650" cy="488" r="18"/>
+    </g>
+    <g fill="#1A73E8">
+      <circle cx="590" cy="335" r="6"/><path d="M644 335l6-6 6 6-6 6z"/>
+      <circle cx="590" cy="420" r="6"/><path d="M644 420l6-6 6 6-6 6z"/>
+      <circle cx="590" cy="488" r="6"/><path d="M644 488l6-6 6 6-6 6z"/>
+    </g>
+    <rect x="0" y="470" width="730" height="60" fill="url(#fim)"/>
+  </g>
+</svg>
