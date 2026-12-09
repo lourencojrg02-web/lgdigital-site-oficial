@@ -1,5 +1,5 @@
 <!-- ==================== /gbp-self-book (SEO Local, com planos) ==================== -->
-<!-- Igual à /gbp/ (pedido do Lourenço, 09/12/2026), mas sem calendário, sem chamada e
+<!-- Como a /gbp/ (pedido do Lourenço, 09/12/2026), mas sem vídeo (topo em duas colunas), sem calendário, sem chamada e
      sem candidatura: no fim tem 3 planos. Cada plano abre a sua página
      (/gbp-self-book/primeira-pagina/, /top-3/, /top-3-3-meses/) e daí segue para o
      Stripe. O conteúdo dos planos vem do SOP de SEO Local: Primeira Página = fase
@@ -20,12 +20,19 @@
 
 <main class="gbp" id="conteudo">
 
-  <!-- ---------- Topo: título e vídeo ---------- -->
-  <section class="gbp-topo">
-    <h1 class="gbp-h1"><b>As ÚNICAS duas coisas</b> que precisas de saber sobre marketing</h1>
-    <!-- vídeo da /gbp/ (Wistia), código tal como o Wistia o dá -->
-    <div class="lp-video gbp-video lp-video--wistia">
-      <script src="https://fast.wistia.com/player.js" async></script><script src="https://fast.wistia.com/embed/wxdrtqyuvg.js" async type="module"></script><style>wistia-player[media-id='wxdrtqyuvg']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/wxdrtqyuvg/swatch'); display: block; filter: blur(5px); padding-top:56.25%; }</style> <wistia-player media-id="wxdrtqyuvg" aspect="1.7777777777777777"></wistia-player>
+  <!-- ---------- Topo: duas colunas (texto e botão | resultado real no Google) ----------
+       Sem vídeo, a pedido do Lourenço (09/12/2026). A imagem é uma captura real:
+       a Arquitetura 501 em 1.º no Google para "arquiteto Braga". -->
+  <section class="gbp-topo gbp-topo--lado">
+    <div class="gbp-topo-lado">
+      <div class="gbp-topo-txt">
+        <h1 class="gbp-h1">Põe a tua empresa no <b>top 3 do Google</b></h1>
+        <p>Quando alguém na tua zona procura o que fazes, aparece primeiro quem está no top 3 do Google Maps. Tratamos do teu Perfil da Empresa no Google, do teu site e dos diretórios para essa empresa seres tu.</p>
+        <p>Escolhe o teu plano, paga online e começamos.</p>
+        <a class="lp-btn lp-btn--lg lx-topo-btn" href="#planos">Ver Planos <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></a>
+      </div>
+      <img class="gbp-topo-img" src="{{base}}assets/img/resultados/arq501-google.webp" width="873" height="492"
+        alt="Pesquisa arquiteto Braga no Google: a Arquitetura 501, cliente da LGDigital, aparece em primeiro no Google Maps">
     </div>
 
     <ul class="gbp-etiquetas">
@@ -251,7 +258,7 @@
           <li>Uma página para cada serviço</li>
           <li>Uma página para cada zona onde trabalhas</li>
           <li>Mais diretórios e ligações entre páginas</li>
-          <li>Top 3 em 90 dias, ou trabalhamos de graça até lá</li>
+          <li>Top 3 em 90 dias, ou trabalhamos de graça até lá chegares</li>
         </ul>
         <a class="lp-btn gbp-plano-btn" href="{{base}}gbp-self-book/top-3/">Ver plano</a>
       </article>
@@ -262,7 +269,7 @@
         <ul class="gbp-plano-lista">
           <li>O mesmo trabalho do plano Top 3</li>
           <li>Pagas de 3 em 3 meses</li>
-          <li>Top 3 em 90 dias, ou trabalhamos de graça até lá</li>
+          <li>Top 3 em 90 dias, ou trabalhamos de graça até lá chegares</li>
         </ul>
         <a class="lp-btn gbp-plano-btn" href="{{base}}gbp-self-book/top-3-3-meses/">Ver plano</a>
       </article>
