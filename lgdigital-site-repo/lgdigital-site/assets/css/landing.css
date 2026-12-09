@@ -355,8 +355,41 @@ a.lp-pessoa:hover .lp-pessoa-foto img{transform:scale(1.03);}
 .gbp-form.lp-form--feito label,.gbp-form.lp-form--feito .lp-btn{display:none;}
 .gbp-form.lp-form--feito .lp-msg--ok{padding:14px 16px;border-radius:8px;background:#fff;font-size:16px;}
 
+/* /gbp-self-book/: os 3 planos e as páginas de cada plano */
+.gbp-planos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:40px;text-align:left;}
+.gbp-plano{display:flex;flex-direction:column;padding:30px;border-radius:10px;background:#fff;}
+.gbp-plano h3{margin:0;font-size:20px;font-weight:600;line-height:1.2;}
+.gbp-plano-tag{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:6px;background:#455EF9;color:#fff;
+  font-size:13px;font-weight:600;vertical-align:3px;}
+.gbp-plano-preco{margin-top:18px;font-size:16px;color:#505050;}
+.gbp-plano-preco b{font-size:44px;font-weight:600;line-height:1;letter-spacing:-.03em;color:#000;}
+.gbp-plano-nota{margin-top:8px;font-size:14px;color:#329625;font-weight:500;}
+.gbp-plano-lista{display:flex;flex-direction:column;gap:12px;flex:1;margin:24px 0 28px;padding:20px 0 0;border-top:1px solid #EEE;list-style:none;}
+.gbp-plano-lista li{position:relative;padding-left:26px;font-size:15px;line-height:1.35;color:#333;}
+.gbp-plano-lista li::before{content:"";position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;
+  background:#329625 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;}
+.gbp-plano-btn{width:100%;}
+.gbp-plano-topo{display:flex;flex-direction:column;align-items:center;}
+.gbp-plano-topo .gbp-h1{margin-top:20px;}
+.gbp-plano-topo .gbp-plano-tag{font-size:18px;vertical-align:8px;}
+.gbp-plano-preco--grande{margin-top:24px;font-size:20px;}
+.gbp-plano-preco--grande b{font-size:72px;}
+.gbp-plano-intro{max-width:640px;margin:22px 0 32px;font-size:18px;line-height:1.45;color:#505050;}
+.gbp-plano-topo .gbp-plano-nota{margin-top:14px;color:#505050;}
+.gbp-incs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:40px;text-align:left;}
+.gbp-inc{padding:30px;border-radius:10px;background:#fff;}
+.gbp-inc h3{margin:0;font-size:18px;font-weight:600;line-height:1.2;}
+.gbp-inc ul{display:flex;flex-direction:column;gap:12px;margin:18px 0 0;padding:0;list-style:none;}
+.gbp-inc li{display:flex;gap:10px;font-size:15px;line-height:1.4;color:#333;}
+.gbp-inc li svg{flex:none;width:18px;height:18px;margin-top:1px;color:#329625;}
+.gbp-inc-sep{grid-column:1 / -1;margin-top:20px;font-size:20px;font-weight:600;text-align:center;}
+.gbp-plano-outros{margin-top:18px;font-size:15px;}
+.gbp-plano-outros a{color:#000;text-decoration:underline;text-underline-offset:3px;}
+.gbp-passos li b + span{margin-left:0;}
+
 @media(max-width:1000px){
   .gbp-dif{grid-template-columns:1fr;gap:24px;}
+  .gbp-planos{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto;}
   .gbp-topo-lado{grid-template-columns:1fr;gap:32px;}
 }
 @media(max-width:720px){
@@ -364,6 +397,8 @@ a.lp-pessoa:hover .lp-pessoa-foto img{transform:scale(1.03);}
   .gbp-topo{padding:48px 0 56px;}
   .gbp-h1{font-size:32px;}
   .gbp-etiquetas,.gbp-cartoes{grid-template-columns:1fr;}
+  .gbp-incs{grid-template-columns:1fr;}
+  .gbp-plano-preco--grande b{font-size:56px;}
   .gbp-sec{padding-top:80px;}
   .gbp-h2{font-size:26px;}
   .gbp-h2--faq{font-size:28px;}

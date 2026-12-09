@@ -198,6 +198,25 @@ PAGES = [
          nome="Top 3 no Google Maps", title="LGDigital | Agência de Marketing Digital em Lisboa",
          desc="A LGDigital é uma agência de marketing digital que se torna o teu departamento de marketing, sempre que precisares."),
 
+    # /gbp-self-book/: igual à /gbp/, mas sem calendário nem candidatura, com 3
+    # planos no fim; cada plano tem a sua página, que segue para o Stripe.
+    dict(out="gbp-self-book/index.html", src="gbp-self-book", base="../", home="../",
+         body="tema-landing", noindex=True, css="landing.css", fontes=FONTES_GBP, cor="#EFEBE5",
+         nome="Top 3 no Google Maps: planos", title="LGDigital | Planos de SEO Local: Primeira Página e Top 3 no Google",
+         desc="Escolhe o teu plano de SEO local: primeira página no Google por 300 € por mês ou top 3 no Google por 399 € por mês. Sem fidelização."),
+    dict(out="gbp-self-book/primeira-pagina/index.html", src="gbp-self-book-primeira-pagina", base="../../", home="../../",
+         body="tema-landing", noindex=True, css="landing.css", fontes=FONTES_GBP, cor="#EFEBE5",
+         nome="Primeira Página no Google", title="Primeira Página no Google | 300 € por mês | LGDigital",
+         desc="Pomos o teu Perfil da Empresa no Google, o teu site e os diretórios em ordem, para apareceres na primeira página do Google. 300 € por mês, sem fidelização."),
+    dict(out="gbp-self-book/top-3/index.html", src="gbp-self-book-top-3", base="../../", home="../../",
+         body="tema-landing", noindex=True, css="landing.css", fontes=FONTES_GBP, cor="#EFEBE5",
+         nome="Top 3 no Google", title="Top 3 no Google | 399 € por mês | LGDigital",
+         desc="Tudo o que precisas para chegar ao top 3 do Google na tua zona. 399 € por mês, sem fidelização. Top 3 em 90 dias, ou trabalhamos de graça até lá."),
+    dict(out="gbp-self-book/top-3-3-meses/index.html", src="gbp-self-book-top-3-3-meses", base="../../", home="../../",
+         body="tema-landing", noindex=True, css="landing.css", fontes=FONTES_GBP, cor="#EFEBE5",
+         nome="Top 3 no Google (3 meses)", title="Top 3 no Google | 997 € a cada 3 meses | LGDigital",
+         desc="O plano Top 3 no Google pago de 3 em 3 meses: 997 €, poupas 200 €. Top 3 em 90 dias, ou trabalhamos de graça até lá."),
+
     # Vídeo grátis das 3 dicas (como a profresults.com/gbp-three-free). É o
     # link do email que o Make envia a quem se inscreve.
     dict(out="3-dicas/index.html", src="3-dicas", base="../", home="../",
