@@ -204,6 +204,12 @@ PAGES = [
          body="tema-landing", noindex=True, css="landing.css", fontes=FONTES_GBP, cor="#EFEBE5",
          nome="Top 3 no Google Maps: planos", title="LGDigital | Planos de SEO Local: Primeira Página e Top 3 no Google",
          desc="Escolhe o teu plano de SEO local: primeira página no Google por 300 € por mês ou top 3 no Google por 399 € por mês. Sem fidelização."),
+    # /gbp-leads/: como a /gbp-self-book/, sem a secção do top 3, e cada plano com
+    # "Ver plano" e "Marcar chamada".
+    dict(out="gbp-leads/index.html", src="gbp-leads", base="../", home="../",
+         body="tema-landing", noindex=True, css="landing.css", fontes=FONTES_GBP, cor="#EFEBE5",
+         nome="Top 3 no Google Maps: planos", title="LGDigital | Planos de SEO Local: Primeira Página e Top 3 no Google",
+         desc="Escolhe o teu plano de SEO local ou marca uma chamada: primeira página no Google por 300 € por mês ou top 3 no Google por 399 € por mês. Sem fidelização."),
     dict(out="gbp-self-book/primeira-pagina/index.html", src="gbp-self-book-primeira-pagina", base="../../", home="../../",
          body="tema-landing", noindex=True, css="landing.css", fontes=FONTES_GBP, cor="#EFEBE5",
          nome="Primeira Página no Google", title="Primeira Página no Google | 300 € por mês | LGDigital",
