@@ -1,0 +1,72 @@
+<!-- ==================== /gbp-leads/top-3/ (plano: Top 3 no Google) ==================== -->
+<!-- Pedido do Lourenço (17/12/2026): duas colunas. À esquerda o formulário com
+     "Começa em apenas 2 minutos ⚡"; à direita o cartão do plano, igual ao da /gbp-leads/.
+     O formulário envia para o webhook do Make (tipo "plano", origem "gbp-leads") e segue
+     para o Stripe deste plano (399 €) com o email preenchido. -->
+@include _partials/lp-cab-gbp-leads-plano.html
+
+<main class="gbp" id="conteudo">
+  <section class="gbp-comecar">
+    <div class="gbp-comecar-form">
+      <h1 class="gbp-h1">Começa em apenas <b>2 minutos</b> ⚡</h1>
+      <p class="gbp-comecar-p">Preenche os teus dados e segues para o pagamento. Logo a seguir enviamos-te as instruções para começarmos.</p>
+      <form class="gbp-form gbp-form--plano" data-plano="Top 3 no Google" data-pagar="https://buy.stripe.com/eVqaEX8WXdKy8NxgNhcEw0n" novalidate>
+        <label class="gbp-form-largo"><span class="lp-sr">Nome</span><input name="nome" autocomplete="name" placeholder="Nome" required></label>
+        <label class="gbp-form-largo"><span class="lp-sr">Telefone</span><input name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Telefone" required></label>
+        <label class="gbp-form-largo"><span class="lp-sr">Nome da empresa</span><input name="empresa" autocomplete="organization" placeholder="Nome da empresa" required></label>
+        <label class="gbp-form-largo"><span class="lp-sr">Email</span><input name="email" type="email" autocomplete="email" inputmode="email" placeholder="Email" required></label>
+        <div class="gbp-form-fim">
+          <button class="lp-btn lp-btn--lg" type="submit">Continuar para o pagamento <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></button>
+          <p class="lp-msg" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <p class="gbp-plano-nota gbp-comecar-nota">Pagamento seguro com o Stripe. Sem fidelização.</p>
+    </div>
+      <article class="gbp-plano gbp-plano--lado">
+        <h3>Top 3 no Google</h3>
+        <p class="gbp-plano-preco"><b>399&nbsp;€</b> <span>/ mês</span></p>
+        <p class="gbp-plano-nota">Sem fidelização</p>
+        <ul class="gbp-plano-lista">
+          <li>Tudo o que está no plano Primeira Página</li>
+          <li>Uma página para cada serviço</li>
+          <li>Uma página para cada zona onde trabalhas</li>
+          <li>Mais diretórios e ligações entre páginas</li>
+          <li>Top 3 em 90 dias, ou trabalhamos de graça até lá chegares</li>
+        </ul>
+      </article>
+  </section>
+</main>
+
+@include _partials/lp-rodape.html
+
+<script>
+/* formulário do plano: envia os dados para o Make e segue para o Stripe */
+(function () {
+  var webhook = 'https://hook.eu1.make.com/fa7tobr1tjq8bsvdrwcyrfuuae7twpax';
+  var form = document.querySelector('.gbp-form--plano');
+  if (!form) return;
+  var msg = form.querySelector('.lp-msg');
+  var botao = form.querySelector('button');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    msg.className = 'lp-msg';
+    var vazio = [].slice.call(form.elements).filter(function (c) { return c.required && !c.value.trim(); })[0];
+    if (vazio) { msg.textContent = 'Preenche todos os campos.'; msg.classList.add('lp-msg--erro'); vazio.focus(); return; }
+    var email = form.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      msg.textContent = 'Escreve um email válido.'; msg.classList.add('lp-msg--erro'); form.email.focus(); return;
+    }
+    var dados = new URLSearchParams(new FormData(form));
+    dados.append('tipo', 'plano');
+    dados.append('plano', form.getAttribute('data-plano'));
+    dados.append('origem', 'gbp-leads');
+    dados.append('pagina', location.href.split('#')[0]);
+    dados.append('data', new Date().toISOString());
+    botao.disabled = true;
+    msg.textContent = 'A abrir o pagamento…';
+    var pagar = form.getAttribute('data-pagar') + '?prefilled_email=' + encodeURIComponent(email);
+    var seguir = function () { location.href = pagar; };
+    fetch(webhook, { method: 'POST', mode: 'no-cors', body: dados, keepalive: true }).then(seguir, seguir);
+  });
+})();
+</script>
