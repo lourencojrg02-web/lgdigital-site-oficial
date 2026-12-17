@@ -190,7 +190,7 @@ PAGES = [
     dict(out="index.html", src="inicio", base="", home="", body="tema-home",
          nome="Início", head=PESSOA_SO_LD,
          title="MELHOR Agência de Marketing Digital em Lisboa | LGDigital | Estás à procura de uma agência de marketing digital para Meta Ads, Google Ads ou SEO local? Colocamos a tua empresa no topo do Google",
-         desc="A LGDigital é uma agência de marketing digital que se torna o teu departamento de marketing, sempre que precisares."),
+         desc="Agência de marketing digital em Lisboa. Mais clientes para a tua empresa de serviços com SEO, SEO local, AI SEO, Google Ads e Meta Ads, sem depender do passa-palavra."),
 
     # SEO Local / top 3 no Google Maps (como a profresults.com/gbp). Abre a
     # partir do botão da /obrigado/.
