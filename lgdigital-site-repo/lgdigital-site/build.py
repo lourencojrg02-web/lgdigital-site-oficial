@@ -183,11 +183,12 @@ PAGES = [
                         "2.906,75 € investidos em Meta Ads, 24 leads, 3 clientes e 74.100 € em contratos fechados.",
                         "2026-10-20")),
 
-    # Página inicial: captação de emails (isca: vídeo com 3 dicas), copiada da
-    # profresults.com. Tem folha e letra próprias.
-    dict(out="index.html", src="landing-page", base="", home="",
-         body="tema-landing", css="landing.css", fontes=FONTES_INTER, cor="#EFEBE5",
-         nome="Início", head=ANCORAS_ANTIGAS + "\n" + PESSOA_SO_LD,
+    # Página inicial (desde 17/12/2026): a antiga inicial ao estilo do
+    # leadarc.io (src/home, só as secções lg- que estavam no ar a 09/11/2026)
+    # mais a secção dos serviços. Fonte: src/inicio.
+    # A inicial de captação de emails (src/landing-page) fica guardada no src.
+    dict(out="index.html", src="inicio", base="", home="", body="tema-home",
+         nome="Início", head=PESSOA_SO_LD,
          title="MELHOR Agência de Marketing em Lisboa | LGDigital | Estás à procura de uma agência de marketing digital para Meta Ads, Google Ads ou SEO local? Pomos a tua empresa no topo do Google",
          desc="A LGDigital é uma agência de marketing digital que se torna o teu departamento de marketing, sempre que precisares."),
 
