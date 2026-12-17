@@ -1253,3 +1253,80 @@ h1,h2,h3,h4{margin:0;}
 .lg-serv-item:hover{transform:translateY(-3px);box-shadow:0 12px 30px -14px rgba(15,23,42,.25);}
 .lg-serv-item p{flex:1;}
 .lg-serv-link{margin-top:16px;font-size:15px;font-weight:600;color:var(--lg-azul-forte);}
+
+/* ---------- Página inicial: mudanças do leadarc (17/12/2026) ---------- */
+.lg-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+/* botão azul-marinho (o "Book Intro Call" do leadarc) */
+.lg-btn--marinho{color:#fff;border-color:rgba(1,19,68,.5);
+  background:radial-gradient(70% 140% at 0% 0%,#011344 0%,#031C58 28%,rgba(3,28,88,0) 72%),linear-gradient(180deg,#1B49B8,#0B2F8A);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16);}
+.lg-btn--marinho:hover{filter:brightness(1.12);}
+.lg-header--escuro .lg-nav-cta .lg-btn--marinho{border-color:rgba(255,255,255,.18);}
+
+/* botão do telefone na navegação */
+.lg-btn--tel{background:#fff;color:var(--lg-ink-2);border-color:var(--lg-line-2);}
+.lg-btn--tel:hover{background:#FAFAFA;}
+.lg-btn--tel svg{width:15px;height:15px;color:#34C759;flex:none;}
+.lg-header--escuro .lg-btn--tel,.lg-btn--tel-escuro{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.16);}
+.lg-header--escuro .lg-btn--tel:hover,.lg-btn--tel-escuro:hover{background:rgba(255,255,255,.12);}
+@media(max-width:700px){.lg-nav-cta .lg-btn--tel{display:none;}}
+
+/* barra de cima: "Pergunta sobre a LGDigital ao" + ícones das IAs */
+.lg-barra--ia{min-height:40px;gap:12px;}
+.lg-barra--ia .lg-barra-txt{font-weight:500;color:rgba(255,255,255,.72);}
+.lg-ias{display:inline-flex;gap:6px;}
+.lg-ia{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;
+  color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);
+  transition:background .15s,color .15s;}
+.lg-ia:hover{background:rgba(255,255,255,.14);color:#fff;}
+.lg-ia svg{width:15px;height:15px;}
+@media(max-width:620px){
+  .lg-barra--ia .lg-barra-txt{font-size:12px;}
+  .lg-barra--ia{gap:8px;padding:5px 10px;}
+  .lg-ias{gap:4px;}
+  .lg-ia{width:26px;height:26px;}
+  .lg-ia svg{width:14px;height:14px;}
+}
+
+/* email + botão numa só caixa */
+.lg-email{display:flex;align-items:center;gap:6px;width:100%;max-width:440px;margin:26px auto 0;
+  padding:5px;background:#fff;border:1px solid var(--lg-line-2);border-radius:12px;box-shadow:var(--lg-sombra);}
+.lg-email input{flex:1;min-width:0;height:38px;padding:0 10px;border:0;background:transparent;
+  font:inherit;font-size:15px;color:var(--lg-ink);outline:none;}
+.lg-email input::placeholder{color:var(--lg-faint);}
+.lg-email:focus-within{border-color:var(--lg-azul);box-shadow:0 0 0 3px var(--lg-azul-suave);}
+.lg-email .lg-btn{height:38px;padding:0 14px;font-size:14px;flex:none;}
+.lg-email--hero{margin-top:30px;}
+.lg-email--esq{margin-left:0;}
+@media(max-width:420px){
+  .lg-email{flex-direction:column;align-items:stretch;}
+  .lg-email input{height:44px;text-align:center;}
+  .lg-email .lg-btn{height:44px;}
+}
+.lg-hero-nota{margin:18px 0 0;font-size:14px;color:var(--lg-subtle);}
+.lg-hero-nota a{color:var(--lg-ink-2);text-decoration:underline;text-underline-offset:3px;}
+
+/* grelha de logótipos: 3 colunas, com a célula escura do número a ocupar duas */
+.lg-logos-grelha{grid-template-columns:repeat(3,minmax(0,1fr));}
+.lg-logo-cel--num{grid-column:span 2;display:flex;flex-direction:column;justify-content:center;
+  align-items:center;gap:4px;background:var(--lg-preto);color:#fff;text-align:center;}
+.lg-logos .lg-logo-cel--num strong{color:#fff;font-family:var(--lg-display);font-size:clamp(24px,3vw,32px);font-weight:600;letter-spacing:-.02em;line-height:1.1;}
+.lg-logo-cel--num span{height:auto !important;font-size:13px;color:rgba(255,255,255,.7);filter:none !important;opacity:1 !important;}
+@media(max-width:700px){.lg-logos-grelha{grid-template-columns:repeat(2,minmax(0,1fr));}.lg-logo-cel--num{grid-column:span 2;height:auto;padding:20px 18px;}}
+
+/* agendar: texto à esquerda, calendário à direita (como o "Book an intro call") */
+@media(min-width:1040px){
+  .lg-agendar-grelha{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start;}
+  .lg-agendar .lg-agendar-txt{text-align:left;margin:0;position:sticky;top:calc(var(--lg-header) + 32px);}
+  .lg-agendar .lg-agendar-txt .lg-sub{margin-left:0;}
+  .lg-agendar-grelha .lg-cal{max-width:none;margin:0;}
+}
+.lg-agendar-lista{list-style:none;margin:22px 0 22px;padding:0;display:grid;gap:10px;}
+.lg-agendar-lista li{display:flex;align-items:center;gap:10px;font-size:15px;color:rgba(255,255,255,.86);}
+.lg-agendar-lista li::before{content:"";width:18px;height:18px;flex:none;border-radius:50%;
+  background:#22C55E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/11px no-repeat;}
+@media(max-width:1039px){
+  .lg-agendar-lista{width:max-content;max-width:100%;margin-inline:auto;text-align:left;}
+  .lg-agendar-txt .lg-btn--tel{margin-bottom:28px;}
+}

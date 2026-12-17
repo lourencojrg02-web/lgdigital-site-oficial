@@ -35,15 +35,14 @@
       potenciais clientes para a tua empresa. Pagas a implementação inicial e,
       depois, apenas pelos contactos qualificados que geramos.</p>
 
-    <!-- como no leadarc: botão principal preto, secundário branco com contorno -->
-    <div class="lg-hero-acoes">
-      <a class="lg-btn lg-btn--dark lg-btn--lg" href="#agendar">Agendar Chamada Estratégica
-        <svg class="lg-seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="haste" d="M3 8h9"/><path class="ponta" d="M8.5 4l4 4-4 4"/></svg>
-      </a>
-      <a class="lg-btn lg-btn--contorno lg-btn--lg" href="#servicos">Ver Serviços
-        <svg class="lg-seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="haste" d="M3 8h9"/><path class="ponta" d="M8.5 4l4 4-4 4"/></svg>
-      </a>
-    </div>
+    <!-- como no leadarc (17/12/2026): email + botão numa só caixa. O email
+         abre o calendário do Cal.com já preenchido (script em 11-agendar). -->
+    <form class="lg-email lg-email--hero" data-email-agendar novalidate>
+      <label class="lg-sr" for="email-hero">O teu email</label>
+      <input id="email-hero" name="email" type="email" inputmode="email" autocomplete="email" placeholder="O teu email" required>
+      <button class="lg-btn lg-btn--marinho" type="submit">Agendar Chamada <svg class="lg-seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="haste" d="M3 8h9"/><path class="ponta" d="M8.5 4l4 4-4 4"/></svg></button>
+    </form>
+    <p class="lg-hero-nota">Queres ver primeiro o que fazemos? <a href="#servicos">Vê os nossos serviços</a>.</p>
 
     <div class="lg-logos">
       <p class="lg-logos-titulo">Empresas com quem já trabalhámos</p>
@@ -52,6 +51,8 @@
         <div class="lg-logo-cel"><span class="logo-arq501" role="img" aria-label="Arquitetura 501"></span></div>
         <div class="lg-logo-cel"><span class="logo-casa" role="img" aria-label="Casa em Ordem"></span></div>
         <div class="lg-logo-cel"><span class="logo-idelma" role="img" aria-label="Idelma"></span></div>
+        <!-- célula escura com um número, como a "300+ demos" do leadarc (caso da OrtoFirst) -->
+        <div class="lg-logo-cel lg-logo-cel--num"><strong>74.100&nbsp;€</strong><span>em contratos fechados com 2.906&nbsp;€ em anúncios</span></div>
       </div>
     </div>
 
