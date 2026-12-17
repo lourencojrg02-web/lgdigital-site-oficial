@@ -46,18 +46,37 @@ Cal.config.forwardQueryParams = true;
 <script>
 // Formulários "o teu email + Agendar Chamada" (hero e cabeçalhos das secções):
 // abrem o calendário do Cal.com por cima da página, com o email já escrito.
+// O email é obrigatório: sem ele (ou mal escrito) o calendário não abre.
 // Se o Cal.com ainda não carregou, desce até ao calendário desta secção.
 // O email não é enviado para mais lado nenhum.
 document.querySelectorAll('form[data-email-agendar]').forEach(function (f) {
+  f.querySelector('input[type=email]').addEventListener('input', function () {
+    f.classList.remove('lg-email--erro');
+    var a = f.nextElementSibling;
+    if (a && a.classList.contains('lg-email-erro')) a.remove();
+  });
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     var campo = f.querySelector('input[type=email]');
     var email = campo.value.trim();
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { campo.focus(); campo.reportValidity && campo.reportValidity(); return; }
+    var aviso = f.nextElementSibling && f.nextElementSibling.classList.contains('lg-email-erro') ? f.nextElementSibling : null;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (!aviso) {
+        aviso = document.createElement('p');
+        aviso.className = 'lg-email-erro';
+        aviso.setAttribute('role', 'alert');
+        f.insertAdjacentElement('afterend', aviso);
+      }
+      aviso.textContent = email ? 'Este email não parece estar certo.' : 'Escreve o teu email para marcar a chamada.';
+      f.classList.add('lg-email--erro');
+      campo.focus();
+      return;
+    }
+    if (aviso) aviso.remove();
+    f.classList.remove('lg-email--erro');
     var cal = window.Cal && window.Cal.ns && window.Cal.ns["30min"];
     if (cal) {
-      var config = { layout: "month_view" };
-      if (email) config.email = email;
+      var config = { layout: "month_view", email: email };
       cal("modal", { calLink: "lourenco-gaspar-tmrt3u/30min", config: config });
     } else {
       location.hash = "#agendar";

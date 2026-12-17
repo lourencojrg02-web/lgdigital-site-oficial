@@ -1307,14 +1307,6 @@ h1,h2,h3,h4{margin:0;}
 .lg-hero-nota{margin:18px 0 0;font-size:14px;color:var(--lg-subtle);}
 .lg-hero-nota a{color:var(--lg-ink-2);text-decoration:underline;text-underline-offset:3px;}
 
-/* grelha de logótipos: 3 colunas, com a célula escura do número a ocupar duas */
-.lg-logos-grelha{grid-template-columns:repeat(3,minmax(0,1fr));}
-.lg-logo-cel--num{grid-column:span 2;display:flex;flex-direction:column;justify-content:center;
-  align-items:center;gap:4px;background:var(--lg-preto);color:#fff;text-align:center;}
-.lg-logos .lg-logo-cel--num strong{color:#fff;font-family:var(--lg-display);font-size:clamp(24px,3vw,32px);font-weight:600;letter-spacing:-.02em;line-height:1.1;}
-.lg-logo-cel--num span{height:auto !important;font-size:13px;color:rgba(255,255,255,.7);filter:none !important;opacity:1 !important;}
-@media(max-width:700px){.lg-logos-grelha{grid-template-columns:repeat(2,minmax(0,1fr));}.lg-logo-cel--num{grid-column:span 2;height:auto;padding:20px 18px;}}
-
 /* agendar: texto à esquerda, calendário à direita (como o "Book an intro call") */
 @media(min-width:1040px){
   .lg-agendar-grelha{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start;}
@@ -1329,4 +1321,50 @@ h1,h2,h3,h4{margin:0;}
 @media(max-width:1039px){
   .lg-agendar-lista{width:max-content;max-width:100%;margin-inline:auto;text-align:left;}
   .lg-agendar-txt .lg-btn--tel{margin-bottom:28px;}
+}
+
+/* email em falta: a caixa fica vermelha até se escrever */
+.lg-email--erro{border-color:#E5484D;box-shadow:0 0 0 3px rgba(229,72,77,.14);}
+.lg-email-erro{margin:8px 0 0;font-size:13px;color:#E5484D;}
+.lg-email--esq + .lg-email-erro{text-align:left;}
+
+/* ---------- Comparação (como a "Compare" do leadarc, 17/12/2026) ---------- */
+.lg-cmp2{display:grid;grid-template-columns:minmax(0,1fr);}
+.lg-cmp2-rots{display:none;}
+.lg-cmp2-quadro{display:grid;gap:4px;padding:4px;border-radius:20px;background:rgba(0,0,0,.035);}
+.lg-cmp2-col{border-radius:16px;background:#fff;border:1px solid var(--lg-line);
+  box-shadow:0 1px 2px rgba(0,0,0,.05);padding:0 20px 8px;min-width:0;}
+.lg-cmp2-col--nos{color:#fff;border-color:transparent;background-color:#0137AF;
+  background-image:radial-gradient(90% 40% at 100% 0%,#2F68D9 0%,rgba(47,104,217,0) 72%),
+    radial-gradient(100% 44% at 0% 100%,#1E54FC 0%,#0D46E9 32%,rgba(13,70,233,0) 74%),
+    radial-gradient(85% 36% at 0% 0%,#011344 0%,#031C58 30%,rgba(3,28,88,0) 76%);}
+.lg-cmp2-cab{display:flex;align-items:center;gap:10px;margin:0;padding:22px 0 14px;
+  font-size:17px;font-weight:600;letter-spacing:-.01em;color:var(--lg-ink);}
+.lg-cmp2-cab img{height:22px;width:auto;display:block;}
+.lg-cmp2-ic{display:inline-grid;color:var(--lg-muted);}
+.lg-cmp2-ic svg{width:18px;height:18px;}
+.lg-cmp2-dl{margin:0;}
+.lg-cmp2-lin{padding:12px 0;border-top:1px solid var(--lg-line);}
+.lg-cmp2-lin:first-child{border-top:0;}
+.lg-cmp2-col--nos .lg-cmp2-lin{border-top-color:rgba(255,255,255,.2);}
+.lg-cmp2-lin dt{margin:0 0 3px;font-size:12.5px;font-weight:500;color:var(--lg-subtle);}
+.lg-cmp2-lin dd{margin:0;font-size:15px;line-height:1.5;color:var(--lg-text);}
+.lg-cmp2-col--nos .lg-cmp2-lin dt{color:rgba(255,255,255,.72);}
+.lg-cmp2-col--nos .lg-cmp2-lin dd{color:#fff;font-weight:600;}
+
+/* computador: tabela alinhada por linhas (subgrid), rótulos à esquerda */
+@media(min-width:1024px){
+  .lg-cmp2{grid-template-columns:minmax(120px,.7fr) repeat(3,minmax(0,1fr));
+    grid-template-rows:auto repeat(7,auto);column-gap:4px;}
+  .lg-cmp2-rots{display:grid;grid-column:1;grid-row:1 / span 8;grid-template-rows:subgrid;padding:4px 16px 0 0;}
+  .lg-cmp2-rot{padding:12px 0;border-top:1px solid var(--lg-line);font-size:14px;font-weight:500;
+    line-height:1.5;color:var(--lg-ink-2);}
+  .lg-cmp2-rot--topo{border-top:0;padding:0;}
+  .lg-cmp2-rots .lg-cmp2-rot:nth-child(2){border-top:0;}
+  .lg-cmp2-quadro{grid-column:2 / span 3;grid-row:1 / span 8;
+    grid-template-columns:subgrid;grid-template-rows:subgrid;row-gap:0;}
+  .lg-cmp2-col{grid-row:1 / span 8;display:grid;grid-template-rows:subgrid;padding-bottom:8px;}
+  .lg-cmp2-dl{display:contents;}
+  .lg-cmp2-lin dt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
+  .lg-cmp2-lin dd{font-size:14.5px;}
 }
