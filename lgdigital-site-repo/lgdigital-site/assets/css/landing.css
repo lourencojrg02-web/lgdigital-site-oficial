@@ -369,7 +369,9 @@ a.lp-pessoa:hover .lp-pessoa-foto img{transform:scale(1.03);}
 .gbp-plano-lista li::before{content:"";position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;
   background:#329625 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;}
 .gbp-plano-btn{width:100%;}
-.gbp-plano-btn--cham{margin-top:8px;background:#fff;color:#000;box-shadow:inset 0 0 0 1.5px #000;}
+.gbp-plano-btn + .gbp-plano-btn--cham{margin-top:12px;}
+.gbp-plano-btn--cham{background:#E3EEFF;color:#0B57D0;}
+.gbp-plano-btn--cham span{font-weight:400;opacity:.8;}
 /* /gbp-self-book/: secção "O Que é o Top 3" (lista do Google à esquerda, passos à direita) */
 .gbp-t3-sec{max-width:none;margin:120px 0 0;padding:80px 56px;border-radius:24px;background:#0B0B0B;color:#fff;}
 .gbp-t3-sec .gbp-pill{background:rgba(255,255,255,.1);color:#fff;}
