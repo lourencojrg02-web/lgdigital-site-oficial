@@ -189,7 +189,7 @@ PAGES = [
     # A inicial de captação de emails (src/landing-page) fica guardada no src.
     dict(out="index.html", src="inicio", base="", home="", body="tema-home",
          nome="Início", head=PESSOA_SO_LD,
-         title="MELHOR Agência de Marketing em Lisboa | LGDigital | Estás à procura de uma agência de marketing digital para Meta Ads, Google Ads ou SEO local? Pomos a tua empresa no topo do Google",
+         title="MELHOR Agência de Marketing Digital em Lisboa | LGDigital | Estás à procura de uma agência de marketing digital para Meta Ads, Google Ads ou SEO local? Pomos a tua empresa no topo do Google",
          desc="A LGDigital é uma agência de marketing digital que se torna o teu departamento de marketing, sempre que precisares."),
 
     # SEO Local / top 3 no Google Maps (como a profresults.com/gbp). Abre a
