@@ -1307,21 +1307,40 @@ h1,h2,h3,h4{margin:0;}
 .lg-hero-nota{margin:18px 0 0;font-size:14px;color:var(--lg-subtle);}
 .lg-hero-nota a{color:var(--lg-ink-2);text-decoration:underline;text-underline-offset:3px;}
 
-/* agendar: texto à esquerda, calendário à direita (como o "Book an intro call") */
-@media(min-width:1040px){
-  .lg-agendar-grelha{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start;}
-  .lg-agendar .lg-agendar-txt{text-align:left;margin:0;position:sticky;top:calc(var(--lg-header) + 32px);}
-  .lg-agendar .lg-agendar-txt .lg-sub{margin-left:0;}
-  .lg-agendar-grelha .lg-cal{max-width:none;margin:0;}
+/* agendar: como o "Book an intro call" do leadarc (texto curto | formulário) */
+.lg-agendar-grelha{display:grid;gap:36px;max-width:1040px;margin:0 auto;}
+@media(min-width:900px){
+  .lg-agendar-grelha{grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:56px;align-items:start;}
 }
-.lg-agendar-lista{list-style:none;margin:22px 0 22px;padding:0;display:grid;gap:10px;}
+.lg-agendar-txt .lg-pill{margin-bottom:18px;}
+.lg-agendar-txt .lg-h2{margin:0;color:#fff;}
+.lg-agendar-frase{margin:16px 0 0;max-width:36ch;font-size:16px;line-height:1.6;color:rgba(255,255,255,.68);}
+.lg-agendar-pessoa{display:inline-flex;align-items:center;gap:5px;color:#fff;font-weight:600;
+  text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px;}
+.lg-agendar-pessoa img{width:20px;height:20px;border-radius:50%;object-fit:cover;}
+.lg-agendar-lista{list-style:none;margin:22px 0;padding:0;display:grid;gap:10px;}
 .lg-agendar-lista li{display:flex;align-items:center;gap:10px;font-size:15px;color:rgba(255,255,255,.86);}
-.lg-agendar-lista li::before{content:"";width:18px;height:18px;flex:none;border-radius:50%;
-  background:#22C55E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/11px no-repeat;}
-@media(max-width:1039px){
-  .lg-agendar-lista{width:max-content;max-width:100%;margin-inline:auto;text-align:left;}
-  .lg-agendar-txt .lg-btn--tel{margin-bottom:28px;}
-}
+.lg-agendar-lista li::before{content:"";width:16px;height:16px;flex:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322C55E' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5L19.5 7'/%3E%3C/svg%3E") center/16px no-repeat;}
+
+.lg-agendar-form{display:grid;gap:16px;padding:20px;border-radius:16px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);}
+.lg-af-duas{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.lg-af-campo{display:grid;gap:7px;min-width:0;}
+.lg-af-campo label{font-size:13.5px;font-weight:600;color:#fff;}
+.lg-af-campo input,.lg-af-campo select{width:100%;height:40px;padding:0 12px;border-radius:9px;
+  border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#fff;
+  font:inherit;font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s;}
+.lg-af-campo select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:34px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A3A3A3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 15 5 5 5-5M7 9l5-5 5 5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;background-size:16px;}
+.lg-af-campo select:invalid{color:rgba(255,255,255,.45);}
+.lg-af-campo select option{color:#171717;background:#fff;}
+.lg-af-campo input:focus,.lg-af-campo select:focus{border-color:#4D8DFF;box-shadow:0 0 0 3px rgba(77,141,255,.22);}
+.lg-af-campo--erro input,.lg-af-campo--erro select{border-color:#F2555A;}
+.lg-agendar-form .lg-btn{height:42px;margin-top:4px;}
+.lg-af-erro{margin:-4px 0 0;font-size:13px;color:#FF7A7E;}
+@media(max-width:420px){.lg-af-duas{grid-template-columns:1fr;}}
 
 /* email em falta: a caixa fica vermelha até se escrever */
 .lg-email--erro{border-color:#E5484D;box-shadow:0 0 0 3px rgba(229,72,77,.14);}
