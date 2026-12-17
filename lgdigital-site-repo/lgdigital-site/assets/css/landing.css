@@ -453,7 +453,8 @@ a.lp-pessoa:hover .lp-pessoa-foto img{transform:scale(1.03);}
 @media(max-width:1000px){
   .gbp-dif{grid-template-columns:1fr;gap:24px;}
   .gbp-planos{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto;}
-  .gbp-planos .gbp-plano--destaque{transform:none;margin-top:26px;}
+  .gbp-planos{gap:32px;}
+  .gbp-planos .gbp-plano--destaque{transform:none;}
   .gbp-comecar{grid-template-columns:1fr;gap:40px;max-width:520px;padding:56px 0 72px;}
   .gbp-t3{grid-template-columns:1fr;gap:40px;max-width:560px;margin-left:auto;margin-right:auto;}
   .gbp-t3-sec{padding:56px 24px;}
