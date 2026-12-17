@@ -38,7 +38,7 @@
 <!-- ==================== /gbp-leads/primeira-pagina/ (plano: Primeira Página no Google) ==================== -->
 <!-- Pedido do Lourenço (17/12/2026): duas colunas. À esquerda o formulário com
      "Começa em apenas 2 minutos ⚡"; à direita o cartão do plano, igual ao da /gbp-leads/.
-     O formulário envia para o webhook do Make (tipo "plano", origem "gbp-leads") e segue
+     O formulário envia para o webhook do Make deste plano (eu2, dado pelo Lourenço a 17/12/2026; tipo "plano", origem "gbp-leads") e segue
      para o Stripe deste plano (300 €) com o email preenchido. -->
 <!-- cabeçalho das páginas dos planos da /gbp-leads/: o logótipo e o botão voltam aos planos -->
 <header class="lp-cab">
@@ -111,7 +111,7 @@
 <script>
 /* formulário do plano: envia os dados para o Make e segue para o Stripe */
 (function () {
-  var webhook = 'https://hook.eu1.make.com/fa7tobr1tjq8bsvdrwcyrfuuae7twpax';
+  var webhook = 'https://hook.eu2.make.com/ise70ixbqyaa5imca73iovq9fopupwpe';
   var form = document.querySelector('.gbp-form--plano');
   if (!form) return;
   var msg = form.querySelector('.lp-msg');
