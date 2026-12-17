@@ -209,6 +209,19 @@
 </footer>
 
 <script>
+/* o logótipo do rodapé vai para onde vai o logótipo do cabeçalho desta página
+   (ex.: topo da /gbp-leads/, ou de volta aos planos); na inicial e no blog fica igual */
+(function () {
+  var cab = document.querySelector('.lp-cab .lp-logo');
+  var rod = document.querySelector('.lp-logo--rodape');
+  if (!cab || !rod || cab.hasAttribute('data-topo')) return;
+  rod.removeAttribute('data-topo');
+  rod.setAttribute('href', cab.getAttribute('href'));
+  rod.setAttribute('aria-label', cab.getAttribute('aria-label'));
+})();
+</script>
+
+<script>
 /* formulário do plano: envia os dados para o Make e segue para o Stripe */
 (function () {
   var webhook = 'https://hook.eu1.make.com/fa7tobr1tjq8bsvdrwcyrfuuae7twpax';

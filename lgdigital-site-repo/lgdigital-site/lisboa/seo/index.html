@@ -169,6 +169,19 @@
   <p class="lp-rodape-base">&copy; 2026 LGDigital. Todos os direitos reservados. Para informações legais, manda-nos um email.</p>
 </footer>
 
+<script>
+/* o logótipo do rodapé vai para onde vai o logótipo do cabeçalho desta página
+   (ex.: topo da /gbp-leads/, ou de volta aos planos); na inicial e no blog fica igual */
+(function () {
+  var cab = document.querySelector('.lp-cab .lp-logo');
+  var rod = document.querySelector('.lp-logo--rodape');
+  if (!cab || !rod || cab.hasAttribute('data-topo')) return;
+  rod.removeAttribute('data-topo');
+  rod.setAttribute('href', cab.getAttribute('href'));
+  rod.setAttribute('aria-label', cab.getAttribute('aria-label'));
+})();
+</script>
+
 <!-- formulários → webhook do Make; vídeo do YouTube só ao carregar no play -->
 <script>
 /* formulários → webhook do Make; vídeo do YouTube só ao carregar no play */
