@@ -292,8 +292,10 @@ PAGES = [
          desc="Lourenço Gaspar é o fundador da LGDigital, uma agência de marketing digital em Lisboa. Ajuda empresas de serviços e negócios locais a conseguir mais clientes com Google Ads, Meta Ads e SEO."),
 
     # Páginas de serviço ligadas a partir da /landing-page (estilo profresults.com)
+    # Google Ads: desenho da página inicial desde 18/12/2026 (secções em src/servico-google-ads,
+    # algumas incluídas de src/inicio)
     dict(out="servicos/google-ads/index.html", src="servico-google-ads", base="../../", home="../../",
-         body="tema-landing", noindex=True, css="landing.css", fontes=FONTES_INTER, cor="#EFEBE5",
+         body="tema-home", noindex=True,
          nome="Google Ads", title="MELHOR Agência de Google Ads em Lisboa - se procuras gestão de Google Ads perto de mim - a LGDigital cria anúncios que te trazem clientes",
          desc="Google Ads que te trazem clientes. A LGDigital, agência de marketing em Lisboa, trata de tudo por ti. A partir de 1.000 € por mês."),
     dict(out="servicos/meta-ads/index.html", src="servico-meta-ads", base="../../", home="../../",
