@@ -486,26 +486,40 @@ BLOG = [
 ]
 
 
+MESES_CURTOS = ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."]
+
+
 def blog_cartoes(base):
-    """Cartões da /blog/ (capa + título + resumo), pela ordem da lista BLOG."""
-    seta = ('<span class="bl-seta" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10" fill="none" '
-            'stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'
-            '<path d="M6 3.5 10.5 8 6 12.5"/></svg></span>')
+    """Cartões da /blog/ (como a leadarc.io/articles): capa, data, título,
+    resumo e botão, pela ordem da lista BLOG."""
+    seta = ('<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" '
+            'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            '<path d="M3 8h9M8.5 4l4 4-4 4"/></svg>')
     cartoes = []
-    for slug, titulo, resumo, _data in BLOG:
+    for slug, titulo, resumo, data in BLOG:
         t, r = html.escape(titulo), html.escape(resumo)
+        a, m, d = data.split("-")
+        quando = "%d %s %s" % (int(d), MESES_CURTOS[int(m) - 1], a)
+        url = "%sblog/%s/" % (base, slug)
         cartoes.append(
-            '    <a class="bl-cartao" href="%sblog/%s/">\n'
-            '      <span class="bl-capa"><img src="%sassets/img/blog/%s.jpg" width="1440" height="1044" alt="%s" loading="lazy"></span>\n'
-            '      <span class="bl-info"><span class="bl-txt"><span class="bl-titulo">%s</span>'
-            '<span class="bl-resumo">%s</span></span>%s</span>\n'
-            '    </a>' % (base, slug, base, slug, t, t, r, seta))
+            '      <article class="lg-bl-cartao">\n'
+            '        <a class="lg-bl-capa" href="%s" tabindex="-1" aria-hidden="true">'
+            '<img src="%sassets/img/blog/%s.jpg" width="1440" height="1044" alt="" loading="lazy"></a>\n'
+            '        <div class="lg-bl-corpo">\n'
+            '          <time datetime="%s">%s</time>\n'
+            '          <h2><a href="%s">%s</a></h2>\n'
+            '          <p>%s</p>\n'
+            '          <a class="lg-bl-ler" href="%s" aria-label="Ler o artigo: %s">Ler artigo %s</a>\n'
+            '        </div>\n'
+            '      </article>' % (url, base, slug, data, quando, url, t, r, url, t, seta))
     return "\n".join(cartoes)
 
 
 PAGES.append(dict(
+    # desenho da página inicial desde 18/12/2026, como a leadarc.io/articles
+    # (os artigos continuam com o desenho anterior)
     out="blog/index.html", src="blog", base="../", home="../",
-    body="tema-landing", css="landing.css", fontes=FONTES_INTER, cor="#EFEBE5", nome="Blog",
+    body="tema-home", nome="Blog",
     title="Blog de Marketing Para Donos de Empresas Locais | LGDigital, Agência de Marketing Digital em Lisboa",
     desc="Lições de marketing para donos de empresas locais, do Lourenço Gaspar da LGDigital: "
          "Google Ads, Meta Ads, SEO e como conseguir mais clientes com eles.",

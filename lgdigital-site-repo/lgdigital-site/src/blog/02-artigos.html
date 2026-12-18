@@ -1,0 +1,52 @@
+<!-- ==================== /blog/ ==================== -->
+<!-- Como a leadarc.io/articles (18/12/2026): etiqueta "Blog", título grande à
+     esquerda, subtítulo, pesquisa, e cartões a 2 colunas (capa 16:9, data,
+     título, resumo e botão "Ler artigo"). Sem categorias: os artigos não as têm.
+     Os cartões não se escrevem aqui: o build.py põe-nos no lugar da marca
+     blog_cartoes (entre chavetas duplas), a partir da lista BLOG.
+     O elemento main fecha no fim de inicio/11-agendar.html. -->
+<main class="lg-main" id="conteudo">
+
+<header class="lg-bl-topo">
+  <div class="lg-bl-shell">
+    <span class="lg-bl-eti">Blog</span>
+    <h1 class="lg-bl-h1">O Blog Para Conseguires <span class="lg-azul">Mais Clientes</span>.</h1>
+    <p class="lg-bl-sub">Táticas simples de marketing para empresas locais. Sem jargão e sem
+      teoria: ideias que podes pôr em prática esta semana para conseguires mais
+      clientes para a tua empresa.</p>
+    <div class="lg-bl-barra">
+      <label class="lg-bl-pesquisa">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="lg-sr">Pesquisar artigos</span>
+        <input type="search" id="bl-pesquisa" placeholder="Pesquisar artigos" autocomplete="off">
+      </label>
+    </div>
+  </div>
+</header>
+
+<section class="lg-bl-lista" aria-label="Artigos">
+  <div class="lg-bl-shell">
+    <div class="lg-bl-grelha">
+{{blog_cartoes}}
+    </div>
+    <p class="lg-bl-vazio" id="bl-vazio" hidden>Nenhum artigo encontrado.</p>
+  </div>
+</section>
+<script>
+// Pesquisa: esconde os cartões cujo título e resumo não têm o que se escreveu
+// (sem contar acentos nem maiúsculas).
+(function () {
+  var campo = document.getElementById('bl-pesquisa');
+  var vazio = document.getElementById('bl-vazio');
+  var cartoes = document.querySelectorAll('.lg-bl-cartao');
+  var limpa = function (t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
+  campo.addEventListener('input', function () {
+    var q = limpa(campo.value.trim()), visiveis = 0;
+    cartoes.forEach(function (c) {
+      var sim = !q || limpa(c.textContent).indexOf(q) !== -1;
+      c.hidden = !sim; if (sim) visiveis++;
+    });
+    vazio.hidden = visiveis > 0;
+  });
+})();
+</script>
