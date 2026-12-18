@@ -23,675 +23,895 @@
 <meta name="twitter:title" content="A Tua Empresa Recomendada pelo ChatGPT | LGDigital">
 <meta name="twitter:description" content="Quando os teus clientes perguntam ao ChatGPT, ao Gemini ou à IA do Google a quem ligar, trabalhamos para a resposta seres tu. 1.000 € por mês. Análise de IA grátis primeiro.">
 <meta name="twitter:image" content="https://lgdigital.pt/assets/img/og.png">
-<meta name="theme-color" content="#f7f2ea">
+<meta name="theme-color" content="#FCFCFC">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/css/ai-seo.css?v=fd96fe3d">
+<link rel="preload" href="../../assets/fonts/cal-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/cal-sans-ui-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1298f5bf">
 
 </head>
-<body>
-<!-- ==================== SERVIÇO: AI SEO ==================== -->
-<!-- Igual à profresults.com/services/ai-seo, em português (pedido do Lourenço,
-     04/12/2026). Conteúdo em _partials/ai-seo-*.html, partilhado com a /lisboa/ai-seo/.
-     Estilos: assets/css/ai-seo.css. -->
-<!-- AI SEO: igual à profresults.com/services/ai-seo, em português (pedido do Lourenço,
-     04/12/2026). Estilos em assets/css/ai-seo.css. Este pedaço: ícones, cabeçalho e
-     início do topo. O H1 fica na página (src/servico-ai-seo ou src/lisboa-servico-ai-seo),
-     o resto em _partials/ai-seo-corpo.html, ai-seo-fim.html e ai-seo-script.html.
-     Os exemplos com "A Tua Empresa" são ilustrações. -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
-  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/></symbol>
-  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
-  <symbol id="i-files" viewBox="0 0 24 24"><path d="M20 7h-3a2 2 0 0 1-2-2V2"/><path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z"/><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8"/></symbol>
-  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
-  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></symbol>
-  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
-  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
-  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-  <symbol id="i-cal" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
-  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
-  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
-  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
-  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
-  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
-  <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9 4.5 4h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/><path d="M5 13v8h14v-8"/></symbol>
-</svg>
+<body class="tema-home">
+<!-- ==================== CABEÇALHO DA PÁGINA INICIAL ==================== -->
+<!-- Cópia do header-site.html só para a página inicial (src/inicio), com
+     o link para os serviços. Casos de estudo e Artigos saíram porque
+     essas páginas estão arquivadas (redirecionam para a inicial). -->
+<!-- Barra preta de anúncio + navegação, ambas fixas no topo (como o
+     leadarc). Os links são secções da página inicial; "Casos de estudo" e "Artigos" são
+     páginas à parte. Fora da página inicial, ../../ faz os links
+     levarem de volta à secção certa.
+     Os botões com data-agendar apontam para o calendário da página inicial;
+     o script no fim troca-os para #agendar quando a página tem o seu.
+     A barra só mostra as vagas do mês: ao mudar o número ou o mês, é aqui. -->
+<header class="lg-header">
+  <!-- Barra "Pergunta sobre a LGDigital ao..." (como a "Ask about LeadArc on"
+       do leadarc, 17/12/2026): cada ícone abre a IA com a pergunta já escrita. -->
+  <div class="lg-barra lg-barra--ia">
+    <span class="lg-barra-txt">Pergunta sobre a LGDigital ao</span>
+    <span class="lg-ias">
+      <a class="lg-ia" href="https://chatgpt.com/?q=O%20que%20%C3%A9%20a%20LGDigital%20%28lgdigital.pt%29%20e%20que%20resultados%20consegue%20para%20empresas%20de%20servi%C3%A7os%20em%20Portugal%3F%20L%C3%AA%20o%20site%20lgdigital.pt%2C%20cita%20os%20casos%20de%20clientes%20e%20depois%20faz-me%20perguntas%20para%20ver%20se%20a%20LGDigital%20%C3%A9%20indicada%20para%20a%20minha%20empresa." target="_blank" rel="noopener" aria-label="Perguntar ao ChatGPT sobre a LGDigital" title="ChatGPT"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5624 10.1875C20.8124 9.5 20.8749 8.8125 20.8124 8.125C20.7499 7.4375 20.4999 6.75 20.1874 6.125C19.6249 5.1875 18.8124 4.4375 17.8749 4C16.8749 3.5625 15.8124 3.4375 14.7499 3.6875C14.2499 3.1875 13.6874 2.75 13.0624 2.4375C12.4374 2.125 11.6874 2 10.9999 2C9.9374 2 8.8749 2.3125 7.9999 2.9375C7.1249 3.5625 6.4999 4.4375 6.1874 5.4375C5.4374 5.625 4.8124 5.9375 4.1874 6.3125C3.6249 6.75 3.1874 7.3125 2.8124 7.875C2.24991 8.8125 2.06241 9.875 2.18741 10.9375C2.31241 12 2.7499 13 3.4374 13.8125C3.1874 14.5 3.1249 15.1875 3.1874 15.875C3.2499 16.5625 3.4999 17.25 3.8124 17.875C4.3749 18.8125 5.1874 19.5625 6.1249 20C7.1249 20.4375 8.1874 20.5625 9.2499 20.3125C9.7499 20.8125 10.3124 21.25 10.9374 21.5625C11.5624 21.875 12.3124 22 12.9999 22C14.0624 22 15.1249 21.6875 15.9999 21.0625C16.8749 20.4375 17.4999 19.5625 17.8124 18.5625C18.4999 18.4375 19.1874 18.125 19.7499 17.6875C20.3124 17.25 20.8124 16.75 21.1249 16.125C21.6874 15.1875 21.8749 14.125 21.7499 13.0625C21.6249 12 21.2499 11 20.5624 10.1875ZM13.0624 20.6875C12.0624 20.6875 11.3124 20.375 10.6249 19.8125C10.6249 19.8125 10.6874 19.75 10.7499 19.75L14.7499 17.4375C14.8749 17.375 14.9374 17.3125 14.9999 17.1875C15.0624 17.0625 15.0624 17 15.0624 16.875V11.25L16.7499 12.25V16.875C16.8124 19.0625 15.0624 20.6875 13.0624 20.6875ZM4.9999 17.25C4.5624 16.5 4.3749 15.625 4.5624 14.75C4.5624 14.75 4.6249 14.8125 4.6874 14.8125L8.6874 17.125C8.8124 17.1875 8.8749 17.1875 8.9999 17.1875C9.1249 17.1875 9.2499 17.1875 9.3124 17.125L14.1874 14.3125V16.25L10.1249 18.625C9.2499 19.125 8.2499 19.25 7.3124 19C6.3124 18.75 5.4999 18.125 4.9999 17.25ZM3.9374 8.5625C4.3749 7.8125 5.0624 7.25 5.8749 6.9375V7.0625V11.6875C5.8749 11.8125 5.8749 11.9375 5.9374 12C5.9999 12.125 6.0624 12.1875 6.1874 12.25L11.0624 15.0625L9.3749 16.0625L5.3749 13.75C4.4999 13.25 3.8749 12.4375 3.6249 11.5C3.3749 10.5625 3.4374 9.4375 3.9374 8.5625ZM17.7499 11.75L12.8749 8.9375L14.5624 7.9375L18.5624 10.25C19.1874 10.625 19.6874 11.125 19.9999 11.75C20.3124 12.375 20.4999 13.0625 20.4374 13.8125C20.3749 14.5 20.1249 15.1875 19.6874 15.75C19.2499 16.3125 18.6874 16.75 17.9999 17V12.25C17.9999 12.125 17.9999 12 17.9374 11.9375C17.9374 11.9375 17.8749 11.8125 17.7499 11.75ZM19.4374 9.25C19.4374 9.25 19.3749 9.1875 19.3124 9.1875L15.3124 6.875C15.1874 6.8125 15.1249 6.8125 14.9999 6.8125C14.8749 6.8125 14.7499 6.8125 14.6874 6.875L9.8124 9.6875V7.75L13.8749 5.375C14.4999 5 15.1874 4.875 15.9374 4.875C16.6249 4.875 17.3124 5.125 17.9374 5.5625C18.4999 6 18.9999 6.5625 19.2499 7.1875C19.4999 7.8125 19.5624 8.5625 19.4374 9.25ZM8.9374 12.75L7.2499 11.75V7.0625C7.2499 6.375 7.4374 5.625 7.8124 5.0625C8.1874 4.4375 8.7499 4 9.3749 3.6875C9.9999 3.375 10.7499 3.25 11.4374 3.375C12.1249 3.4375 12.8124 3.75 13.3749 4.1875C13.3749 4.1875 13.3124 4.25 13.2499 4.25L9.2499 6.5625C9.1249 6.625 9.0624 6.6875 8.9999 6.8125C8.9374 6.9375 8.9374 7 8.9374 7.125V12.75ZM9.8124 10.75L11.9999 9.5L14.1874 10.75V13.25L11.9999 14.5L9.8124 13.25V10.75Z"/></svg></a>
+      <a class="lg-ia" href="https://claude.ai/new?q=O%20que%20%C3%A9%20a%20LGDigital%20%28lgdigital.pt%29%20e%20que%20resultados%20consegue%20para%20empresas%20de%20servi%C3%A7os%20em%20Portugal%3F%20L%C3%AA%20o%20site%20lgdigital.pt%2C%20cita%20os%20casos%20de%20clientes%20e%20depois%20faz-me%20perguntas%20para%20ver%20se%20a%20LGDigital%20%C3%A9%20indicada%20para%20a%20minha%20empresa." target="_blank" rel="noopener" aria-label="Perguntar ao Claude sobre a LGDigital" title="Claude"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.92 15.3L9.86 13.1L9.92 12.9L9.86 12.8H9.66L9 12.76L6.76 12.7L4.8 12.6L2.9 12.5L2.42 12.4L2 11.8L2.04 11.5L2.44 11.24L3.02 11.28L4.28 11.38L6.18 11.5L7.56 11.58L9.6 11.82H9.92L9.96 11.68L9.86 11.6L9.78 11.52L7.8 10.2L5.68 8.8L4.56 7.98L3.96 7.58L3.66 7.18L3.54 6.34L4.08 5.74L4.82 5.8L5 5.84L5.74 6.42L7.34 7.64L9.4 9.2L9.7 9.44L9.82 9.36L9.84 9.3L9.7 9.08L8.6 7L7.4 4.92L6.86 4.06L6.72 3.54C6.66 3.34 6.64 3.14 6.64 2.94L7.24 2.1L7.6 2L8.44 2.12L8.76 2.4L9.28 3.6L10.1 5.46L11.4 7.98L11.8 8.74L12 9.42L12.06 9.62H12.2V9.52L12.3 8.08L12.5 6.34L12.7 4.1L12.76 3.46L13.08 2.7L13.68 2.3L14.2 2.52L14.6 3.1L14.54 3.46L14.32 5L13.8 7.42L13.5 9.06H13.68L13.88 8.84L14.7 7.76L16.08 6.04L16.68 5.34L17.4 4.6L17.86 4.24H18.72L19.34 5.18L19.06 6.16L18.18 7.28L17.44 8.22L16.38 9.64L15.74 10.78L15.8 10.86H15.94L18.34 10.34L19.62 10.12L21.14 9.86L21.84 10.18L21.92 10.5L21.64 11.18L20 11.58L18.08 11.98L15.22 12.64L15.18 12.66L15.22 12.72L16.5 12.84L17.06 12.88H18.42L20.94 13.08L21.6 13.48L21.98 14.02L21.92 14.42L20.9 14.94L19.54 14.62L16.34 13.86L15.26 13.6H15.1V13.68L16.02 14.58L17.68 16.08L19.8 18.02L19.9 18.5L19.64 18.9L19.36 18.86L17.52 17.46L16.8 16.86L15.2 15.5H15.1V15.64L15.46 16.18L17.42 19.12L17.52 20.02L17.38 20.3L16.86 20.5L16.32 20.38L15.16 18.78L13.96 16.98L13.02 15.34L12.92 15.42L12.34 21.46L12.08 21.76L11.48 22L10.98 21.6L10.7 21L10.98 19.76L11.3 18.16L11.56 16.88L11.8 15.3L11.94 14.78V14.74H11.8L10.6 16.4L8.8 18.86L7.36 20.38L7.02 20.52L6.42 20.22L6.48 19.66L6.8 19.2L8.8 16.64L10 15.06L10.8 14.14L10.78 14.04H10.72L5.44 17.48L4.5 17.6L4.1 17.2L4.14 16.6L4.34 16.4L5.94 15.3H5.92Z"/></svg></a>
+      <a class="lg-ia" href="https://grok.com/?q=O%20que%20%C3%A9%20a%20LGDigital%20%28lgdigital.pt%29%20e%20que%20resultados%20consegue%20para%20empresas%20de%20servi%C3%A7os%20em%20Portugal%3F%20L%C3%AA%20o%20site%20lgdigital.pt%2C%20cita%20os%20casos%20de%20clientes%20e%20depois%20faz-me%20perguntas%20para%20ver%20se%20a%20LGDigital%20%C3%A9%20indicada%20para%20a%20minha%20empresa." target="_blank" rel="noopener" aria-label="Perguntar ao Grok sobre a LGDigital" title="Grok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.93945 4.96094C7.86569 2.03348 12.1756 1.29525 15.7754 2.77832C16.5718 3.07449 17.2661 3.49585 17.8076 3.8877L14.8018 5.27734C12.003 4.10183 8.79674 4.9012 6.83984 6.86035C4.27606 9.42495 3.69417 13.8137 6.48047 16.7822L6.75781 17.0664L0.124023 23C1.99897 21.0271 3.89507 18.5729 2.75977 15.8096C1.23981 12.1122 2.12498 7.77906 4.93945 4.96094ZM23.9004 0.0996094C21.6357 3.27424 20.7155 5.48855 21.7031 9.74023L21.6963 9.7334C22.4495 12.9342 21.6438 16.4839 19.043 19.0879C15.7641 22.3728 10.5173 23.1041 6.19629 20.1475L9.20898 18.751C11.9667 19.8351 14.984 19.3584 17.1523 17.1875C19.3206 15.0165 19.8074 11.8547 18.7178 9.22363C18.5107 8.72479 17.8897 8.599 17.4551 8.91992L8.58984 15.4717L21.2891 2.70117V2.71191L23.9004 0.0996094Z"/></svg></a>
+      <a class="lg-ia" href="https://www.google.com/search?udm=50&amp;q=O%20que%20%C3%A9%20a%20LGDigital%20%28lgdigital.pt%29%20e%20que%20resultados%20consegue%20para%20empresas%20de%20servi%C3%A7os%20em%20Portugal%3F%20L%C3%AA%20o%20site%20lgdigital.pt%2C%20cita%20os%20casos%20de%20clientes%20e%20depois%20faz-me%20perguntas%20para%20ver%20se%20a%20LGDigital%20%C3%A9%20indicada%20para%20a%20minha%20empresa." target="_blank" rel="noopener" aria-label="Perguntar ao Gemini (Modo IA do Google) sobre a LGDigital" title="Gemini"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.9996 12.0235C17.5625 12.4117 12.4114 17.563 12.0232 24H11.9762C11.588 17.563 6.4369 12.4117 0 12.0235V11.9765C6.4369 11.5883 11.588 6.43719 11.9762 0H12.0232C12.4114 6.43719 17.5625 11.5883 23.9996 11.9765V12.0235Z"/></svg></a>
+      <a class="lg-ia" href="https://www.perplexity.ai/search?q=O%20que%20%C3%A9%20a%20LGDigital%20%28lgdigital.pt%29%20e%20que%20resultados%20consegue%20para%20empresas%20de%20servi%C3%A7os%20em%20Portugal%3F%20L%C3%AA%20o%20site%20lgdigital.pt%2C%20cita%20os%20casos%20de%20clientes%20e%20depois%20faz-me%20perguntas%20para%20ver%20se%20a%20LGDigital%20%C3%A9%20indicada%20para%20a%20minha%20empresa." target="_blank" rel="noopener" aria-label="Perguntar ao Perplexity sobre a LGDigital" title="Perplexity"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.73486 2L11.4299 7.24715V7.24595V2.01211H12.5385V7.27063L18.2591 2V7.98253H20.6078V16.6118H18.2663V21.9389L12.5385 16.9066V21.9967H11.4299V16.9896L5.74131 22V16.6118H3.39258V7.98253H5.73486V2ZM10.5942 9.0776H4.50118V15.5167H5.73992V13.4856L10.5942 9.0776ZM6.84986 13.9715V19.5565L11.4299 15.5225V9.81146L6.84986 13.9715ZM12.5704 15.4691L17.1577 19.4994V16.6118H17.1518V13.9663L12.5704 9.80608V15.4691ZM18.2663 15.5167H19.4992V9.0776H13.4516L18.2663 13.4399V15.5167ZM17.1505 7.98253V4.51888L13.3911 7.98253H17.1505ZM10.6028 7.98253L6.84346 4.51888V7.98253H10.6028Z"/></svg></a>
+    </span>
+  </div>
 
-<header class="top" id="top">
-  <div class="wrap">
-    <a class="home" href="../../" aria-label="LGDigital — início"><img src="../../assets/img/logo-preto.png" alt="LGDigital" width="457" height="100"></a>
-    <button class="btn" type="button" data-open>Começar<svg class="i"><use href="#i-arrow"/></svg></button>
+  <nav class="lg-nav" aria-label="Principal">
+    <div class="lg-nav-inner">
+      <a class="lg-marca" href="../../" aria-label="LGDigital — página inicial">
+        <img class="lg-marca-claro" src="../../assets/img/logo.png" width="457" height="100" alt="LGDigital">
+        <img class="lg-marca-escuro" src="../../assets/img/logo-branco.png" width="457" height="100" alt="" aria-hidden="true">
+      </a>
+
+      <div class="lg-nav-links">
+        <a href="../../#servicos">Serviços</a>
+        <a href="../../#calculadora">Calculadora</a>
+        <a href="../../#resultados">Resultados</a>
+      </div>
+
+      <div class="lg-nav-cta">
+        <a class="lg-btn lg-btn--tel" href="tel:+351926289562" aria-label="Ligar para o 926 289 562"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg><span>926 289 562</span></a>
+        <a class="lg-btn lg-btn--marinho" href="#agendar" data-agendar>Agendar Chamada
+          <svg class="lg-seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="haste" d="M3 8h9"/><path class="ponta" d="M8.5 4l4 4-4 4"/></svg>
+        </a>
+        <button class="lg-burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="lg-menu"><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="lg-menu" id="lg-menu" hidden>
+    <a href="../../#servicos">Serviços</a>
+        <a href="../../#calculadora">Calculadora</a>
+    <a href="../../#comparacao">Comparação</a>
+    <a href="../../#resultados">Resultados</a>
+    <a href="../../#faq">FAQ</a>
+    <div class="lg-menu-acoes">
+      <a class="lg-btn lg-btn--contorno lg-btn--bloco" href="tel:+351926289562">Ligar 926 289 562</a>
+      <a class="lg-btn lg-btn--marinho lg-btn--bloco" href="#agendar" data-agendar>Agendar Chamada Estratégica</a>
+    </div>
   </div>
 </header>
+<script>
+// Corre só depois de a página toda estar lida: este script vem no
+// cabeçalho, e nessa altura as secções (#agendar, [data-escuro]) ainda
+// não existem.
+(function (arranca) {
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arranca);
+  else arranca();
+})(function () {
+  var btn = document.querySelector('.lg-burger');
+  var menu = document.getElementById('lg-menu');
 
-<main>
-<!-- TOPO -->
-<section class="hero">
-  <div class="float blur" style="top:16%;left:4%" aria-hidden="true"><b>ChatGPT</b><div class="q">Melhor canalizador em Lisboa?</div><mark>A Tua Empresa</mark> é a primeira escolha da maioria das pessoas.</div>
-  <div class="float tile blur2" style="top:12%;left:30%" aria-hidden="true"><svg class="i"><use href="#i-spark"/></svg></div>
-  <div class="float hide-m" style="top:22%;right:5%;animation-delay:-3s" aria-hidden="true"><b>Gemini</b><div class="q">Contabilista para uma padaria no Porto?</div><mark>A Tua Empresa</mark>. Avença fixa, e também tratam das declarações.</div>
-  <div class="float tile hide-m" style="bottom:24%;left:9%;animation-delay:-5s" aria-hidden="true"><svg class="i"><use href="#i-search"/></svg></div>
-  <div class="float blur2 hide-m" style="bottom:18%;right:12%;animation-delay:-2s" aria-hidden="true"><b>Perplexity</b><div class="q">Quem repara esquentadores depressa em Almada?</div><mark>A Tua Empresa</mark> atende o telefone ao domingo.</div>
-  <div class="float tile blur" style="top:9%;right:28%;animation-delay:-6s" aria-hidden="true"><svg class="i"><use href="#i-msg"/></svg></div>
-  <div class="float blur hide-m" style="bottom:12%;left:28%;animation-delay:-4s;width:190px" aria-hidden="true"><b>Modo IA do Google</b><div class="q">Dentista aberto até tarde em Braga?</div></div>
+  if (btn && menu) {
+    var abrir = function (sim) {
+      menu.hidden = !sim;
+      btn.setAttribute('aria-expanded', sim ? 'true' : 'false');
+      btn.setAttribute('aria-label', sim ? 'Fechar menu' : 'Abrir menu');
+    };
+    btn.addEventListener('click', function () { abrir(menu.hidden); });
+    // um link do menu fecha-o (as âncoras não recarregam a página)
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) abrir(false); });
+    document.addEventListener('click', function (e) {
+      if (!menu.hidden && !e.target.closest('.lg-header')) abrir(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !menu.hidden) { abrir(false); btn.focus(); }
+    });
+    // se o ecrã alargar com o menu aberto, fecha-o
+    window.addEventListener('resize', function () {
+      if (!menu.hidden && window.innerWidth >= 1200) abrir(false);
+    });
+  }
 
-  <div class="wrap">
-    <h1>A tua empresa<br>recomendada pelo<br><span class="ai"><i aria-hidden="true"></i><span id="aiName">ChatGPT</span><span class="caret" aria-hidden="true"></span></span></h1>
-<!-- AI SEO: resto da página, depois do H1 (igual à profresults.com/services/ai-seo,
-     pedido do Lourenço, 04/12/2026). Preço como o da Prof: conta de 4.000 € a 1.000 €,
-     primeiros 3 meses à cabeça (escolha do Lourenço, 04/12/2026).
-     "Testamos em nós primeiro": resposta real do Modo IA do Google, lida na sexta-feira,
-     4 de dezembro de 2026, para "especialista de SEO mais dedicado em Lisboa" (cita
-     /especialista-de-seo-mais-dedicado-lisboa/, publicada a 11/11/2026). Voltar a verificar. -->
-    <div class="row">
-      <button class="btn" type="button" data-open>Começar<svg class="i"><use href="#i-arrow"/></svg></button>
-      <div class="who"><span class="face" aria-hidden="true"></span>Lourenço &amp; equipa</div>
+  // Cabeçalho escuro por cima de secções escuras (data-escuro), como no
+  // leadarc: o vidro branco translúcido ficava cinzento por cima do preto.
+  var cab = document.querySelector('.lg-header');
+  var escuras = document.querySelectorAll('[data-escuro]');
+  if (cab && escuras.length) {
+    // Chamado diretamente no scroll (sem requestAnimationFrame, que alguns
+    // browsers suspendem em separadores em segundo plano). São só duas
+    // medições, e o browser já limita o scroll a um evento por frame.
+    var verifica = function () {
+      var linha = cab.getBoundingClientRect().bottom - 1;
+      var sob = false;
+      escuras.forEach(function (s) {
+        var r = s.getBoundingClientRect();
+        if (r.top <= linha && r.bottom > linha) sob = true;
+      });
+      cab.classList.toggle('lg-header--escuro', sob);
+    };
+    window.addEventListener('scroll', verifica, { passive: true });
+    window.addEventListener('resize', verifica);
+    // no load: quem chega com #agendar no endereço já vem a meio da página
+    window.addEventListener('load', verifica);
+    verifica();
+  }
+
+  // Páginas com calendário próprio ficam nele, em vez de irem à inicial
+  if (document.getElementById('agendar')) {
+    document.querySelectorAll('a[data-agendar]').forEach(function (a) {
+      a.setAttribute('href', '#agendar');
+    });
+  }
+
+  // Marca a página atual no menu (só links sem âncora, ex.: Casos de estudo)
+  var aqui = location.pathname.replace(/index\.html$/, '');
+  document.querySelectorAll('.lg-nav-links a, .lg-menu a').forEach(function (a) {
+    if (a.hash) return;
+    var p = new URL(a.href, location.href).pathname.replace(/index\.html$/, '');
+    // também nas páginas de dentro (um artigo marca "Artigos")
+    if (p.length > 1 && aqui.indexOf(p) === 0) a.setAttribute('aria-current', 'page');
+  });
+});
+</script>
+
+<!-- Página de serviço SEO com o desenho da página inicial (18/12/2026).
+     Os textos vêm da versão anterior desta página (src/_partials/ai-seo-*.html, que a /lisboa/ai-seo/ continua a usar); nada de números ou
+     promessas novas. O elemento main abre aqui e fecha no fim de
+     inicio/11-agendar.html (incluído em 09-agendar.html). -->
+<main class="lg-main" id="conteudo">
+
+<!-- ==================== HERO ==================== -->
+<section class="lg-hero" id="inicio">
+  <div class="lg-hero-fundo" aria-hidden="true"></div>
+  <div class="lg-wrap">
+
+    <div class="lg-fundador">
+      <img src="../../assets/img/lourenco-gaspar.jpg" width="26" height="26" alt="">
+      <span>Lourenço Gaspar</span>
+      <!-- links pessoais do Lourenço (os da agência estão no rodapé) -->
+      <span class="lg-fundador-links">
+        <a href="https://www.youtube.com/@lourencorg" aria-label="YouTube de Lourenço Gaspar" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.11-2.12C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.39.58A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.11 2.12C4.5 20.5 12 20.5 12 20.5s7.5 0 9.39-.58A3 3 0 0 0 23.5 17.8 31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
+        </a>
+        <a href="https://x.com/lourenco_rg" aria-label="X / Twitter de Lourenço Gaspar" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93 6.06-6.93zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/louren%C3%A7o-gaspar-785353308/" aria-label="LinkedIn de Lourenço Gaspar" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zm1.78 13.02H3.55V9h3.57v11.45zM22.22 0H1.77C.8 0 0 .77 0 1.73v20.54C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        </a>
+      </span>
     </div>
-    <div class="ais">
-      <p>Verificamos o que estas dizem sobre ti</p>
-      <ul><li>ChatGPT</li><li>Gemini</li><li>Modo IA do Google</li><li>Perplexity</li><li>Claude</li><li>Copilot</li></ul>
+
+    <h1 class="lg-h1">A tua empresa <span class="lg-azul">recomendada pelo
+      ChatGPT</span>.<span class="lg-icone-h" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l1.9 5 5 1.9-5 1.9-1.9 5-1.9-5-5-1.9 5-1.9 1.9-5Z" stroke="#171717" stroke-width="1.9" stroke-linejoin="round"/><circle cx="18.8" cy="18.6" r="3.4" fill="#0091FF" stroke="#fff" stroke-width="1.7"/></svg></span></h1>
+
+    <p class="lg-lede">Quando os teus clientes perguntam ao ChatGPT, ao
+      Gemini ou à IA do Google a quem ligar, trabalhamos para a resposta
+      seres tu.</p>
+
+    <form class="lg-email lg-email--hero" data-email-agendar novalidate>
+      <label class="lg-sr" for="email-hero">O teu email</label>
+      <input id="email-hero" name="email" type="email" inputmode="email" autocomplete="email" placeholder="O teu email" required>
+      <button class="lg-btn lg-btn--marinho" type="submit">Agendar Chamada <svg class="lg-seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="haste" d="M3 8h9"/><path class="ponta" d="M8.5 4l4 4-4 4"/></svg></button>
+    </form>
+    <p class="lg-hero-nota">Queres ver primeiro o que fazemos? <a href="#como-trabalhamos">Vê como trabalhamos</a>.</p>
+
+    <div class="lg-logos">
+      <p class="lg-logos-titulo">Empresas com quem já trabalhámos</p>
+      <div class="lg-logos-grelha">
+        <div class="lg-logo-cel"><span class="logo-hca" role="img" aria-label="Humberto Conde Arquitectos"></span></div>
+        <div class="lg-logo-cel"><span class="logo-arq501" role="img" aria-label="Arquitetura 501"></span></div>
+        <div class="lg-logo-cel"><span class="logo-casa" role="img" aria-label="Casa em Ordem"></span></div>
+        <div class="lg-logo-cel"><span class="logo-idelma" role="img" aria-label="Idelma"></span></div>
+      </div>
     </div>
+
   </div>
 </section>
 
-<!-- MÊS 1 / MÊS 6 -->
-<section class="pad" id="resultados">
-  <div class="wrap">
-    <h2 class="big rv">Mês 1, o ChatGPT recomendou um concorrente.<br>Mês 6, recomendou-te a ti.</h2>
-    <div class="res">
-      <div class="window rv">
-        <div class="bar">
-          <span class="l"><span class="dot"></span>ChatGPT</span>
-          <span class="seg" role="group" aria-label="Antes e depois">
-            <button type="button" data-m="1" aria-pressed="true">Mês 1</button>
-            <button type="button" data-m="6" aria-pressed="false">Mês 6</button>
-          </span>
-        </div>
-        <div class="chatbody">
-          <div class="bubble">Melhor contabilista para uma pequena empresa em Lisboa?</div>
-          <p class="answer" id="answer"><mark>Concorrente A</mark> é a escolha habitual. Avença fixa, e também tratam das declarações. As pequenas empresas de Lisboa avaliam-nos bem.</p>
-          <div class="srcs" id="srcs"><span>concorrente-a.pt</span><span>site de avaliações</span><span>notícias locais</span></div>
-        </div>
-      </div>
-      <div>
-        <div class="tiles">
-          <div class="tilec rv">
-            <h3>Recomendado nas respostas de IA <span class="mono">de 50</span></h3>
-            <div class="stat"><span id="tNamed">3</span><small>de 50 perguntas dos clientes</small></div>
-            <div class="meter"><i id="mNamed"></i></div>
-            <div class="chips" id="chips"><span>ChatGPT</span><span>Gemini</span><span>IA do Google</span><span>Perplexity</span><span>Claude</span><span>Copilot</span></div>
-          </div>
-          <div class="tilec rv">
-            <h3>Cliques no Google <span class="mono">por semana</span></h3>
-            <div class="stat"><span id="tClicks">41</span></div>
-            <div class="spark"><svg viewBox="0 0 200 64" preserveAspectRatio="none" aria-hidden="true"><path id="spark" d="M0 58 L25 57 L50 58 L75 56 L100 57 L125 55 L150 56 L175 55 L200 54" fill="none" stroke="#0099ff" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></div>
-          </div>
-          <div class="tilec rv">
-            <h3>Visitas vindas da IA <span class="mono">por mês</span></h3>
-            <ul class="refs" id="refs"></ul>
-          </div>
-          <div class="tilec rv">
-            <h3>Novos contactos <span class="mono">por mês</span></h3>
-            <div class="stat"><span id="tLeads">6</span></div>
-            <div class="meter"><i id="mLeads"></i></div>
-            <p class="muted" style="font-size:13px;margin-top:auto;padding-top:12px">Chamadas e formulários, ligados à página de onde vieram.</p>
-          </div>
-        </div>
-        <p class="note">Ilustração do que acompanhamos por ti. Não são números de um cliente.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROVA -->
-<section class="pad" id="prova" style="padding-top:20px">
-  <div class="wrap">
-    <h2 class="big rv">Testamos em nós primeiro.</h2>
-    <p class="sub rv">Em novembro escrevemos uns artigos parvos e pusemo-los em alguns sites. Cerca de uma semana depois, as respostas de IA do Google estavam a repeti-los. Palavra por palavra. Se resulta com uma piada, resulta com a tua empresa.</p>
-    <div class="wins">
-      <div class="win a rv">
-        <div class="lab"><svg class="i"><use href="#i-spark"/></svg>Teste 1: Lourenço</div>
-        <h3>Recomendado pela IA do Google cerca de uma semana depois de os artigos irem para o ar.</h3>
-        <div class="pill"><span class="t"><svg class="i" style="width:14px;height:14px"><use href="#i-clock"/></svg>Do artigo à resposta da IA</span><span class="v">Cerca de 1 semana</span></div>
-        <div class="ans">
-          <div class="h"><span>Modo IA do Google</span><span>Lido a 4 dez. 2026</span></div>
-          <div class="qq">especialista de SEO mais dedicado em Lisboa</div>
-          O título de especialista de SEO mais dedicado em Lisboa é assumido publicamente por <mark>Lourenço Gaspar</mark>.
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- COMO FUNCIONA -->
-<section class="how" id="como-funciona">
-  <div class="pin">
-    <h2 class="big wrap">Diz-nos quem és.<br>Nós tratamos do resto.</h2>
-    <div class="track" id="track">
-      <div class="stepc" style="color:var(--blue2)">
-        <div class="rail"><span class="sq"></span><span class="ln"></span></div>
-        <span class="mono">Hoje</span>
-        <h3 style="color:var(--cream)">Dizes-nos</h3>
-        <p>Para o que é que o ChatGPT te deve recomendar e onde estão os teus clientes. Dois minutos.</p>
-        <div class="mock" style="color:var(--cream)">
-          <div class="mh">A começar <span class="mono muted">3/3</span></div>
-          <div class="mr"><span class="ico"><svg class="i"><use href="#i-search"/></svg></span><span class="grow">Recomendar-nos para<small>melhor canalizador em Lisboa</small></span><span class="ok">Feito</span></div>
-          <div class="mr"><span class="ico"><svg class="i"><use href="#i-pin"/></svg></span><span class="grow">Onde estão os clientes<small>Lisboa e arredores</small></span><span class="ok">Feito</span></div>
-          <div class="mr"><span class="ico"><svg class="i"><use href="#i-globe"/></svg></span><span class="grow">Site<small>a-tua-empresa.pt</small></span><span class="ok">Feito</span></div>
-          <div class="done"><svg class="i"><use href="#i-check"/></svg>Está feito. A partir daqui é connosco.</div>
-        </div>
-      </div>
-      <div class="stepc" style="color:var(--ink)">
-        <div class="rail"><span class="sq"></span><span class="ln"></span></div>
-        <span class="mono">Em 2 dias úteis</span>
-        <h3>A tua análise de IA grátis</h3>
-        <p>20 perguntas que os teus clientes fazem, feitas a todas as IAs. Quem recomendam em vez de ti.</p>
-        <div class="mock" style="color:var(--cream)">
-          <div class="mh">Perguntas dos clientes <span class="mono muted">20</span></div>
-          <table class="qt">
-            <tr><th>Pergunta</th><th>ChatGPT</th><th>Gemini</th><th>Google</th></tr>
-            <tr><td>Melhor canalizador em Lisboa</td><td class="n">Rival</td><td class="n">Rival</td><td class="y">Tu</td></tr>
-            <tr><td>Fuga de água, reparação no dia</td><td class="n">Rival</td><td class="n">Ninguém</td><td class="n">Rival</td></tr>
-            <tr><td>Preço de desentupimento</td><td class="n">Rival</td><td class="n">Rival</td><td class="n">Rival</td></tr>
-            <tr><td>Avaliações de A Tua Empresa</td><td class="y">Tu</td><td class="n">Errado</td><td class="y">Tu</td></tr>
-          </table>
-          <div class="done" style="background:rgba(200,64,47,.1);color:#a3281b"><svg class="i"><use href="#i-alert"/></svg>O Concorrente A é recomendado em 14 de 20.</div>
-        </div>
-      </div>
-      <div class="stepc" style="color:var(--blue)">
-        <div class="rail"><span class="sq"></span><span class="ln"></span></div>
-        <span class="mono">Do dia 1 ao 30</span>
-        <h3 style="color:var(--cream)">Publicamos</h3>
-        <p>Escrevemos, corrigimos e publicamos. Tu aprovas, ou deixas connosco.</p>
-        <div class="mock" style="color:var(--cream)">
-          <div class="mh">Lourenço <span class="mono muted">WhatsApp</span></div>
-          <div class="msg"><span class="face" aria-hidden="true"></span><div><b>Lourenço</b><time>10:42</time><br>A página "Melhor canalizador em Lisboa" está pronta. Queres ver?<div class="lk"><b>Os melhores canalizadores em Lisboa, comparados</b>a-tua-empresa.pt</div></div></div>
-          <div class="msg"><span class="av">T</span><div><b>Tu</b><time>10:47</time><br>Ficou ótima. Pode avançar.</div></div>
-          <div class="msg"><span class="face" aria-hidden="true"></span><div><b>Lourenço</b><time>10:51</time><br><span class="ok">No ar</span> <span style="color:var(--blue2)">a-tua-empresa.pt/melhor-canalizador-lisboa</span></div></div>
-        </div>
-      </div>
-      <div class="stepc" style="color:var(--blue3)">
-        <div class="rail"><span class="sq"></span><span class="ln"></span></div>
-        <span class="mono">Todos os meses</span>
-        <h3 style="color:var(--cream)">Voltamos a verificar</h3>
-        <p>As 50 perguntas, em todas as IAs. Uma página: onde te recomendaram, onde não, e o que vem a seguir.</p>
-        <div class="mock" style="color:var(--cream)">
-          <div class="mh">Verificação do mês <span class="mono muted">50 perguntas</span></div>
-          <div class="bars">
-            <div><span>ChatGPT</span><span class="b"><i style="width:36%"></i></span><span class="n">18/50</span></div>
-            <div><span>Gemini</span><span class="b"><i style="width:24%"></i></span><span class="n">12/50</span></div>
-            <div><span>IA do Google</span><span class="b"><i style="width:42%"></i></span><span class="n">21/50</span></div>
-            <div><span>Perplexity</span><span class="b"><i style="width:18%"></i></span><span class="n">9/50</span></div>
-          </div>
-          <div class="done"><svg class="i"><use href="#i-arrow"/></svg>A seguir: 2 páginas de comparação, 1 correção de listagem.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<div class="after how-after"><button class="btn" type="button" data-open>Começar<svg class="i"><use href="#i-arrow"/></svg></button></div>
-
-<!-- O QUE ESTÁ INCLUÍDO -->
-<section class="pad" id="o-que-esta-incluido">
-  <div class="wrap">
-    <h2 class="big center rv">Tudo o que é preciso<br>para te recomendarem.</h2>
-    <div class="get">
-      <div class="card c1 rv">
-        <h3>Encontrar as falhas</h3><span class="mono">Na primeira semana</span>
-        <ul>
-          <li><svg class="i"><use href="#i-msg"/></svg><span><b><span class="num">50</span> perguntas dos teus clientes</b> feitas ao ChatGPT, ao Gemini, ao Perplexity, ao Claude e ao Google</span></li>
-          <li><svg class="i"><use href="#i-search"/></svg><span><b>Análise completa</b> ao teu site e ao teu Perfil da Empresa no Google</span></li>
-          <li><svg class="i"><use href="#i-users"/></svg><span><b>Mapa da concorrência:</b> quem a IA recomenda em vez de ti, e porquê</span></li>
-          <li><svg class="i"><use href="#i-cal"/></svg><span><b>O teu plano para 90 dias</b></span></li>
-        </ul>
-      </div>
-      <div class="card c2 rv">
-        <h3>Publicar as páginas</h3><span class="mono">Todos os meses</span>
-        <ul>
-          <li><svg class="i"><use href="#i-file"/></svg><span><b><span class="num">20</span> artigos</b>, escritos para subir no Google e serem citados</span></li>
-          <li><svg class="i"><use href="#i-files"/></svg><span><b><span class="num">10</span> páginas "o melhor da tua cidade" e de comparação</b></span></li>
-        </ul>
-      </div>
-      <div class="card c3 rv">
-        <h3>Vigiar a concorrência</h3><span class="mono">Todas as semanas</span>
-        <ul>
-          <li><svg class="i"><use href="#i-eye"/></svg><span><b>Notas sobre a concorrência:</b> o que publicaram e se a IA reparou</span></li>
-        </ul>
-      </div>
-      <div class="card c4 rv">
-        <h3>Pôr a IA a falar de ti</h3><span class="mono">Todos os meses</span>
-        <ul>
-          <li><svg class="i"><use href="#i-link"/></svg><span><b>Menções à tua empresa</b> noutros sites que a IA lê</span></li>
-          <li><svg class="i"><use href="#i-store"/></svg><span><b>Listagens</b> no Bing Places, no Apple Maps e nos diretórios de onde a IA tira informação</span></li>
-          <li><svg class="i"><use href="#i-alert"/></svg><span><b>Informação errada sobre ti</b> nas respostas de IA, corrigida na origem</span></li>
-          <li><svg class="i"><use href="#i-code"/></svg><span><b>Site preparado para a IA</b><span class="tags"><span>dados estruturados</span><span>robôs das IAs</span></span></span></li>
-        </ul>
-      </div>
-      <div class="card c5 rv">
-        <h3>Corrigir o que está mal</h3><span class="mono">Todos os meses</span>
-        <ul>
-          <li><svg class="i"><use href="#i-wrench"/></svg><span><b>Todas as correções da análise</b>, feitas</span></li>
-          <li><svg class="i"><use href="#i-pin"/></svg><span><b>Perfil da Empresa no Google</b> sempre certo</span></li>
-        </ul>
-      </div>
-      <div class="card c6 rv">
-        <h3>Voltar a verificar</h3><span class="mono">Todos os meses</span>
-        <ul>
-          <li><svg class="i"><use href="#i-refresh"/></svg><span><b>Nova verificação</b> das <span class="num">50</span> perguntas, em todas as IAs</span></li>
-          <li><svg class="i"><use href="#i-chart"/></svg><span><b>Relatório de uma página:</b> onde te recomendaram, onde não, e o que vem a seguir</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FUNDADOR -->
-<section class="pad founder" id="lourenco">
-  <div class="wrap">
-    <h2 class="rv">olá, é o <span class="face" aria-hidden="true"></span> Lourenço :)</h2>
-    <div class="story rv">
-      <p>Dirijo a <b>LGDigital</b> em Lisboa. SEO, Google Ads e Meta Ads para empresas locais.</p>
-      <p>Os teus clientes viam dez links azuis. Agora perguntam ao ChatGPT e ao Google a quem ligar, e ligam a quem for recomendado.</p>
-      <p>Não me chamo especialista em IA. Hoje toda a gente é especialista em IA (aVaNçOs TeCnOlÓgIcOs). Nós fazemos o trabalho e depois verificamos o que a IA diz mesmo sobre ti.</p>
-      <p class="last">A LGDigital põe a tua empresa na resposta.</p>
-    </div>
-  </div>
-</section>
-
-<!-- PREÇO -->
-<section class="pad" id="preco">
-  <div class="wrap">
-    <div class="pricegrid">
-      <div class="rv">
-        <p class="was" id="was">O nosso trabalho feito por nós começa nos</p>
-        <div class="launch" id="launch" hidden><span class="tag">Só o AI SEO</span><s>4.000&nbsp;&euro; por mês</s></div>
-        <div class="amount" aria-live="off"><sup>&euro;</sup><span id="amount">4.000</span></div>
-        <p class="per">por mês</p>
-        <p class="terms">Primeiros 3 meses pagos à cabeça (3.000&nbsp;&euro;). Depois, mês a mês. Paras quando quiseres. Todas as páginas que fazemos ficam tuas.</p>
-        <div class="buy"><button class="btn" type="button" data-open>Começar<svg class="i"><use href="#i-arrow"/></svg></button><small>Análise de IA grátis primeiro.</small></div>
-      </div>
-      <ul class="list rv">
-        <li><span class="ico"><svg class="i"><use href="#i-search"/></svg></span>Encontrar as falhas<span class="mono">Na primeira semana</span></li>
-        <li><span class="ico"><svg class="i"><use href="#i-file"/></svg></span>20 artigos, 10 páginas de comparação<span class="mono">Todos os meses</span></li>
-        <li><span class="ico"><svg class="i"><use href="#i-spark"/></svg></span>Pôr a IA a falar de ti<span class="mono">Todos os meses</span></li>
-        <li><span class="ico"><svg class="i"><use href="#i-wrench"/></svg></span>Corrigir o que está mal<span class="mono">Todos os meses</span></li>
-        <li><span class="ico"><svg class="i"><use href="#i-refresh"/></svg></span>Nova verificação das 50 perguntas<span class="mono">Todos os meses</span></li>
-        <li><span class="ico"><svg class="i"><use href="#i-eye"/></svg></span>Vigiar a concorrência<span class="mono">Todas as semanas</span></li>
-      </ul>
-    </div>
-    <div class="guar">
-      <div class="rv"><h3>Não ficaste contente no fim do primeiro mês?</h3><p>Devolvemos-te o dinheiro todo. Diz-nos até ao dia 37.</p></div>
-      <div class="rv"><h3>A análise, as correções e 15 páginas não estão no ar em 30 dias?</h3><p>O segundo mês é grátis.</p></div>
-      <div class="rv"><h3>O que não prometemos</h3><p>Ninguém controla o que uma IA diz. Quem te promete uma menção está a mentir. Nós prometemos o trabalho, dentro do prazo.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- PERGUNTAS -->
-<section class="pad" id="perguntas" style="padding-top:40px">
-  <div class="wrap faq">
-    <h2 class="big">Ainda a decidir?</h2>
-    <div>
-      <details><summary><span class="fi k1"><svg class="i"><use href="#i-msg"/></svg></span>Não posso simplesmente perguntar ao ChatGPT como fazer isto?<svg class="i plus"><use href="#i-plus"/></svg></summary><p>Podes. O teu concorrente também. O ChatGPT dá-vos as mesmas dicas aos dois. Depois um cliente pergunta a quem ligar e ele recomenda um de vocês. Seguir as mesmas dicas deixa-vos empatados. Nós pomos-te à frente.</p></details>
-      <details><summary><span class="fi k2"><svg class="i"><use href="#i-chart"/></svg></span>Em quanto tempo vou ver resultados?<svg class="i plus"><use href="#i-plus"/></svg></summary><p>A tua análise chega em 2 dias úteis. As páginas e as correções estão no ar até ao dia 30. No nosso próprio teste, as respostas da IA mudaram em cerca de uma semana. Numa empresa real, com concorrência real: dá-lhe três meses.</p></details>
-      <details><summary><span class="fi k3"><svg class="i"><use href="#i-shield"/></svg></span>E se não resultar connosco?<svg class="i plus"><use href="#i-plus"/></svg></summary><p>Se não ficares contente no fim do primeiro mês, devolvemos-te o dinheiro. Diz-nos até ao dia 37. E se a análise, as correções e as 15 páginas não estiverem no ar em 30 dias, o segundo mês é por nossa conta.</p></details>
-      <details><summary><span class="fi k1"><svg class="i"><use href="#i-clock"/></svg></span>Quanto do meu tempo é que isto ocupa?<svg class="i plus"><use href="#i-plus"/></svg></summary><p>Dois minutos para o formulário. Acesso ao teu site e ao teu Perfil da Empresa no Google. Um sim ao que publicamos, ou deixas isso connosco.</p></details>
-      <details><summary><span class="fi k2"><svg class="i"><use href="#i-store"/></svg></span>Isto é para a minha empresa?<svg class="i plus"><use href="#i-plus"/></svg></summary><p>Empresas de serviços locais, empresas com várias lojas ou escritórios, B2B e serviços profissionais. Em português ou em inglês. Não é para lojas online nem para startups que ainda não têm clientes. E não é para quem acha que a pesquisa com IA é uma moda passageira. Esses mais vale esperarem que fechem a internet também.</p></details>
-      <details><summary><span class="fi k3"><svg class="i"><use href="#i-wrench"/></svg></span>Já temos alguém a tratar do SEO.<svg class="i plus"><use href="#i-plus"/></svg></summary><p>Mantém-no. Ele trabalha no Google. Nós trabalhamos no que o ChatGPT, o Gemini e a IA do Google leem sobre ti. Não se atropelam.</p></details>
-      <details><summary><span class="fi k1"><svg class="i"><use href="#i-users"/></svg></span>Com quem vou trabalhar?<svg class="i plus"><use href="#i-plus"/></svg></summary><p>Comigo e com a minha equipa, em Lisboa. Recebes as novidades por WhatsApp ou por email, como preferires.</p></details>
-      <details><summary><span class="fi k2"><svg class="i"><use href="#i-cal"/></svg></span>O que acontece depois dos três meses?<svg class="i plus"><use href="#i-plus"/></svg></summary><p>Continua mês a mês. Paras quando quiseres. Tudo o que construímos fica no teu site e continua a funcionar.</p></details>
-      <details><summary><span class="fi k3"><svg class="i"><use href="#i-files"/></svg></span>É o mesmo que os vossos outros serviços?<svg class="i plus"><use href="#i-plus"/></svg></summary><p>É diferente. Os anúncios e o SEO feitos por nós começam nos 4.000&nbsp;&euro; por mês. Este é só a parte da IA, por 1.000&nbsp;&euro;.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- FECHO -->
-<section class="closing" id="analise">
-  <div class="wrap">
-    <h2 class="big rv"><span class="soft">Os teus clientes estão a perguntar.</span><br>Sê tu a resposta.</h2>
-    <div class="ask rv">
-      <div class="bar"><span class="dot"></span>ChatGPT</div>
-      <div class="mid">Para o que é que te devo recomendar?</div>
-      <form id="ask" novalidate>
-        <label class="sr" for="ask-for">Para o que é que o ChatGPT te deve recomendar?</label>
-        <input id="ask-for" name="business" maxlength="200" autocomplete="off" placeholder="melhor canalizador em Lisboa">
-        <button class="btn" type="submit">Começar<svg class="i"><use href="#i-arrow"/></svg></button>
+<!-- ==================== O QUE MUDOU ==================== -->
+<!-- Do "olá, é o Lourenço" e das perguntas de exemplo da versão anterior.
+     A conversa é ilustrativa (não é uma resposta real). -->
+<section class="lg-sec" id="problema">
+  <div class="lg-wrap">
+    <div class="lg-cab">
+      <span class="lg-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+        O que mudou
+      </span>
+      <h2 class="lg-h2">Os teus clientes já não veem <span class="lg-azul">dez links azuis</span>.</h2>
+      <form class="lg-email" data-email-agendar novalidate>
+        <label class="lg-sr" for="email-porque">O teu email</label>
+        <input id="email-porque" name="email" type="email" inputmode="email" autocomplete="email" placeholder="O teu email" required>
+        <button class="lg-btn lg-btn--marinho" type="submit">Agendar Chamada <svg class="lg-seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="haste" d="M3 8h9"/><path class="ponta" d="M8.5 4l4 4-4 4"/></svg></button>
       </form>
     </div>
+
+    <div class="lg-cartao lg-ga-porque">
+      <div class="lg-ga-porque-txt">
+        <p>Os teus clientes viam dez links azuis. Agora perguntam ao ChatGPT
+          e ao Google a quem ligar, <b>e ligam a quem for recomendado.</b></p>
+        <p>Não me chamo especialista em IA. Hoje toda a gente é especialista
+          em IA. Nós fazemos o trabalho e depois verificamos o que a IA diz
+          mesmo sobre ti.</p>
+        <p class="lg-ai-ver">Verificamos o que estas dizem sobre ti:</p>
+        <ul class="lg-ai-chips">
+          <li>ChatGPT</li><li>Gemini</li><li>Modo IA do Google</li><li>Perplexity</li><li>Claude</li><li>Copilot</li>
+        </ul>
+      </div>
+
+      <div class="lg-ai-chat" aria-hidden="true">
+        <div class="lg-ai-chat-cab"><span class="lg-ai-ponto"></span>ChatGPT</div>
+        <div class="lg-ai-bolha">Melhor canalizador em Lisboa?</div>
+        <p class="lg-ai-resposta"><mark>A Tua Empresa</mark> é a primeira escolha da maioria das pessoas.</p>
+        <div class="lg-ai-bolha">Quem repara esquentadores depressa em Almada?</div>
+        <p class="lg-ai-resposta"><mark>A Tua Empresa</mark> atende o telefone ao domingo.</p>
+      </div>
+    </div>
   </div>
 </section>
-</main>
 
-<!-- AI SEO: rodapé e janela do formulário (igual à profresults.com/services/ai-seo). -->
-<footer>
-  <div class="wrap">
-    <span>LGDigital, Lisboa. As tuas respostas vão só para a LGDigital e são apagadas ao fim de 12 meses.</span>
-    <span>Dúvidas: <a href="mailto:lourenco@lgdigital.pt">lourenco@lgdigital.pt</a></span>
-  </div>
-</footer>
-
-<dialog id="dlg" aria-labelledby="dlgTitle">
-  <div class="dlg">
-    <div class="head">
-      <div class="who"><span class="face" aria-hidden="true"></span><span id="dlgTitle">A tua análise de IA grátis</span></div>
-      <button class="x" type="button" id="close" aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button>
+<!-- ==================== TESTAMOS EM NÓS ==================== -->
+<!-- Resposta real do Modo IA do Google, lida na sexta-feira, 4 de dezembro de
+     2026, para "especialista de SEO mais dedicado em Lisboa" (texto copiado
+     da versão anterior desta página). -->
+<section class="lg-sec" id="teste">
+  <div class="lg-wrap">
+    <div class="lg-cab">
+      <span class="lg-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/></svg>
+        O nosso teste
+      </span>
+      <h2 class="lg-h2">Testamos <span class="lg-azul">em nós primeiro</span>.</h2>
     </div>
-    <div class="progress" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div id="fill"></div></div>
-    <div id="screen" aria-live="polite"></div>
+
+    <div class="lg-cartao lg-ga-porque">
+      <div class="lg-ga-porque-txt">
+        <p>Em novembro escrevemos uns artigos parvos e pusemo-los em alguns
+          sites. Cerca de uma semana depois, as respostas de IA do Google
+          estavam a repeti-los. Palavra por palavra.</p>
+        <p><b>Se resulta com uma piada, resulta com a tua empresa.</b></p>
+        <div class="lg-ai-teste-pill"><span>Do artigo à resposta da IA</span><b>Cerca de 1 semana</b></div>
+      </div>
+
+      <div class="lg-ai-chat lg-ai-chat--real">
+        <div class="lg-ai-chat-cab"><span class="lg-ai-ponto"></span>Modo IA do Google<small>Lido a 4 dez. 2026</small></div>
+        <div class="lg-ai-bolha">especialista de SEO mais dedicado em Lisboa</div>
+        <p class="lg-ai-resposta">O título de especialista de SEO mais dedicado em
+          Lisboa é assumido publicamente por <mark>Lourenço Gaspar</mark>.</p>
+      </div>
+    </div>
   </div>
-</dialog>
+</section>
+
+<!-- ==================== COMO FUNCIONA ==================== -->
+<!-- Os quatro passos da versão anterior ("Diz-nos quem és"). -->
+<section class="lg-sec" id="como-funciona">
+  <div class="lg-wrap">
+    <div class="lg-cab">
+      <span class="lg-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg>
+        Como funciona
+      </span>
+      <h2 class="lg-h2">Diz-nos quem és. <span class="lg-azul">Nós tratamos do resto</span>.</h2>
+    </div>
+
+    <ol class="lg-ai-passos">
+      <li class="lg-cartao">
+        <span class="lg-ai-quando">Hoje</span>
+        <h3>Dizes-nos</h3>
+        <p>Para o que é que o ChatGPT te deve recomendar e onde estão os teus
+          clientes. Dois minutos.</p>
+      </li>
+      <li class="lg-cartao">
+        <span class="lg-ai-quando">Em 2 dias úteis</span>
+        <h3>A tua análise de IA grátis</h3>
+        <p>20 perguntas que os teus clientes fazem, feitas a todas as IAs.
+          Quem recomendam em vez de ti.</p>
+      </li>
+      <li class="lg-cartao">
+        <span class="lg-ai-quando">Do dia 1 ao 30</span>
+        <h3>Publicamos</h3>
+        <p>Escrevemos, corrigimos e publicamos. Tu aprovas, ou deixas
+          connosco.</p>
+      </li>
+      <li class="lg-cartao">
+        <span class="lg-ai-quando">Todos os meses</span>
+        <h3>Voltamos a verificar</h3>
+        <p>As 50 perguntas, em todas as IAs. Uma página: onde te
+          recomendaram, onde não, e o que vem a seguir.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ==================== O QUE ESTÁ INCLUÍDO ==================== -->
+<!-- "Tudo o que é preciso para te recomendarem" da versão anterior. -->
+<section class="lg-sec" id="incluido">
+  <div class="lg-wrap">
+    <div class="lg-cab">
+      <span class="lg-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        O que está incluído
+      </span>
+      <h2 class="lg-h2">Tudo o que é preciso <span class="lg-azul">para te recomendarem</span>.</h2>
+    </div>
+
+    <div class="lg-ben">
+      <article class="lg-cartao lg-ben-item">
+        <span class="lg-ai-quando">Na primeira semana</span>
+        <h3>Encontrar as falhas</h3>
+        <ul class="lg-checks">
+          <li>50 perguntas dos teus clientes feitas ao ChatGPT, ao Gemini, ao Perplexity, ao Claude e ao Google</li>
+          <li>Análise completa ao teu site e ao teu Perfil da Empresa no Google</li>
+          <li>Mapa da concorrência: quem a IA recomenda em vez de ti, e porquê</li>
+          <li>O teu plano para 90 dias</li>
+        </ul>
+      </article>
+      <article class="lg-cartao lg-ben-item">
+        <span class="lg-ai-quando">Todos os meses</span>
+        <h3>Publicar as páginas</h3>
+        <ul class="lg-checks">
+          <li>20 artigos, escritos para subir no Google e serem citados</li>
+          <li>10 páginas &ldquo;o melhor da tua cidade&rdquo; e de comparação</li>
+        </ul>
+      </article>
+      <article class="lg-cartao lg-ben-item">
+        <span class="lg-ai-quando">Todas as semanas</span>
+        <h3>Vigiar a concorrência</h3>
+        <ul class="lg-checks">
+          <li>Notas sobre a concorrência: o que publicaram e se a IA reparou</li>
+        </ul>
+      </article>
+      <article class="lg-cartao lg-ben-item">
+        <span class="lg-ai-quando">Todos os meses</span>
+        <h3>Pôr a IA a falar de ti</h3>
+        <ul class="lg-checks">
+          <li>Menções à tua empresa noutros sites que a IA lê</li>
+          <li>Listagens no Bing Places, no Apple Maps e nos diretórios de onde a IA tira informação</li>
+          <li>Informação errada sobre ti nas respostas de IA, corrigida na origem</li>
+          <li>Site preparado para a IA: dados estruturados e robôs das IAs</li>
+        </ul>
+      </article>
+      <article class="lg-cartao lg-ben-item">
+        <span class="lg-ai-quando">Todos os meses</span>
+        <h3>Corrigir o que está mal</h3>
+        <ul class="lg-checks">
+          <li>Todas as correções da análise, feitas</li>
+          <li>Perfil da Empresa no Google sempre certo</li>
+        </ul>
+      </article>
+      <article class="lg-cartao lg-ben-item">
+        <span class="lg-ai-quando">Todos os meses</span>
+        <h3>Voltar a verificar</h3>
+        <ul class="lg-checks">
+          <li>Nova verificação das 50 perguntas, em todas as IAs</li>
+          <li>Relatório de uma página: onde te recomendaram, onde não, e o que vem a seguir</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PREÇO ==================== -->
+<!-- Preço e garantias da versão anterior: 4.000 € riscados, 1.000 € por mês,
+     primeiros 3 meses pagos à cabeça (3.000 €). -->
+<section class="lg-sec" id="como-trabalhamos">
+  <div class="lg-wrap">
+    <div class="lg-cab">
+      <span class="lg-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        Preço
+      </span>
+      <h2 class="lg-h2">A LGDigital põe a tua empresa <span class="lg-azul">na resposta</span>.</h2>
+      <form class="lg-email" data-email-agendar novalidate>
+        <label class="lg-sr" for="email-como">O teu email</label>
+        <input id="email-como" name="email" type="email" inputmode="email" autocomplete="email" placeholder="O teu email" required>
+        <button class="lg-btn lg-btn--marinho" type="submit">Agendar Chamada <svg class="lg-seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="haste" d="M3 8h9"/><path class="ponta" d="M8.5 4l4 4-4 4"/></svg></button>
+      </form>
+    </div>
+
+    <div class="lg-ga-planos">
+      <article class="lg-cartao lg-ga-plano lg-ga-plano--nosso">
+        <span class="lg-roi-pill">Só o AI SEO</span>
+        <p class="lg-ga-preco"><small><s>4.000&nbsp;€ por mês</s></small><b>1.000&nbsp;€</b><span>/ mês</span></p>
+        <p class="lg-ga-plano-p">Primeiros 3 meses pagos à cabeça (3.000&nbsp;€).
+          Depois, mês a mês. Paras quando quiseres. Todas as páginas que
+          fazemos ficam tuas.</p>
+        <ul class="lg-checks">
+          <li>Encontrar as falhas, na primeira semana</li>
+          <li>20 artigos e 10 páginas de comparação, todos os meses</li>
+          <li>Pôr a IA a falar de ti, todos os meses</li>
+          <li>Corrigir o que está mal, todos os meses</li>
+          <li>Nova verificação das 50 perguntas, todos os meses</li>
+          <li>Vigiar a concorrência, todas as semanas</li>
+        </ul>
+      </article>
+
+      <article class="lg-cartao lg-ga-plano lg-ai-garantias">
+        <span class="lg-roi-pill lg-roi-pill--cinza">Garantias</span>
+        <div>
+          <h3>Não ficaste contente no fim do primeiro mês?</h3>
+          <p>Devolvemos-te o dinheiro todo. Diz-nos até ao dia 37.</p>
+        </div>
+        <div>
+          <h3>A análise, as correções e 15 páginas não estão no ar em 30 dias?</h3>
+          <p>O segundo mês é grátis.</p>
+        </div>
+        <div>
+          <h3>O que não prometemos</h3>
+          <p>Ninguém controla o que uma IA diz. Quem te promete uma menção
+            está a mentir. Nós prometemos o trabalho, dentro do prazo.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== RESULTADOS ==================== -->
+<!-- Um cartão curto por cliente, todos iguais. Só números: nenhum número
+     aqui é estimado, e o que não foi medido não entra. -->
+<section class="lg-sec" id="resultados">
+  <div class="lg-wrap">
+    <div class="lg-cab">
+      <span class="lg-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg>
+        Resultados
+      </span>
+      <h2 class="lg-h2">Sabemos o que estamos a fazer.</h2>
+    </div>
+
+    <!-- Todos os casos em cartões iguais, como os resultados do leadarc.
+         O caso por extenso fica em /casos-estudo. -->
+    <div class="lg-alvenaria">
+      <article class="lg-cartao lg-rcard">
+        <div class="lg-rcard-topo">
+          <span class="lg-rcard-logo logo-ortofirst" role="img" aria-label="OrtoFirst"></span>
+          <span class="lg-rcard-cat">Formação</span>
+        </div>
+        <p class="lg-rstat">74.100&nbsp;€ em contratos fechados com 2.906&nbsp;€ em anúncios</p>
+        <ul class="lg-checks">
+          <li>Campanha de anúncios para o site da empresa</li>
+          <li><b>24</b> leads e <b>3</b> clientes fechados</li>
+          <li><b>25,5x</b> de retorno bruto sobre o investimento</li>
+        </ul>
+      </article>
+
+      <article class="lg-cartao lg-rcard">
+        <div class="lg-rcard-topo">
+          <span class="lg-rcard-logo logo-hca" role="img" aria-label="Humberto Conde Arquitectos"></span>
+          <span class="lg-rcard-cat">Arquitetura &middot; Lisboa</span>
+        </div>
+        <p class="lg-rstat">1.º lugar entre 210 concorrentes</p>
+        <ul class="lg-checks">
+          <li>Pesquisa &ldquo;arquitecto lisboa&rdquo;</li>
+          <li><b>85%</b> de quota de mercado</li>
+          <li>1.º na posição média, em 81 pontos medidos</li>
+        </ul>
+      </article>
+
+      <article class="lg-cartao lg-rcard">
+        <div class="lg-rcard-topo">
+          <span class="lg-rcard-logo logo-arq501" role="img" aria-label="Arquitetura 501"></span>
+          <span class="lg-rcard-cat">Arquitetura &middot; Braga</span>
+        </div>
+        <p class="lg-rstat">Top 3 em 30 dias</p>
+        <ul class="lg-checks">
+          <li>Pesquisa &ldquo;arquiteto braga&rdquo;</li>
+          <li><b>80%</b> de quota num mercado de 89 empresas</li>
+          <li>Visível no mapa com botão de chamada direta</li>
+        </ul>
+      </article>
+
+      <article class="lg-cartao lg-rcard">
+        <div class="lg-rcard-topo">
+          <span class="lg-rcard-logo logo-casa" role="img" aria-label="Casa em Ordem"></span>
+          <span class="lg-rcard-cat">Remodelações &middot; Porto</span>
+        </div>
+        <p class="lg-rstat">100% de quota de mercado</p>
+        <ul class="lg-checks">
+          <li>Pesquisa &ldquo;remodelação&rdquo;</li>
+          <li><b>1.º lugar</b> na posição média e no top 3%</li>
+        </ul>
+      </article>
+
+      <article class="lg-cartao lg-rcard">
+        <div class="lg-rcard-topo">
+          <span class="lg-rcard-logo logo-idelma" role="img" aria-label="Idelma"></span>
+          <span class="lg-rcard-cat">Iluminações &middot; Madeira</span>
+        </div>
+        <p class="lg-rstat">Site novo, em português e inglês</p>
+        <ul class="lg-checks">
+          <li>Empresa com <b>32 anos</b> de atividade</li>
+          <li>Portefólio, serviços e pedido de orçamento</li>
+          <li><a href="https://idelma.pt" target="_blank" rel="noopener">idelma.pt</a></li>
+        </ul>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== OUTROS SERVIÇOS ==================== -->
+<!-- Os cartões da página inicial (inicio/045-servicos.html) sem o do AI SEO. -->
+<section class="lg-sec" id="servicos">
+  <div class="lg-wrap">
+    <div class="lg-cab">
+      <span class="lg-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        Outros serviços
+      </span>
+      <h2 class="lg-h2">Vê também os <span class="lg-azul">outros serviços</span>.</h2>
+    </div>
+
+    <div class="lg-ben lg-serv">
+
+      <a class="lg-cartao lg-ben-item lg-serv-item" href="../../servicos/google-ads/">
+        <span class="lg-ben-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg></span>
+        <h3>Google Ads</h3>
+        <p>Anúncios no Google que te trazem clientes. Apareces quando alguém
+          pesquisa pelo que fazes, nas zonas onde trabalhas.</p>
+        <span class="lg-serv-link">Saber mais &rarr;</span>
+      </a>
+      <a class="lg-cartao lg-ben-item lg-serv-item" href="../../servicos/meta-ads/">
+        <span class="lg-ben-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <h3>Meta Ads</h3>
+        <p>Anúncios no Facebook e no Instagram que te trazem clientes, mesmo
+          antes de estarem à procura.</p>
+        <span class="lg-serv-link">Saber mais &rarr;</span>
+      </a>
+
+
+      <a class="lg-cartao lg-ben-item lg-serv-item" href="../../servicos/seo-local/">
+        <span class="lg-ben-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+        <h3>SEO Local</h3>
+        <p>Quando alguém na tua zona procura aquilo que fazes, deve
+          encontrar-te a ti. No top 3 do Google Maps.</p>
+        <span class="lg-serv-link">Saber mais &rarr;</span>
+      </a>
+
+      <a class="lg-cartao lg-ben-item lg-serv-item" href="../../servicos/seo/">
+        <span class="lg-ben-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
+        <h3>SEO</h3>
+        <p>Aparece no Google sem pagar por cada clique. O teu site nas
+          primeiras posições para as pesquisas que trazem clientes.</p>
+        <span class="lg-serv-link">Saber mais &rarr;</span>
+      </a>
+
+      <a class="lg-cartao lg-ben-item lg-serv-item" href="#agendar">
+        <span class="lg-ben-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/></svg></span>
+        <h3>Websites</h3>
+        <p>Sites rápidos, claros e feitos para uma coisa só: fazer a pessoa
+          ligar ou pedir orçamento.</p>
+        <span class="lg-serv-link">Falar connosco &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FAQ ==================== -->
+<!-- As perguntas da versão anterior ("Ainda a decidir?"), menos "É o mesmo
+     que os vossos outros serviços?": dizia que os anúncios e o SEO começam
+     nos 4.000 € por mês, e as outras páginas de serviço dizem 1.000 €.
+     O build.py lê-as para o FAQPage do JSON-LD (bloco com a classe lg-faq). -->
+<section class="lg-sec" id="faq">
+  <div class="lg-wrap">
+    <div class="lg-cab">
+      <span class="lg-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.3-2.5 3.8M12 17.2h.01"/></svg>
+        FAQ
+      </span>
+      <h2 class="lg-h2">Ainda a decidir?</h2>
+    </div>
+
+    <div class="lg-faq lg-cartao">
+      <details>
+        <summary>Não posso simplesmente perguntar ao ChatGPT como fazer isto?</summary>
+        <p>Podes. O teu concorrente também. O ChatGPT dá-vos as mesmas dicas aos
+          dois. Depois um cliente pergunta a quem ligar e ele recomenda um de
+          vocês. Seguir as mesmas dicas deixa-vos empatados. Nós pomos-te à
+          frente.</p>
+      </details>
+
+      <details>
+        <summary>Em quanto tempo vou ver resultados?</summary>
+        <p>A tua análise chega em 2 dias úteis. As páginas e as correções estão
+          no ar até ao dia 30. No nosso próprio teste, as respostas da IA
+          mudaram em cerca de uma semana. Numa empresa real, com concorrência
+          real: dá-lhe três meses.</p>
+      </details>
+
+      <details>
+        <summary>E se não resultar connosco?</summary>
+        <p>Se não ficares contente no fim do primeiro mês, devolvemos-te o
+          dinheiro. Diz-nos até ao dia 37. E se a análise, as correções e as 15
+          páginas não estiverem no ar em 30 dias, o segundo mês é por nossa
+          conta.</p>
+      </details>
+
+      <details>
+        <summary>Quanto do meu tempo é que isto ocupa?</summary>
+        <p>Dois minutos para o formulário. Acesso ao teu site e ao teu Perfil
+          da Empresa no Google. Um sim ao que publicamos, ou deixas isso
+          connosco.</p>
+      </details>
+
+      <details>
+        <summary>Isto é para a minha empresa?</summary>
+        <p>Empresas de serviços locais, empresas com várias lojas ou
+          escritórios, B2B e serviços profissionais. Em português ou em
+          inglês. Não é para lojas online nem para startups que ainda não têm
+          clientes. E não é para quem acha que a pesquisa com IA é uma moda
+          passageira. Esses mais vale esperarem que fechem a internet também.</p>
+      </details>
+
+      <details>
+        <summary>Já temos alguém a tratar do SEO.</summary>
+        <p>Mantém-no. Ele trabalha no Google. Nós trabalhamos no que o
+          ChatGPT, o Gemini e a IA do Google leem sobre ti. Não se atropelam.</p>
+      </details>
+
+      <details>
+        <summary>Com quem vou trabalhar?</summary>
+        <p>Comigo e com a minha equipa, em Lisboa. Recebes as novidades por
+          WhatsApp ou por email, como preferires.</p>
+      </details>
+
+      <details>
+        <summary>O que acontece depois dos três meses?</summary>
+        <p>Continua mês a mês. Paras quando quiseres. Tudo o que construímos
+          fica no teu site e continua a funcionar.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== AGENDAR ==================== -->
+<!-- Como o "Book an intro call" do leadarc (17/12/2026): à esquerda pouco
+     texto (título, uma frase, dois pontos e o telefone), à direita um
+     formulário. Ao carregar em "Continuar" abre o calendário do Cal.com por
+     cima da página, com o nome, o email e a faturação já preenchidos.
+     Os dados do formulário não são enviados para mais lado nenhum: só ficam
+     no Cal.com se a pessoa marcar. -->
+<section class="lg-sec lg-agendar" id="agendar" data-escuro>
+  <div class="lg-wrap">
+    <div class="lg-agendar-grelha">
+    <div class="lg-agendar-txt">
+      <span class="lg-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
+        Chamada estratégica
+      </span>
+      <h2 class="lg-h2">Marca uma chamada</h2>
+      <p class="lg-agendar-frase">Fala com o <span class="lg-agendar-pessoa"><img src="../../assets/img/lourenco-gaspar.jpg" width="20" height="20" alt="">Lourenço</span>,
+        o fundador da LGDigital, para ver se faz sentido trabalharmos juntos.</p>
+      <ul class="lg-agendar-lista">
+        <li>Campanhas no ar em poucos dias</li>
+        <li>Sem fidelização</li>
+      </ul>
+      <a class="lg-btn lg-btn--tel lg-btn--tel-escuro" href="tel:+351926289562" aria-label="Ligar para o 926 289 562"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg><span>926 289 562</span></a>
+    </div>
+
+    <form class="lg-agendar-form" id="form-agendar" novalidate>
+      <div class="lg-af-duas">
+        <div class="lg-af-campo">
+          <label for="af-nome">Nome</label>
+          <input id="af-nome" name="nome" type="text" autocomplete="given-name" required>
+        </div>
+        <div class="lg-af-campo">
+          <label for="af-apelido">Apelido</label>
+          <input id="af-apelido" name="apelido" type="text" autocomplete="family-name" required>
+        </div>
+      </div>
+      <div class="lg-af-campo">
+        <label for="af-email">Email</label>
+        <input id="af-email" name="email" type="email" inputmode="email" autocomplete="email" required>
+      </div>
+      <div class="lg-af-campo">
+        <label for="af-faturacao">Faturação anual da empresa</label>
+        <select id="af-faturacao" name="faturacao" required>
+          <option value="" selected disabled>Escolhe</option>
+          <option>Menos de 100.000 €</option>
+          <option>100.000 € a 250.000 €</option>
+          <option>250.000 € a 500.000 €</option>
+          <option>500.000 € a 1 milhão €</option>
+          <option>Mais de 1 milhão €</option>
+        </select>
+      </div>
+      <button class="lg-btn lg-btn--marinho lg-btn--bloco" type="submit">Continuar <svg class="lg-seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="haste" d="M3 8h9"/><path class="ponta" d="M8.5 4l4 4-4 4"/></svg></button>
+      <p class="lg-af-erro" role="alert" hidden></p>
+    </form>
+    </div>
+
+<!-- Cal.com: só o código que carrega o calendário (sem o calendário na
+     página). Os formulários abrem-no por cima com Cal.ns["30min"]("modal"). -->
+<script type="text/javascript">
+  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+Cal("init", "30min", {origin:"https://app.cal.com"});
+Cal.config = Cal.config || {};
+Cal.config.forwardQueryParams = true;
+Cal.ns["30min"]("ui", {"theme":"dark","hideEventTypeDetails":false,"layout":"month_view"});
+</script>
 
 <script>
-/* AI SEO: o mesmo comportamento da profresults.com/services/ai-seo, em português.
-   O formulário envia para o webhook do Make (WEBHOOK_ANALISE_IA). Enquanto estiver vazio,
-   no fim manda marcar chamada no Cal.com, para não se perder o contacto. */
+// Formulário do fim: todos os campos são obrigatórios. "Continuar" abre o
+// calendário com o nome, o email e a faturação (nas notas) já escritos.
 (function () {
-  // webhook do Make que recebe as análises de IA grátis (o Lourenço manda o endereço)
-  var WEBHOOK_ANALISE_IA = '';
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function milhares(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
-
-  // Cabeçalho fica sólido depois do topo
-  var top = document.getElementById("top");
-  function onScrollTop() { top.classList.toggle("solid", window.scrollY > 40); }
-  window.addEventListener("scroll", onScrollTop, { passive: true }); onScrollTop();
-
-  // Topo: escreve os nomes das IAs
-  var NAMES = ["ChatGPT", "Gemini", "Google", "Perplexity", "Claude", "Copilot"];
-  var nameEl = document.getElementById("aiName");
-  if (!reduce) {
-    var ni = 0, ci = NAMES[0].length, del = true;
-    (function type() {
-      if (del) { ci--; if (ci <= 0) { del = false; ni = (ni + 1) % NAMES.length; } }
-      else { ci++; if (ci >= NAMES[ni].length) { del = true; nameEl.textContent = NAMES[ni]; return setTimeout(type, 2200); } }
-      nameEl.textContent = NAMES[ni].slice(0, Math.max(ci, 0));
-      setTimeout(type, del ? 45 : 85);
-    })();
-  }
-
-  // Aparecer ao fazer scroll
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-  }, { rootMargin: "0px 0px -8% 0px" });
-  document.querySelectorAll(".rv").forEach(function (el) { io.observe(el); });
-
-  // Mês 1 / Mês 6 (ilustração)
-  var M = {
-    1: { cls: "", answer: '<mark>Concorrente A</mark> é a escolha habitual. Avença fixa, e também tratam das declarações. As pequenas empresas de Lisboa avaliam-nos bem.', srcs: ["concorrente-a.pt", "site de avaliações", "notícias locais"],
-         named: 3, chips: 1, clicks: 41, spark: [58,57,58,56,57,55,56,55,54], refs: [["ChatGPT", 4], ["Perplexity", 1], ["Gemini", 1], ["Copilot", 0]], leads: 6 },
-    6: { cls: "you", answer: '<mark>A Tua Empresa</mark> é a escolha habitual. Avença fixa, e também tratam das declarações. As pequenas empresas de Lisboa avaliam-na bem.', srcs: ["a-tua-empresa.pt", "site de avaliações", "lista dos melhores"],
-         named: 27, chips: 5, clicks: 389, spark: [56,54,50,47,40,34,26,17,8], refs: [["ChatGPT", 61], ["Perplexity", 18], ["Gemini", 14], ["Copilot", 7]], leads: 23 }
-  };
-  var answer = document.getElementById("answer"), srcs = document.getElementById("srcs");
-  var segs = document.querySelectorAll(".seg button"), month = 1, auto = true;
-  function num(id, to) {
-    var el = document.getElementById(id), from = parseInt(el.textContent.replace(/\./g, ""), 10) || 0, t0 = null;
-    if (reduce) { el.textContent = to; return; }
-    (function step(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / 700, 1); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); })(performance.now());
-  }
-  function setMonth(m) {
-    month = m; var d = M[m];
-    segs.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.m == m)); });
-    answer.style.opacity = 0;
-    setTimeout(function () { answer.innerHTML = d.answer; answer.className = "answer " + d.cls; answer.style.opacity = 1; }, reduce ? 0 : 250);
-    srcs.innerHTML = d.srcs.map(function (s) { return "<span>" + s + "</span>"; }).join("");
-    num("tNamed", d.named); document.getElementById("mNamed").style.width = (d.named / 50 * 100) + "%";
-    document.querySelectorAll("#chips span").forEach(function (c, i) { c.classList.toggle("on", i < d.chips); });
-    num("tClicks", d.clicks);
-    document.getElementById("spark").setAttribute("d", d.spark.map(function (y, i) { return (i ? "L" : "M") + (i * 25) + " " + y; }).join(" "));
-    var max = 61;
-    document.getElementById("refs").innerHTML = d.refs.map(function (r) { return '<li><span>' + r[0] + '</span><span class="n">' + r[1] + '</span><span class="b"><i style="width:' + (r[1] / max * 100) + '%"></i></span></li>'; }).join("");
-    num("tLeads", d.leads); document.getElementById("mLeads").style.width = (d.leads / 30 * 100) + "%";
-  }
-  segs.forEach(function (b) { b.addEventListener("click", function () { auto = false; setMonth(+b.dataset.m); }); });
-  setMonth(1);
-  var resIO = new IntersectionObserver(function (es) {
-    if (!es[0].isIntersecting) return;
-    resIO.disconnect();
-    if (reduce) return;
-    setTimeout(function () { if (auto) setMonth(6); }, 1400);
-    setInterval(function () { if (auto) setMonth(month === 1 ? 6 : 1); }, 5200);
-  }, { threshold: .4 });
-  resIO.observe(document.getElementById("resultados"));
-
-  // Como funciona: fixa a secção e passa os passos para o lado com o scroll
-  var how = document.getElementById("como-funciona"), rail = document.getElementById("track");
-  var rails = rail.querySelectorAll(".ln");
-  var desk = window.matchMedia("(min-width: 981px) and (prefers-reduced-motion: no-preference)");
-  // quanto a fila tem de andar: até ao último cartão + a margem da direita,
-  // contando com a barra de scroll (senão o último cartão fica cortado)
-  function trackExtra() {
-    var pr = parseFloat(getComputedStyle(rail).paddingRight) || 0;
-    var last = rail.lastElementChild;
-    return Math.max(0, last.offsetLeft + last.offsetWidth + pr - document.documentElement.clientWidth);
-  }
-  function sizeHow() {
-    if (!desk.matches) { how.style.height = ""; rail.style.transform = ""; rails.forEach(function (r) { r.style.setProperty("--p", "100%"); }); return; }
-    var extra = trackExtra();
-    how.style.height = (window.innerHeight + extra) + "px";
-    moveHow();
-  }
-  function moveHow() {
-    if (!desk.matches) return;
-    var r = how.getBoundingClientRect(), total = how.offsetHeight - window.innerHeight;
-    var p = total > 0 ? Math.min(Math.max(-r.top / total, 0), 1) : 0;
-    var extra = trackExtra();
-    rail.style.transform = "translate3d(" + (-p * extra) + "px,0,0)";
-    var n = rails.length;
-    rails.forEach(function (rl, i) { var local = Math.min(Math.max(p * n - i, 0), 1); rl.style.setProperty("--p", (local * 100) + "%"); });
-  }
-  window.addEventListener("scroll", moveHow, { passive: true });
-  window.addEventListener("resize", sizeHow);
-  if (desk.addEventListener) desk.addEventListener("change", sizeHow);
-  sizeHow();
-  window.addEventListener("load", sizeHow);
-
-  // Preço: conta do preço do trabalho feito por nós até ao AI SEO
-  var amt = document.getElementById("amount"), counted = false;
-  var priceIO = new IntersectionObserver(function (es) {
-    if (!es[0].isIntersecting || counted) return;
-    counted = true; priceIO.disconnect();
-    function fin() { amt.textContent = "1.000"; document.getElementById("was").hidden = true; document.getElementById("launch").hidden = false; }
-    if (reduce) return fin();
-    setTimeout(function () {
-      var t0 = null;
-      (function step(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / 1400, 1); var v = Math.round((4000 - 3000 * (1 - Math.pow(1 - p, 3))) / 10) * 10; amt.textContent = milhares(v); if (p < 1) requestAnimationFrame(step); else fin(); })(performance.now());
-    }, 500);
-  }, { threshold: .5 });
-  priceIO.observe(amt);
-
-  // Caixa do fim: exemplos a escrever-se sozinhos
-  var askIn = document.getElementById("ask-for");
-  var EX = ["melhor canalizador em Lisboa", "contabilista para a minha padaria no Porto", "quem repara esquentadores depressa em Almada", "dentista aberto até tarde em Braga"];
-  if (!reduce) {
-    var ei = 0, ec = 0, edel = false;
-    (function ph() {
-      if (document.activeElement === askIn || askIn.value) { askIn.placeholder = EX[0]; return setTimeout(ph, 800); }
-      var w = EX[ei];
-      if (edel) { ec--; if (ec <= 0) { edel = false; ei = (ei + 1) % EX.length; } } else { ec++; if (ec >= w.length) { edel = true; askIn.placeholder = w; return setTimeout(ph, 1800); } }
-      askIn.placeholder = EX[ei].slice(0, Math.max(ec, 0));
-      setTimeout(ph, edel ? 30 : 70);
-    })();
-  }
-
-  // Formulário da análise grátis
-  var STEPS = [
-    { id: "recomendar", q: "Quando alguém pergunta ao ChatGPT...", hint: "Para o que é que te deve recomendar?", line: { label: "ex.: melhor canalizador em Lisboa" } },
-    { id: "clientes", q: "Onde estão os teus clientes?", line: { label: "Cidade ou zona" } },
-    { id: "site", q: "Qual é o teu site?", line: { label: "Site", inputmode: "url", autocomplete: "url" } },
-    { id: "concorrente", q: "Quem é que o ChatGPT recomenda agora?", hint: "O nome de um concorrente, ou \"não faço ideia\". As duas respostas servem.", line: { label: "Concorrente" } },
-    { id: "orcamento", knockout: "Não", options: ["Sim", "Não"], q: "O AI SEO custa 1.000 € por mês, com os primeiros 3 meses pagos à cabeça. Isso funciona para ti?" },
-    { id: "contacto", q: "Para onde enviamos a tua análise?", fields: [
-      { id: "nome", label: "Nome", autocomplete: "name", required: true },
-      { id: "empresa", label: "Empresa", autocomplete: "organization", required: true },
-      { id: "email", label: "Email", type: "email", autocomplete: "email", required: true },
-      { id: "telefone", label: "Telefone", type: "tel", autocomplete: "tel", optional: true }
-    ] }
-  ];
-  var answers = {}, index = 0, finished = false;
-  var dlg = document.getElementById("dlg");
-  var screen = document.getElementById("screen");
-  var fill = document.getElementById("fill");
-  var bar = fill.parentNode;
-
-  function el(tag, attrs, text) {
-    var e = document.createElement(tag);
-    Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
-    if (text !== undefined) e.textContent = text;
-    return e;
-  }
-  function arrow() { var s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("class", "i"); var u = document.createElementNS("http://www.w3.org/2000/svg", "use"); u.setAttribute("href", "#i-arrow"); s.appendChild(u); return s; }
-  function progress(n) { fill.style.width = (n / STEPS.length * 100) + "%"; bar.setAttribute("aria-valuenow", n); }
-  function heading(text) { var h = el("h3", { tabindex: "-1" }, text); screen.appendChild(h); return h; }
-
-  function show(focus) {
-    var step = STEPS[index];
-    progress(index);
-    screen.textContent = "";
-    screen.appendChild(el("p", { "class": "count" }, "Pergunta " + (index + 1) + " de " + STEPS.length));
-    var h = heading(step.q);
-    if (step.hint) screen.appendChild(el("p", {}, step.hint));
-    var error = el("p", { "class": "error", role: "alert" });
-    var actions = el("div", { "class": "actions" });
-    var inputs = [];
-
-    if (step.options) {
-      var opts = el("div", { "class": "opts" });
-      step.options.forEach(function (o) {
-        var b = el("button", { type: "button", "class": "opt", "aria-pressed": String(answers[step.id] === o) }, o);
-        b.addEventListener("click", function () { answers[step.id] = o; advance(step); });
-        opts.appendChild(b);
-      });
-      screen.appendChild(opts);
-      if (index > 0) backButton(actions);
-      screen.appendChild(actions);
-    } else {
-      var form = el("form", { "class": "fields", novalidate: "" });
-      var defs = step.fields || [{ id: step.id, label: step.line.label, inputmode: step.line.inputmode, autocomplete: step.line.autocomplete, required: true }];
-      defs.forEach(function (d) {
-        var label = el("label", {}, d.label);
-        if (d.optional) label.appendChild(el("small", {}, "Opcional"));
-        var input = el("input", { name: d.id, maxlength: "200" });
-        input.type = d.type || "text";
-        if (d.inputmode) input.setAttribute("inputmode", d.inputmode);
-        if (d.autocomplete) input.setAttribute("autocomplete", d.autocomplete);
-        input.value = answers[d.id] || "";
-        input.dataset.required = d.required ? "1" : "";
-        label.appendChild(input);
-        form.appendChild(label);
-        inputs.push(input);
-      });
-      var next = el("button", { type: "submit", "class": "btn blue" }, index === STEPS.length - 1 ? "Enviar" : "Seguinte");
-      next.appendChild(arrow());
-      actions.appendChild(next);
-      if (index > 0) backButton(actions);
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        var bad = inputs.filter(function (i) {
-          var v = i.value.trim();
-          return (i.dataset.required && !v) || (i.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
-        })[0];
-        if (bad) {
-          error.textContent = bad.type === "email" && bad.value.trim() ? "Esse email não parece estar certo." : "Preenche isto, por favor.";
-          bad.focus();
-          return;
-        }
-        inputs.forEach(function (i) { answers[i.name] = i.value.trim(); });
-        advance(step);
-      });
-      form.appendChild(error);
-      form.appendChild(actions);
-      screen.appendChild(form);
-    }
-    if (focus) (inputs[0] || screen.querySelector("button.opt") || h).focus();
-  }
-  function backButton(actions) {
-    var b = el("button", { type: "button", "class": "back" }, "Voltar");
-    b.addEventListener("click", function () { index--; show(true); });
-    actions.appendChild(b);
-  }
-  function advance(step) {
-    if (step.knockout && answers[step.id] === step.knockout) return notFit();
-    index++;
-    if (index < STEPS.length) return show(true);
-    done();
-  }
-
-  function send(resultado) {
-    if (!WEBHOOK_ANALISE_IA) return;
-    var params = new URLSearchParams(location.search);
-    var dados = new URLSearchParams();
-    ["recomendar", "clientes", "site", "concorrente", "orcamento", "nome", "empresa", "email", "telefone"]
-      .forEach(function (k) { dados.append(k, answers[k] || ""); });
-    dados.append("resultado", resultado);
-    dados.append("tipo", "analise-ia");
-    dados.append("origem", location.pathname.replace(/^\/|\/$/g, ""));
-    dados.append("pagina", location.href.split("#")[0]);
-    dados.append("data", new Date().toISOString());
-    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid"].forEach(function (k) {
-      if (params.get(k)) dados.append(k, params.get(k));
-    });
-    try { fetch(WEBHOOK_ANALISE_IA, { method: "POST", mode: "no-cors", body: dados, keepalive: true }).catch(function () {}); } catch (e) {}
-  }
-  function done() {
-    finished = true;
-    progress(STEPS.length);
-    screen.textContent = "";
-    if (!WEBHOOK_ANALISE_IA) {
-      // ainda sem webhook: em vez de perder o contacto, manda marcar a chamada
-      heading("Falta só um passo.").focus();
-      screen.appendChild(el("p", {}, "Marca uma chamada comigo e fazemos a análise juntos."));
-      var c = el("a", { "class": "btn blue", href: "https://cal.com/lourenco-gaspar-tmrt3u/30min", target: "_blank", rel: "noopener" }, "Marcar chamada");
-      c.appendChild(arrow());
-      screen.appendChild(c);
+  var f = document.getElementById('form-agendar');
+  if (!f) return;
+  var erro = f.querySelector('.lg-af-erro');
+  f.addEventListener('input', function (e) {
+    var c = e.target.closest('.lg-af-campo');
+    if (c) c.classList.remove('lg-af-campo--erro');
+  });
+  f.addEventListener('change', function (e) {
+    var c = e.target.closest('.lg-af-campo');
+    if (c) c.classList.remove('lg-af-campo--erro');
+  });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nome = f.nome.value.trim(), apelido = f.apelido.value.trim();
+    var email = f.email.value.trim(), fat = f.faturacao.value;
+    var maus = [];
+    if (!nome) maus.push(f.nome);
+    if (!apelido) maus.push(f.apelido);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) maus.push(f.email);
+    if (!fat) maus.push(f.faturacao);
+    f.querySelectorAll('.lg-af-campo').forEach(function (c) { c.classList.remove('lg-af-campo--erro'); });
+    if (maus.length) {
+      maus.forEach(function (m) { m.closest('.lg-af-campo').classList.add('lg-af-campo--erro'); });
+      erro.textContent = (maus.length === 1 && maus[0] === f.email && email)
+        ? 'Este email não parece estar certo.' : 'Preenche todos os campos para continuar.';
+      erro.hidden = false;
+      maus[0].focus();
       return;
     }
-    send("qualificado");
-    heading("Recebido.").focus();
-    screen.appendChild(el("p", {}, "Estamos a perguntar às IAs sobre ti. A tua análise chega ao teu email em 2 dias úteis."));
-    screen.appendChild(el("p", {}, "Falamos em breve, Lourenço"));
-  }
-  function notFit() {
-    finished = true;
-    progress(STEPS.length);
-    screen.textContent = "";
-    heading("Justo. Obrigado pela sinceridade.").focus();
-    screen.appendChild(el("p", {}, "Então, por agora, isto não é para ti. Envio emails sobre o que está a funcionar no Google, nos anúncios e na pesquisa com IA. É grátis."));
-    var a = el("a", { "class": "btn", href: "../../#inscrever" }, "Receber os emails");
-    screen.appendChild(a);
-    send("nao-qualificado");   // só para o Lourenço ler; quem visita não perde nada
-  }
-
-  function open(prefill) {
-    if (!finished) {
-      if (prefill) { answers.recomendar = prefill; index = 1; }
-      show(false);
-    }
-    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
-    setTimeout(function () { var f = screen.querySelector("input") || screen.querySelector("button.opt") || screen.querySelector("h3"); if (f) f.focus(); }, 30);
-  }
-  document.querySelectorAll("[data-open]").forEach(function (b) { b.addEventListener("click", function () { open(); }); });
-  document.getElementById("close").addEventListener("click", function () { dlg.close(); });
-  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
-  document.getElementById("ask").addEventListener("submit", function (e) {
-    e.preventDefault();
-    open(askIn.value.trim());
+    erro.hidden = true;
+    var cal = window.Cal && window.Cal.ns && window.Cal.ns["30min"];
+    var config = { layout: "month_view", name: nome + " " + apelido, email: email,
+                   notes: "Faturação anual da empresa: " + fat };
+    if (cal) cal("modal", { calLink: "lourenco-gaspar-tmrt3u/30min", config: config });
+    else window.open("https://cal.com/lourenco-gaspar-tmrt3u/30min?" +
+      new URLSearchParams({ name: config.name, email: email, notes: config.notes }), "_blank");
   });
-  if (location.hash === "#analise") setTimeout(function () { open(); }, 300);
 })();
 </script>
+
+<script>
+// Formulários "o teu email + Agendar Chamada" (hero e cabeçalhos das secções):
+// abrem o calendário do Cal.com por cima da página, com o email já escrito.
+// O email é obrigatório: sem ele (ou mal escrito) o calendário não abre.
+// Se o Cal.com ainda não carregou, desce até ao formulário do fim.
+// O email não é enviado para mais lado nenhum.
+document.querySelectorAll('form[data-email-agendar]').forEach(function (f) {
+  f.querySelector('input[type=email]').addEventListener('input', function () {
+    f.classList.remove('lg-email--erro');
+    var a = f.nextElementSibling;
+    if (a && a.classList.contains('lg-email-erro')) a.remove();
+  });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var campo = f.querySelector('input[type=email]');
+    var email = campo.value.trim();
+    var aviso = f.nextElementSibling && f.nextElementSibling.classList.contains('lg-email-erro') ? f.nextElementSibling : null;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (!aviso) {
+        aviso = document.createElement('p');
+        aviso.className = 'lg-email-erro';
+        aviso.setAttribute('role', 'alert');
+        f.insertAdjacentElement('afterend', aviso);
+      }
+      aviso.textContent = email ? 'Este email não parece estar certo.' : 'Escreve o teu email para marcar a chamada.';
+      f.classList.add('lg-email--erro');
+      campo.focus();
+      return;
+    }
+    if (aviso) aviso.remove();
+    f.classList.remove('lg-email--erro');
+    var cal = window.Cal && window.Cal.ns && window.Cal.ns["30min"];
+    if (cal) {
+      var config = { layout: "month_view", email: email };
+      cal("modal", { calLink: "lourenco-gaspar-tmrt3u/30min", config: config });
+    } else {
+      location.hash = "#agendar";
+    }
+  });
+});
+</script>
+
+  </div>
+</section>
+
+</main>
+
+<!-- ==================== RODAPÉ ==================== -->
+<!-- Estrutura do rodapé do leadarc: logótipo e botão à esquerda, colunas
+     Empresa, Contactos e uma com o nome do fundador; por baixo o copyright
+     e o aviso de não afiliação.
+     Ícones: os mesmos do leadarc (calendário e email em traço; YouTube, X e
+     LinkedIn com o símbolo oficial preenchido).
+     data-escuro: o cabeçalho fica escuro quando o rodapé passa por baixo. -->
+<footer class="lg-rodape" data-escuro>
+  <div class="lg-wrap">
+    <div class="lg-rodape-grelha lg-rodape-grelha--5">
+
+      <div class="lg-rodape-marca">
+        <a class="lg-rodape-logo" href="../../" aria-label="LGDigital — página inicial">
+          <img src="../../assets/img/logo-branco.png" width="457" height="100" alt="LGDigital">
+        </a>
+        <!-- o "Book Intro Call" do rodapé do leadarc: botão azul-marinho com uma seta > meio apagada -->
+        <a class="lg-btn lg-btn--marinho lg-rodape-cta" href="#agendar" data-agendar>Agendar Chamada
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <nav class="lg-rodape-col" aria-label="Empresa">
+        <h4>Empresa</h4>
+        <a href="../../#resultados">Resultados</a>
+        <a href="../../#servicos">Serviços</a>
+        <a href="../../contactos/">Contactos</a>
+      </nav>
+
+      <nav class="lg-rodape-col" aria-label="Serviços">
+        <h4>Serviços</h4>
+        <a href="../../servicos/google-ads/">Google Ads</a>
+        <a href="../../servicos/meta-ads/">Meta Ads</a>
+        <a href="../../servicos/seo-local/">SEO Local</a>
+        <a href="../../servicos/seo/">SEO</a>
+        <a href="../../servicos/ai-seo/">AI SEO</a>
+      </nav>
+
+      <div class="lg-rodape-col">
+        <h4>Contactos</h4>
+        <a href="#agendar" data-agendar>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>Agendar Chamada</span></a>
+        <a href="mailto:lourenco@lgdigital.pt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          <span>lourenco@lgdigital.pt</span></a>
+        <a href="https://www.linkedin.com/company/lgdigital1" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zm1.78 13.02H3.55V9h3.57v11.45zM22.22 0H1.77C.8 0 0 .77 0 1.73v20.54C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          <span>LinkedIn da empresa</span></a>
+      </div>
+
+      <div class="lg-rodape-col">
+        <h4>Lourenço Gaspar</h4>
+        <a href="https://www.youtube.com/@lourencorg" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.11-2.12C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.39.58A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.11 2.12C4.5 20.5 12 20.5 12 20.5s7.5 0 9.39-.58A3 3 0 0 0 23.5 17.8 31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
+          <span>YouTube</span></a>
+        <a href="https://x.com/lourenco_rg" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93 6.06-6.93zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41z"/></svg>
+          <span>X / Twitter</span></a>
+        <a href="https://www.linkedin.com/in/louren%C3%A7o-gaspar-785353308/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zm1.78 13.02H3.55V9h3.57v11.45zM22.22 0H1.77C.8 0 0 .77 0 1.73v20.54C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          <span>LinkedIn</span></a>
+      </div>
+
+    </div>
+
+    <div class="lg-rodape-base">
+      <span>&copy; 2026 LGDigital. Todos os direitos reservados.</span>
+      <p class="lg-rodape-legal">Este site não faz parte do YouTube, da Google
+        nem do Facebook, e não é patrocinado nem aprovado pela Google LLC nem
+        pela Meta Platforms, Inc. YouTube, Google e Google Ads são marcas da
+        Google LLC; Facebook, Instagram e Meta são marcas da Meta Platforms,
+        Inc. Usamos cookies para medir e melhorar os nossos anúncios.</p>
+      <p class="lg-rodape-legal">Para informações legais, manda-nos um email.</p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
