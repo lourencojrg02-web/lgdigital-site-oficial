@@ -772,7 +772,9 @@ Cal.ns["30min"]("ui", {"theme":"dark","hideEventTypeDetails":false,"layout":"mon
 // abrem o calendário do Cal.com por cima da página, com o email já escrito.
 // O email é obrigatório: sem ele (ou mal escrito) o calendário não abre.
 // Se o Cal.com ainda não carregou, desce até ao formulário do fim.
-// O email não é enviado para mais lado nenhum.
+// Desde 18/12/2026 o email também vai para o webhook do Make (WEBHOOK_EMAIL),
+// do mesmo modo que o formulário do fim.
+var WEBHOOK_EMAIL = "https://hook.eu1.make.com/9oqqrsfvlbntmd4332uip1ga45x51a0v";
 document.querySelectorAll('form[data-email-agendar]').forEach(function (f) {
   f.querySelector('input[type=email]').addEventListener('input', function () {
     f.classList.remove('lg-email--erro');
@@ -798,6 +800,11 @@ document.querySelectorAll('form[data-email-agendar]').forEach(function (f) {
     }
     if (aviso) aviso.remove();
     f.classList.remove('lg-email--erro');
+    try {
+      fetch(WEBHOOK_EMAIL, { method: "POST", mode: "no-cors", keepalive: true,
+        body: new URLSearchParams({ email: email, pagina: location.href,
+          enviado: new Date().toISOString() }) });
+    } catch (x) {}
     var cal = window.Cal && window.Cal.ns && window.Cal.ns["30min"];
     if (cal) {
       var config = { layout: "month_view", email: email };
