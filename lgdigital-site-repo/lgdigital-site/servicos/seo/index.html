@@ -515,8 +515,8 @@
      texto (título, uma frase, dois pontos e o telefone), à direita um
      formulário. Ao carregar em "Continuar" abre o calendário do Cal.com por
      cima da página, com o nome, o email e a faturação já preenchidos.
-     Os dados do formulário não são enviados para mais lado nenhum: só ficam
-     no Cal.com se a pessoa marcar. -->
+     Desde 18/12/2026 os dados também vão para o webhook do Make (WEBHOOK no
+     script em baixo), mesmo que a pessoa depois não marque. -->
 <section class="lg-sec lg-agendar" id="agendar" data-escuro>
   <div class="lg-wrap">
     <div class="lg-agendar-grelha">
@@ -580,6 +580,7 @@ Cal.ns["30min"]("ui", {"theme":"dark","hideEventTypeDetails":false,"layout":"mon
 // Formulário do fim: todos os campos são obrigatórios. "Continuar" abre o
 // calendário com o nome, o email e a faturação (nas notas) já escritos.
 (function () {
+  var WEBHOOK = "https://hook.eu1.make.com/3ypx3zxiil9kd8wq27ie2r333u6bachc";
   var f = document.getElementById('form-agendar');
   if (!f) return;
   var erro = f.querySelector('.lg-af-erro');
@@ -610,6 +611,14 @@ Cal.ns["30min"]("ui", {"theme":"dark","hideEventTypeDetails":false,"layout":"mon
       return;
     }
     erro.hidden = true;
+    // Envia os dados para o Make. "no-cors" e corpo de formulário: o browser
+    // não precisa de autorização prévia do Make; "keepalive" deixa o envio
+    // acabar mesmo que a pessoa saia da página. Não espera pela resposta.
+    try {
+      fetch(WEBHOOK, { method: "POST", mode: "no-cors", keepalive: true,
+        body: new URLSearchParams({ nome: nome, apelido: apelido, email: email,
+          faturacao: fat, pagina: location.href, enviado: new Date().toISOString() }) });
+    } catch (x) {}
     var cal = window.Cal && window.Cal.ns && window.Cal.ns["30min"];
     var config = { layout: "month_view", name: nome + " " + apelido, email: email,
                    notes: "Faturação anual da empresa: " + fat };
