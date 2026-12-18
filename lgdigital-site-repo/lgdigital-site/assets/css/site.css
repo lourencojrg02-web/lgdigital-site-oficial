@@ -1669,3 +1669,27 @@ h1,h2,h3,h4{margin:0;}
   vertical-align:-.06em;animation:lg-pisca 1s steps(1) infinite;}
 @keyframes lg-pisca{50%{opacity:0;}}
 @media(prefers-reduced-motion:reduce){.lg-caret{animation:none;}}
+
+/* Websites: três tipos de trabalho, "vem sempre incluído" e um site desenhado */
+.lg-ga-planos--tres{max-width:none;}
+@media(min-width:760px){.lg-ga-planos--tres{grid-template-columns:1fr;max-width:620px;}}
+@media(min-width:1040px){.lg-ga-planos--tres{grid-template-columns:repeat(3,1fr);max-width:none;}}
+.lg-ws-plano-t{margin:0;font-size:20px;letter-spacing:-.02em;color:var(--lg-ink);}
+.lg-ws-inc{display:grid;gap:16px;margin:0;padding:0;list-style:none;}
+@media(min-width:720px){.lg-ws-inc{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:1040px){.lg-ws-inc{grid-template-columns:repeat(4,1fr);gap:20px;}}
+.lg-ws-inc li{padding:24px;}
+.lg-ws-inc b{display:block;margin-bottom:10px;font-family:var(--lg-ui);font-size:30px;font-weight:700;letter-spacing:-.03em;color:#0137AF;}
+.lg-ws-inc h3{margin:0 0 6px;font-size:17px;letter-spacing:-.015em;}
+.lg-ws-inc p{margin:0;font-size:14.5px;line-height:1.55;color:var(--lg-text);}
+.lg-ws-tel{justify-self:center;width:100%;max-width:280px;border-radius:26px;padding:10px;background:#0B1224;
+  box-shadow:0 24px 50px -28px rgba(13,72,218,.55);}
+.lg-ws-tel-barra{display:flex;gap:5px;padding:6px 10px 10px;}
+.lg-ws-tel-barra span{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25);}
+.lg-ws-tel-corpo{display:flex;flex-direction:column;gap:10px;padding:20px 16px;border-radius:18px;background:#fff;}
+.lg-ws-tel-t{margin:0;font-size:19px;font-weight:700;letter-spacing:-.02em;color:var(--lg-ink);}
+.lg-ws-tel-p{margin:0;font-size:13px;line-height:1.45;color:var(--lg-muted);}
+.lg-ws-tel-btn{display:block;padding:10px;border-radius:10px;background:#0137AF;color:#fff;font-size:13.5px;font-weight:600;text-align:center;}
+.lg-ws-tel-form{display:flex;flex-direction:column;gap:7px;margin-top:4px;padding:12px;border:1px solid var(--lg-line);border-radius:12px;}
+.lg-ws-tel-form i{display:block;height:24px;border-radius:7px;background:#F4F4F5;}
+.lg-ws-tel-form span{display:block;padding:8px;border-radius:8px;background:#EEF3FF;color:#0137AF;font-size:12.5px;font-weight:600;text-align:center;}

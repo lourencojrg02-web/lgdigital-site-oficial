@@ -320,6 +320,13 @@ PAGES = [
          nome="AI SEO", title="A Tua Empresa Recomendada pelo ChatGPT | LGDigital",
          desc="Quando os teus clientes perguntam ao ChatGPT, ao Gemini ou à IA do Google a quem ligar, trabalhamos para a resposta seres tu. 1.000 € por mês. Análise de IA grátis primeiro."),
 
+    # Websites: página nova desde 18/12/2026, no desenho da inicial (textos da
+    # antiga /websites/, arquivada, e da /lisboa/websites/)
+    dict(out="servicos/website/index.html", src="servico-website", base="../../", home="../../",
+         body="tema-home", noindex=True,
+         nome="Websites", title="Criação de Websites em Lisboa | Um site que faz o telefone tocar | LGDigital",
+         desc="Sites rápidos, claros e feitos para uma coisa só: fazer a pessoa ligar ou pedir orçamento. Valor fechado antes de começarmos."),
+
     # Landings de campanha Meta: tráfego pago, fora do índice do Google.
     # As três estão arquivadas desde 16/11/2026 (reencaminham para a inicial).
     # /meta/ arquivada a 16/11/2026 (pedido do Lourenço): não é publicada e
