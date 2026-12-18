@@ -307,8 +307,9 @@ PAGES = [
          body="tema-landing", noindex=True, css="landing.css", fontes=FONTES_INTER, cor="#EFEBE5",
          nome="SEO", title="MELHOR Agência de SEO em Lisboa - se procuras SEO perto de mim - a LGDigital põe a tua empresa no Google sem pagares por cada clique",
          desc="Aparece no Google sem pagar por cada clique. SEO feito por nós. Sem fidelização."),
+    # SEO Local: desenho da página inicial desde 18/12/2026 (sem a calculadora, que é de anúncios)
     dict(out="servicos/seo-local/index.html", src="servico-seo-local", base="../../", home="../../",
-         body="tema-landing", noindex=True, css="landing.css", fontes=FONTES_INTER, cor="#EFEBE5",
+         body="tema-home", noindex=True,
          nome="SEO Local", title="MELHOR Agência de SEO Local em Lisboa - se procuras SEO local ou subir no Google Maps perto de mim - a LGDigital põe a tua empresa no top 3 do Google Maps",
          desc="Quando alguém na tua zona procura aquilo que tu fazes, deve encontrar-te a ti. SEO local feito pela LGDigital, em Lisboa. Sem fidelização."),
     dict(out="servicos/ai-seo/index.html", src="servico-ai-seo", base="../../", home="../../",

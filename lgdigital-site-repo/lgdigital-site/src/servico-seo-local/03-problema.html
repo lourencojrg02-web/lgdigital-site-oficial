@@ -1,0 +1,92 @@
+<!-- ==================== O PROBLEMA ==================== -->
+<!-- Texto do bloco "Fora do top 3, és invisível" da versão anterior da
+     página: as três posições viram três cartões. -->
+<section class="lg-sec" id="problema">
+  <div class="lg-wrap">
+    <div class="lg-cab">
+      <span class="lg-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+        O problema
+      </span>
+      <h2 class="lg-h2">Fora do top 3, <span class="lg-azul">és invisível</span>.</h2>
+    </div>
+
+    <div class="lg-ben">
+      <article class="lg-cartao lg-ben-item lg-sl-pos">
+        <span class="lg-sl-num lg-sl-num--top">1.º a 3.º</span>
+        <h3>A maior parte das chamadas</h3>
+        <p>As três primeiras empresas no mapa ficam com a maior parte das
+          chamadas.</p>
+      </article>
+
+      <article class="lg-cartao lg-ben-item lg-sl-pos">
+        <span class="lg-sl-num">4.º</span>
+        <h3>Algumas chamadas</h3>
+        <p>A quarta empresa no mapa recebe algumas.</p>
+      </article>
+
+      <article class="lg-cartao lg-ben-item lg-sl-pos">
+        <span class="lg-sl-num lg-sl-num--fora">10.º</span>
+        <h3>Nenhuma chamada</h3>
+        <p>A décima não recebe nenhuma.</p>
+      </article>
+    </div>
+
+    <div class="lg-cartao lg-ga-nota">
+      <p>Pesquisa &ldquo;dentista perto de mim&rdquo; ou &ldquo;canalizador&rdquo;
+        e o nome da tua cidade. <b>Olha para os 3 primeiros no mapa.</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PORQUE FUNCIONA ==================== -->
+<!-- "A boa notícia" da versão anterior, com um mapa desenhado em HTML e CSS
+     (ilustrativo, não são resultados reais). -->
+<section class="lg-sec" id="porque-funciona">
+  <div class="lg-wrap">
+    <div class="lg-cab">
+      <span class="lg-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+        A boa notícia
+      </span>
+      <h2 class="lg-h2">Uma empresa pequena <span class="lg-azul">pode ganhar</span> a uma grande.</h2>
+      <form class="lg-email" data-email-agendar novalidate>
+        <label class="lg-sr" for="email-porque">O teu email</label>
+        <input id="email-porque" name="email" type="email" inputmode="email" autocomplete="email" placeholder="O teu email" required>
+        <button class="lg-btn lg-btn--marinho" type="submit">Agendar Chamada <svg class="lg-seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="haste" d="M3 8h9"/><path class="ponta" d="M8.5 4l4 4-4 4"/></svg></button>
+      </form>
+    </div>
+
+    <div class="lg-cartao lg-ga-porque">
+      <div class="lg-ga-porque-txt">
+        <p>O SEO local é dos poucos serviços de marketing onde uma empresa
+          pequena consegue ganhar a uma grande.</p>
+        <p>O Google dá valor a três coisas:</p>
+        <ul class="lg-checks lg-sl-tres">
+          <li><b>Estar perto</b></li>
+          <li><b>Ser relevante</b></li>
+          <li><b>Ser de confiança</b></li>
+        </ul>
+        <p>Não precisas de um orçamento enorme. Precisas de fazer as coisas
+          certas, com regularidade.</p>
+      </div>
+
+      <div class="lg-sl-mapa" aria-hidden="true">
+        <div class="lg-ga-busca-barra">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+          <span>canalizador perto de mim</span>
+        </div>
+        <div class="lg-sl-mapa-fundo">
+          <span class="lg-sl-pin lg-sl-pin--tu" style="left:46%;top:44%">1</span>
+          <span class="lg-sl-pin" style="left:24%;top:24%">2</span>
+          <span class="lg-sl-pin" style="left:70%;top:62%">3</span>
+        </div>
+        <div class="lg-sl-lista">
+          <div class="lg-sl-item lg-sl-item--tu"><b>1</b><span>A tua empresa</span></div>
+          <div class="lg-sl-item"><b>2</b><span class="lg-ga-linha"></span></div>
+          <div class="lg-sl-item"><b>3</b><span class="lg-ga-linha lg-ga-linha--curta"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
