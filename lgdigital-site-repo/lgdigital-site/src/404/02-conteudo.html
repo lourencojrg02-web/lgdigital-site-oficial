@@ -1,29 +1,34 @@
 <!-- ==================== 404 ==================== -->
-<!-- Servida em qualquer caminho, por isso usa caminhos absolutos ({{base}} = "/"). -->
+<!-- No desenho novo (18/12/2026), com os textos de antes. Servida em qualquer
+     caminho, por isso usa caminhos absolutos ({{base}} = "/"). -->
 <main class="lg-main" id="conteudo">
-<section class="lg-404">
-  <div class="lg-wrap">
-    <span class="lg-404-codigo">404</span>
-    <h1>Esta página não existe.</h1>
-    <p class="lg-sub">O link pode estar errado ou a página pode ter mudado de
-      sítio. Segue por aqui:</p>
 
-    <div class="lg-404-links">
-      <a class="lg-cartao" href="{{base}}">
-        <b>Página inicial</b>
-        <span>Como trabalhamos e o que muda na tua empresa</span>
-      </a>
-      <a class="lg-cartao" href="{{base}}casos-estudo/">
-        <b>Casos de estudo</b>
-        <span>Os números dos nossos clientes</span>
-      </a>
-    </div>
-
-    <div class="lg-hero-acoes">
-      <a class="lg-btn lg-btn--azul lg-btn--lg" href="{{home}}#agendar">Agendar Chamada Estratégica
+<section class="lg-404n">
+  <div class="lg-bl-shell">
+    <span class="lg-bl-eti">Erro 404</span>
+    <h1 class="lg-bl-h1">Esta página <span class="lg-azul">não existe</span>.</h1>
+    <p class="lg-bl-sub">O link pode estar errado ou a página pode ter mudado de sítio. Segue por aqui:</p>
+    <div class="lg-404n-acoes">
+      <a class="lg-btn lg-btn--marinho lg-btn--lg" href="{{base}}">Voltar à página inicial
         <svg class="lg-seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="haste" d="M3 8h9"/><path class="ponta" d="M8.5 4l4 4-4 4"/></svg>
       </a>
+      <a class="lg-btn lg-btn--contorno lg-btn--lg" href="https://cal.com/lourenco-gaspar-tmrt3u/30min" target="_blank" rel="noopener">Agendar Chamada Estratégica</a>
     </div>
   </div>
 </section>
+
+<section class="lg-404n-servicos" aria-labelledby="n404-servicos">
+  <div class="lg-bl-shell">
+    <h2 class="lg-h2" id="n404-servicos">O que fazemos</h2>
+    <div class="lg-404n-grelha">
+      <a class="lg-ct-cartao" href="{{base}}servicos/google-ads/"><span class="lg-ct-valor">Google Ads</span><span class="lg-404-l">Saber mais &rarr;</span></a>
+      <a class="lg-ct-cartao" href="{{base}}servicos/meta-ads/"><span class="lg-ct-valor">Meta Ads</span><span class="lg-404-l">Saber mais &rarr;</span></a>
+      <a class="lg-ct-cartao" href="{{base}}servicos/seo/"><span class="lg-ct-valor">SEO</span><span class="lg-404-l">Saber mais &rarr;</span></a>
+      <a class="lg-ct-cartao" href="{{base}}servicos/seo-local/"><span class="lg-ct-valor">SEO Local</span><span class="lg-404-l">Saber mais &rarr;</span></a>
+      <a class="lg-ct-cartao" href="{{base}}servicos/ai-seo/"><span class="lg-ct-valor">AI SEO</span><span class="lg-404-l">Saber mais &rarr;</span></a>
+      <a class="lg-ct-cartao" href="{{base}}servicos/website/"><span class="lg-ct-valor">Websites</span><span class="lg-404-l">Saber mais &rarr;</span></a>
+    </div>
+  </div>
+</section>
+
 </main>

@@ -351,7 +351,7 @@ PAGES = [
          desc="Recebemos o teu pedido. Escolhe uma hora para falarmos."),
 
     dict(out="404.html", src="404", base="/", home="/", noindex=True,
-         body="tema-landing", css="landing.css", fontes=FONTES_INTER, cor="#EFEBE5",
+         body="tema-home",   # desenho novo desde 18/12/2026
          title="Página não encontrada — LGDigital",
          desc="A página que procuras não existe."),
 
