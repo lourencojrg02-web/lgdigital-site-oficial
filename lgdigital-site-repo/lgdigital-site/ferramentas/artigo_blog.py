@@ -38,8 +38,8 @@ def moldura(slug, titulo, corpo):
     t = html.escape(titulo)
     return f'''<!-- ==================== /blog/{slug}/ ==================== -->
 <!-- Artigo do blog, como os da leadarc.io/articles. Texto do Lourenço, tal
-     como foi escrito (gerado com ferramentas/artigo_blog.py). O elemento main
-     fecha no fim de inicio/11-agendar.html. -->
+     como foi escrito (gerado com ferramentas/artigo_blog.py). Sem a secção de
+     agendar no fim (desde 18/12/2026): o main fecha aqui. -->
 @include _partials/header-inicio.html
 
 <main class="lg-main" id="conteudo">
@@ -67,7 +67,7 @@ def moldura(slug, titulo, corpo):
 
 {{{{blog_mais}}}}
 
-@include inicio/11-agendar.html
+</main>
 
 @include _partials/rodape-inicio.html
 '''
