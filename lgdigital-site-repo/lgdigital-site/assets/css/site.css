@@ -1549,3 +1549,14 @@ h1,h2,h3,h4{margin:0;}
 .lg-ga-preco span{font-size:17px;color:var(--lg-muted);}
 .lg-ga-plano-p{margin:0;font-size:15px;line-height:1.6;color:var(--lg-text);}
 .lg-ga-plano .lg-checks{width:100%;padding-top:16px;border-top:1px solid var(--lg-line);}
+
+/* ---------- Rodapé: cores e botão do rodapé do leadarc (18/12/2026) ---------- */
+.lg-rodape{background:#18181B;color:#A1A1AA;border-top-color:rgba(255,255,255,.08);}
+.lg-rodape-col a{color:#A3A3A3;}
+.lg-rodape-base > span{color:#A1A1AA;}
+.lg-rodape-legal{color:#71717A;}
+.lg-rodape-cta{height:36px;padding:0 16px;border-radius:10px;font-size:14px;font-weight:500;gap:8px;}
+.lg-rodape-cta svg{width:15px;height:15px;opacity:.5;}
+.lg-rodape-grelha--5{grid-template-columns:1.7fr 1fr 1fr 1fr 1fr;}
+@media(max-width:900px){.lg-rodape-grelha--5{grid-template-columns:1fr 1fr;}}
+@media(max-width:560px){.lg-rodape-grelha--5{grid-template-columns:1fr;}}

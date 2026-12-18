@@ -30,7 +30,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/cal-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cal-sans-ui-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=f0bbb8fc">
+<link rel="stylesheet" href="assets/css/site.css?v=f9f3401f">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://lgdigital.pt/#organizacao","name":"LGDigital","alternateName":["LGDigital - Agência de Marketing Digital em Lisboa"],"url":"https://lgdigital.pt/","logo":"https://lgdigital.pt/assets/img/logo.png","image":"https://lgdigital.pt/assets/img/og.png","description":"A LGDigital é uma agência de marketing digital em Lisboa que ajuda empresas locais a alcançar mais clientes, colocando a sua mensagem à frente das pessoas certas, no momento certo. Fazemos SEO, SEO local, AI SEO, Google Ads e Meta Ads.","priceRange":"€€","areaServed":{"@type":"Country","name":"Portugal"},"address":{"@type":"PostalAddress","streetAddress":"R. dos Arneiros 133","postalCode":"1500-057","addressLocality":"Lisboa","addressCountry":"PT"},"telephone":"+351926289562","hasMap":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x6c31721fe402361b:0x7cd0a64535a7b664","sameAs":["https://www.instagram.com/lgdigital.pt/","https://www.facebook.com/profile.php?id=61586758513095","https://www.linkedin.com/company/lgdigital1"],"knowsAbout":["SEO","SEO Local","Google Ads","Meta Ads","AI SEO","Geração de leads","Empresas de serviços"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://lgdigital.pt/#site","url":"https://lgdigital.pt/","name":"LGDigital","inLanguage":"pt-PT","publisher":{"@id":"https://lgdigital.pt/#organizacao"}}</script>
@@ -1193,14 +1193,15 @@ document.querySelectorAll('form[data-email-agendar]').forEach(function (f) {
      data-escuro: o cabeçalho fica escuro quando o rodapé passa por baixo. -->
 <footer class="lg-rodape" data-escuro>
   <div class="lg-wrap">
-    <div class="lg-rodape-grelha">
+    <div class="lg-rodape-grelha lg-rodape-grelha--5">
 
       <div class="lg-rodape-marca">
         <a class="lg-rodape-logo" href="./" aria-label="LGDigital — página inicial">
           <img src="assets/img/logo-branco.png" width="457" height="100" alt="LGDigital">
         </a>
-        <a class="lg-btn lg-btn--azul" href="#agendar" data-agendar>Agendar Chamada Estratégica
-          <svg class="lg-seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="haste" d="M3 8h9"/><path class="ponta" d="M8.5 4l4 4-4 4"/></svg>
+        <!-- o "Book Intro Call" do rodapé do leadarc: botão azul-marinho com uma seta > meio apagada -->
+        <a class="lg-btn lg-btn--marinho lg-rodape-cta" href="#agendar" data-agendar>Agendar Chamada
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
         </a>
       </div>
 
@@ -1209,6 +1210,15 @@ document.querySelectorAll('form[data-email-agendar]').forEach(function (f) {
         <a href="./#resultados">Resultados</a>
         <a href="./#servicos">Serviços</a>
         <a href="contactos/">Contactos</a>
+      </nav>
+
+      <nav class="lg-rodape-col" aria-label="Serviços">
+        <h4>Serviços</h4>
+        <a href="servicos/google-ads/">Google Ads</a>
+        <a href="servicos/meta-ads/">Meta Ads</a>
+        <a href="servicos/seo-local/">SEO Local</a>
+        <a href="servicos/seo/">SEO</a>
+        <a href="servicos/ai-seo/">AI SEO</a>
       </nav>
 
       <div class="lg-rodape-col">

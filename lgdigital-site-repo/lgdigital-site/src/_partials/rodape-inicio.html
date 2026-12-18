@@ -7,14 +7,15 @@
      data-escuro: o cabeçalho fica escuro quando o rodapé passa por baixo. -->
 <footer class="lg-rodape" data-escuro>
   <div class="lg-wrap">
-    <div class="lg-rodape-grelha">
+    <div class="lg-rodape-grelha lg-rodape-grelha--5">
 
       <div class="lg-rodape-marca">
         <a class="lg-rodape-logo" href="{{home}}" aria-label="LGDigital — página inicial">
           <img src="{{base}}assets/img/logo-branco.png" width="457" height="100" alt="LGDigital">
         </a>
-        <a class="lg-btn lg-btn--azul" href="#agendar" data-agendar>Agendar Chamada Estratégica
-          <svg class="lg-seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="haste" d="M3 8h9"/><path class="ponta" d="M8.5 4l4 4-4 4"/></svg>
+        <!-- o "Book Intro Call" do rodapé do leadarc: botão azul-marinho com uma seta > meio apagada -->
+        <a class="lg-btn lg-btn--marinho lg-rodape-cta" href="#agendar" data-agendar>Agendar Chamada
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
         </a>
       </div>
 
@@ -23,6 +24,15 @@
         <a href="{{home}}#resultados">Resultados</a>
         <a href="{{home}}#servicos">Serviços</a>
         <a href="{{base}}contactos/">Contactos</a>
+      </nav>
+
+      <nav class="lg-rodape-col" aria-label="Serviços">
+        <h4>Serviços</h4>
+        <a href="{{base}}servicos/google-ads/">Google Ads</a>
+        <a href="{{base}}servicos/meta-ads/">Meta Ads</a>
+        <a href="{{base}}servicos/seo-local/">SEO Local</a>
+        <a href="{{base}}servicos/seo/">SEO</a>
+        <a href="{{base}}servicos/ai-seo/">AI SEO</a>
       </nav>
 
       <div class="lg-rodape-col">
