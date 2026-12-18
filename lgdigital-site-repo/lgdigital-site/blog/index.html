@@ -156,11 +156,11 @@
   }
 
   // Páginas com calendário próprio ficam nele, em vez de irem à inicial
-  if (document.getElementById('agendar')) {
-    document.querySelectorAll('a[data-agendar]').forEach(function (a) {
-      a.setAttribute('href', '#agendar');
-    });
-  }
+  // e páginas sem calendário (ex.: /blog/) levam à secção de agendar da inicial
+  var destino = document.getElementById('agendar') ? '#agendar' : '../#agendar';
+  document.querySelectorAll('a[data-agendar]').forEach(function (a) {
+    a.setAttribute('href', destino);
+  });
 
   // Marca a página atual no menu (só links sem âncora, ex.: Casos de estudo)
   var aqui = location.pathname.replace(/index\.html$/, '');
@@ -360,161 +360,8 @@
 })();
 </script>
 
-<!-- ==================== AGENDAR ==================== -->
-<!-- Como o "Book an intro call" do leadarc (17/12/2026): à esquerda pouco
-     texto (título, uma frase, dois pontos e o telefone), à direita um
-     formulário. Ao carregar em "Continuar" abre o calendário do Cal.com por
-     cima da página, com o nome, o email e a faturação já preenchidos.
-     Os dados do formulário não são enviados para mais lado nenhum: só ficam
-     no Cal.com se a pessoa marcar. -->
-<section class="lg-sec lg-agendar" id="agendar" data-escuro>
-  <div class="lg-wrap">
-    <div class="lg-agendar-grelha">
-    <div class="lg-agendar-txt">
-      <span class="lg-pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
-        Chamada estratégica
-      </span>
-      <h2 class="lg-h2">Marca uma chamada</h2>
-      <p class="lg-agendar-frase">Fala com o <span class="lg-agendar-pessoa"><img src="../assets/img/lourenco-gaspar.jpg" width="20" height="20" alt="">Lourenço</span>,
-        o fundador da LGDigital, para ver se faz sentido trabalharmos juntos.</p>
-      <ul class="lg-agendar-lista">
-        <li>Campanhas no ar em poucos dias</li>
-        <li>Sem fidelização</li>
-      </ul>
-      <a class="lg-btn lg-btn--tel lg-btn--tel-escuro" href="tel:+351926289562" aria-label="Ligar para o 926 289 562"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg><span>926 289 562</span></a>
-    </div>
-
-    <form class="lg-agendar-form" id="form-agendar" novalidate>
-      <div class="lg-af-duas">
-        <div class="lg-af-campo">
-          <label for="af-nome">Nome</label>
-          <input id="af-nome" name="nome" type="text" autocomplete="given-name" required>
-        </div>
-        <div class="lg-af-campo">
-          <label for="af-apelido">Apelido</label>
-          <input id="af-apelido" name="apelido" type="text" autocomplete="family-name" required>
-        </div>
-      </div>
-      <div class="lg-af-campo">
-        <label for="af-email">Email</label>
-        <input id="af-email" name="email" type="email" inputmode="email" autocomplete="email" required>
-      </div>
-      <div class="lg-af-campo">
-        <label for="af-faturacao">Faturação anual da empresa</label>
-        <select id="af-faturacao" name="faturacao" required>
-          <option value="" selected disabled>Escolhe</option>
-          <option>Menos de 100.000 €</option>
-          <option>100.000 € a 250.000 €</option>
-          <option>250.000 € a 500.000 €</option>
-          <option>500.000 € a 1 milhão €</option>
-          <option>Mais de 1 milhão €</option>
-        </select>
-      </div>
-      <button class="lg-btn lg-btn--marinho lg-btn--bloco" type="submit">Continuar <svg class="lg-seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="haste" d="M3 8h9"/><path class="ponta" d="M8.5 4l4 4-4 4"/></svg></button>
-      <p class="lg-af-erro" role="alert" hidden></p>
-    </form>
-    </div>
-
-<!-- Cal.com: só o código que carrega o calendário (sem o calendário na
-     página). Os formulários abrem-no por cima com Cal.ns["30min"]("modal"). -->
-<script type="text/javascript">
-  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-Cal("init", "30min", {origin:"https://app.cal.com"});
-Cal.config = Cal.config || {};
-Cal.config.forwardQueryParams = true;
-Cal.ns["30min"]("ui", {"theme":"dark","hideEventTypeDetails":false,"layout":"month_view"});
-</script>
-
-<script>
-// Formulário do fim: todos os campos são obrigatórios. "Continuar" abre o
-// calendário com o nome, o email e a faturação (nas notas) já escritos.
-(function () {
-  var f = document.getElementById('form-agendar');
-  if (!f) return;
-  var erro = f.querySelector('.lg-af-erro');
-  f.addEventListener('input', function (e) {
-    var c = e.target.closest('.lg-af-campo');
-    if (c) c.classList.remove('lg-af-campo--erro');
-  });
-  f.addEventListener('change', function (e) {
-    var c = e.target.closest('.lg-af-campo');
-    if (c) c.classList.remove('lg-af-campo--erro');
-  });
-  f.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var nome = f.nome.value.trim(), apelido = f.apelido.value.trim();
-    var email = f.email.value.trim(), fat = f.faturacao.value;
-    var maus = [];
-    if (!nome) maus.push(f.nome);
-    if (!apelido) maus.push(f.apelido);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) maus.push(f.email);
-    if (!fat) maus.push(f.faturacao);
-    f.querySelectorAll('.lg-af-campo').forEach(function (c) { c.classList.remove('lg-af-campo--erro'); });
-    if (maus.length) {
-      maus.forEach(function (m) { m.closest('.lg-af-campo').classList.add('lg-af-campo--erro'); });
-      erro.textContent = (maus.length === 1 && maus[0] === f.email && email)
-        ? 'Este email não parece estar certo.' : 'Preenche todos os campos para continuar.';
-      erro.hidden = false;
-      maus[0].focus();
-      return;
-    }
-    erro.hidden = true;
-    var cal = window.Cal && window.Cal.ns && window.Cal.ns["30min"];
-    var config = { layout: "month_view", name: nome + " " + apelido, email: email,
-                   notes: "Faturação anual da empresa: " + fat };
-    if (cal) cal("modal", { calLink: "lourenco-gaspar-tmrt3u/30min", config: config });
-    else window.open("https://cal.com/lourenco-gaspar-tmrt3u/30min?" +
-      new URLSearchParams({ name: config.name, email: email, notes: config.notes }), "_blank");
-  });
-})();
-</script>
-
-<script>
-// Formulários "o teu email + Agendar Chamada" (hero e cabeçalhos das secções):
-// abrem o calendário do Cal.com por cima da página, com o email já escrito.
-// O email é obrigatório: sem ele (ou mal escrito) o calendário não abre.
-// Se o Cal.com ainda não carregou, desce até ao formulário do fim.
-// O email não é enviado para mais lado nenhum.
-document.querySelectorAll('form[data-email-agendar]').forEach(function (f) {
-  f.querySelector('input[type=email]').addEventListener('input', function () {
-    f.classList.remove('lg-email--erro');
-    var a = f.nextElementSibling;
-    if (a && a.classList.contains('lg-email-erro')) a.remove();
-  });
-  f.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var campo = f.querySelector('input[type=email]');
-    var email = campo.value.trim();
-    var aviso = f.nextElementSibling && f.nextElementSibling.classList.contains('lg-email-erro') ? f.nextElementSibling : null;
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      if (!aviso) {
-        aviso = document.createElement('p');
-        aviso.className = 'lg-email-erro';
-        aviso.setAttribute('role', 'alert');
-        f.insertAdjacentElement('afterend', aviso);
-      }
-      aviso.textContent = email ? 'Este email não parece estar certo.' : 'Escreve o teu email para marcar a chamada.';
-      f.classList.add('lg-email--erro');
-      campo.focus();
-      return;
-    }
-    if (aviso) aviso.remove();
-    f.classList.remove('lg-email--erro');
-    var cal = window.Cal && window.Cal.ns && window.Cal.ns["30min"];
-    if (cal) {
-      var config = { layout: "month_view", email: email };
-      cal("modal", { calLink: "lourenco-gaspar-tmrt3u/30min", config: config });
-    } else {
-      location.hash = "#agendar";
-    }
-  });
-});
-</script>
-
-  </div>
-</section>
-
+<!-- Sem a secção de agendar no fim (pedido do Lourenço, 18/12/2026): só fecha o main.
+     Os botões "Agendar Chamada" do cabeçalho levam à da página inicial. -->
 </main>
 
 <!-- ==================== RODAPÉ ==================== -->

@@ -154,11 +154,11 @@
   }
 
   // Páginas com calendário próprio ficam nele, em vez de irem à inicial
-  if (document.getElementById('agendar')) {
-    document.querySelectorAll('a[data-agendar]').forEach(function (a) {
-      a.setAttribute('href', '#agendar');
-    });
-  }
+  // e páginas sem calendário (ex.: /blog/) levam à secção de agendar da inicial
+  var destino = document.getElementById('agendar') ? '#agendar' : '../../#agendar';
+  document.querySelectorAll('a[data-agendar]').forEach(function (a) {
+    a.setAttribute('href', destino);
+  });
 
   // Marca a página atual no menu (só links sem âncora, ex.: Casos de estudo)
   var aqui = location.pathname.replace(/index\.html$/, '');
