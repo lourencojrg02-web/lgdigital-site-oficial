@@ -356,12 +356,12 @@ PAGES = [
          desc="A página que procuras não existe."),
 
     dict(out="pp/index.html", src="pp", nome="Política de Privacidade", base="../", home="../",
-         body="tema-landing", css="landing.css", fontes=FONTES_INTER, cor="#EFEBE5",
+         body="tema-home",   # desenho novo desde 18/12/2026
          title="Política de Privacidade — LGDigital",
          desc="Que dados pessoais a LGDigital recolhe, para que os usa, com quem os partilha e quais são os teus direitos."),
 
     dict(out="tc/index.html", src="tc", nome="Termos e Condições", base="../", home="../",
-         body="tema-landing", css="landing.css", fontes=FONTES_INTER, cor="#EFEBE5",
+         body="tema-home",   # desenho novo desde 18/12/2026
          title="Termos e Condições — LGDigital",
          desc="Condições de utilização do site lgdigital.pt e da prestação dos serviços da LGDigital."),
 ]

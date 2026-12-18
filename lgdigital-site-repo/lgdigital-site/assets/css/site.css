@@ -1813,3 +1813,12 @@ h1,h2,h3,h4{margin:0;}
 @media(min-width:640px){.lg-404n-grelha{grid-template-columns:repeat(2,1fr);}}
 @media(min-width:1000px){.lg-404n-grelha{grid-template-columns:repeat(3,1fr);}}
 .lg-404-l{margin-top:6px;font-size:14px;font-weight:500;color:var(--lg-azul);}
+
+/* ---------- Política de Privacidade e Termos no desenho novo (18/12/2026) ---------- */
+.lg-lg-corpo{max-width:685px;margin:28px auto 0;}
+.lg-lg-corpo .lg-ar-txt{margin-top:32px;}
+.lg-lg-corpo .lg-ar-txt h2{margin:44px 0 14px;font-size:22px;}
+.lg-lg-corpo .lg-ar-txt ul{margin:0 0 18px;padding-left:22px;}
+.lg-lg-corpo .lg-ar-txt li{margin-bottom:8px;}
+.lg-lg-corpo .lg-ar-txt strong{color:var(--lg-ink);font-weight:600;}
+.lg-lg-lead{font-size:18px !important;color:var(--lg-subtle) !important;}
