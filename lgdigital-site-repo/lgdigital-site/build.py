@@ -303,8 +303,9 @@ PAGES = [
          body="tema-home", noindex=True,
          nome="Meta Ads", title="MELHOR Agência de Meta Ads em Lisboa - se procuras gestão de Meta Ads perto de mim - a LGDigital cria anúncios no Facebook e no Instagram que te trazem clientes",
          desc="Anúncios no Facebook e no Instagram que te trazem clientes. Feito por nós. Sem fidelização. A partir de 1.000 € por mês."),
+    # SEO: desenho da página inicial desde 18/12/2026 (sem a calculadora, que é de anúncios)
     dict(out="servicos/seo/index.html", src="servico-seo", base="../../", home="../../",
-         body="tema-landing", noindex=True, css="landing.css", fontes=FONTES_INTER, cor="#EFEBE5",
+         body="tema-home", noindex=True,
          nome="SEO", title="MELHOR Agência de SEO em Lisboa - se procuras SEO perto de mim - a LGDigital põe a tua empresa no Google sem pagares por cada clique",
          desc="Aparece no Google sem pagar por cada clique. SEO feito por nós. Sem fidelização."),
     # SEO Local: desenho da página inicial desde 18/12/2026 (sem a calculadora, que é de anúncios)

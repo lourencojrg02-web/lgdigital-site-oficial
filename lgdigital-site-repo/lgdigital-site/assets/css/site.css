@@ -1607,3 +1607,13 @@ h1,h2,h3,h4{margin:0;}
 .lg-sl-item--tu{border-color:#0D48DA;box-shadow:0 0 0 1px #0D48DA,0 14px 30px -20px rgba(13,72,218,.45);}
 .lg-sl-item--tu b{background:#0D48DA;color:#fff;}
 .lg-sl-item--tu span{font-size:15px;font-weight:600;color:var(--lg-ink);}
+
+/* SEO: resumo mensal desenhado (ilustrativo, sem números) */
+.lg-seo-resumo{display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:14px;background:#0B1224;color:#fff;
+  box-shadow:0 20px 44px -28px rgba(13,72,218,.5);}
+.lg-seo-resumo-t{margin:0;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.7);}
+.lg-seo-linha{display:grid;grid-template-columns:84px 1fr;align-items:center;gap:12px;}
+.lg-seo-linha span{font-size:14px;color:rgba(255,255,255,.85);}
+.lg-seo-linha i{display:block;height:10px;border-radius:999px;background:linear-gradient(90deg,#0D48DA,#38BDF8);}
+.lg-seo-linha i.lg-roi-verde{background:linear-gradient(90deg,#10B981,#6EE7B7);}
+.lg-seo-resumo-p{margin:4px 0 0;font-size:13px;color:rgba(255,255,255,.6);}
