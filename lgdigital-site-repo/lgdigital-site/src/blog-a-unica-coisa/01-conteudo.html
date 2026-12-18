@@ -1,17 +1,25 @@
 <!-- ==================== /blog/a-unica-coisa/ ==================== -->
-<!-- Artigo do blog, como os da profresults.com/blog: título, capa, texto numa
-     coluna de 800px, redes sociais e o bloco "Grátis". Texto do Lourenço, tal
-     como foi escrito (gerado com ferramentas/artigo_blog.py). -->
-@include _partials/lp-cab-blog.html
+<!-- Artigo do blog, como os da leadarc.io/articles. Texto do Lourenço, tal
+     como foi escrito (gerado com ferramentas/artigo_blog.py). O elemento main
+     fecha no fim de inicio/11-agendar.html. -->
+@include _partials/header-inicio.html
 
-<main class="lp" id="conteudo">
-  <article class="lp-art bl-art">
-    <h1 class="lp-art-h1">a única coisa</h1>
-    <div class="bl-art-capa">
-      <img src="{{base}}assets/img/blog/a-unica-coisa.jpg" width="1440" height="1044" alt="a única coisa: artigo de Lourenço Gaspar, da LGDigital">
-    </div>
-
-    <div class="lp-art-txt bl-art-txt">
+<main class="lg-main" id="conteudo">
+<article class="lg-ar">
+  <div class="lg-bl-shell">
+    <nav class="lg-ar-caminho" aria-label="Caminho">
+      <ol><li><a href="{{home}}">Início</a></li><li><a href="{{base}}blog/">Blog</a></li><li aria-current="page">Artigo</li></ol>
+    </nav>
+    <div class="lg-ar-grelha">
+@include _partials/blog-lado.html
+      <div class="lg-ar-corpo">
+        <h1 class="lg-ar-h1">a única coisa</h1>
+        <div class="lg-ar-etis"><span>Artigo</span><span>Por Lourenço Gaspar</span></div>
+        {{blog_meta}}
+        <div class="lg-ar-capa">
+          <img src="{{base}}assets/img/blog/a-unica-coisa.jpg" width="1440" height="1044" alt="a única coisa: artigo de Lourenço Gaspar, da LGDigital">
+        </div>
+        <div class="lg-ar-txt">
       <p>Olá,</p>
       <p>Nos últimos anos trabalhei com vários empresários e há uma coisa que permite prever, com bastante precisão, quem vai ter sucesso e quem vai ter resultados fracos.</p>
       <p>É provavelmente o melhor indicador que conheço.</p>
@@ -28,13 +36,14 @@
       <p>Falamos em breve,</p>
       <p>Lourenço</p>
       <p>P.S. Se tiveres curiosidade em saber como trabalhamos, dá uma vista de olhos nesta página: <a href="{{base}}gbp/">https://lgdigital.pt/gbp</a></p>
+        </div>
+      </div>
     </div>
-  </article>
+  </div>
+</article>
 
-@include _partials/lp-redes.html
+{{blog_mais}}
 
-@include _partials/lp-gratis.html
+@include inicio/11-agendar.html
 
-</main>
-
-@include _partials/lp-rodape.html
+@include _partials/rodape-inicio.html

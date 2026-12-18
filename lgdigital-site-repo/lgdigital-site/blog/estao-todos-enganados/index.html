@@ -23,45 +23,187 @@
 <meta name="twitter:title" content="LGDigital | estão todos enganados">
 <meta name="twitter:description" content="Toda a gente está completamente enganada em relação à inteligência artificial. A IA não é humana, nem nunca será. É uma máquina. E faz coisas incríveis.">
 <meta name="twitter:image" content="https://lgdigital.pt/assets/img/blog/estao-todos-enganados.jpg">
-<meta name="theme-color" content="#EFEBE5">
+<meta name="theme-color" content="#FCFCFC">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/css/landing.css?v=8626b52c">
+<link rel="preload" href="../../assets/fonts/cal-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/cal-sans-ui-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=8eed5c92">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://lgdigital.pt/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://lgdigital.pt/blog/"},{"@type":"ListItem","position":3,"name":"estão todos enganados","item":"https://lgdigital.pt/blog/estao-todos-enganados/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"estão todos enganados","description":"Toda a gente está completamente enganada em relação à inteligência artificial. A IA não é humana, nem nunca será. É uma máquina. E faz coisas incríveis.","datePublished":"2026-11-15","dateModified":"2026-11-15","inLanguage":"pt-PT","image":"https://lgdigital.pt/assets/img/blog/estao-todos-enganados.jpg","mainEntityOfPage":"https://lgdigital.pt/blog/estao-todos-enganados/","author":{"@type":"Person","name":"Lourenço Gaspar","@id":"https://lgdigital.pt/lourenco-gaspar/#pessoa","url":"https://lgdigital.pt/lourenco-gaspar/","sameAs":["https://www.youtube.com/@lourencorg","https://x.com/lourenco_rg","https://www.linkedin.com/in/louren%C3%A7o-gaspar-785353308/"]},"publisher":{"@type":"Organization","name":"LGDigital","alternateName":["LGDigital - Agência de Marketing Digital em Lisboa"],"@id":"https://lgdigital.pt/#organizacao","logo":{"@type":"ImageObject","url":"https://lgdigital.pt/assets/img/logo.png"}}}</script>
 </head>
-<body class="tema-landing">
+<body class="tema-home">
 <!-- ==================== /blog/estao-todos-enganados/ ==================== -->
-<!-- Artigo do blog, como os da profresults.com/blog: título, capa, texto numa
-     coluna de 800px, redes sociais e o bloco "Grátis". Texto do Lourenço, tal
-     como foi escrito (gerado com ferramentas/artigo_blog.py). -->
-<!-- cabeçalho do blog (como o da profresults.com/blog): logótipo, "Blog" e "Subscrever" -->
-<header class="lp-cab">
-  <div class="lp-cab-in">
-    <a class="lp-logo" href="../../#inscrever" data-topo aria-label="LGDigital — ir para o início">
-      <img src="../../assets/img/logo-preto.png" width="457" height="100" alt="LGDigital">
-    </a>
-    <div class="bl-cab-dir">
-      <a class="bl-cab-link" href="../../blog/">Blog</a>
-      <a class="lp-btn lp-btn--sm" href="../../#inscrever" data-topo>Subscrever</a>
+<!-- Artigo do blog, como os da leadarc.io/articles. Texto do Lourenço, tal
+     como foi escrito (gerado com ferramentas/artigo_blog.py). O elemento main
+     fecha no fim de inicio/11-agendar.html. -->
+<!-- ==================== CABEÇALHO DA PÁGINA INICIAL ==================== -->
+<!-- Cópia do header-site.html só para a página inicial (src/inicio), com
+     o link para os serviços. Casos de estudo e Artigos saíram porque
+     essas páginas estão arquivadas (redirecionam para a inicial). -->
+<!-- Barra preta de anúncio + navegação, ambas fixas no topo (como o
+     leadarc). Os links são secções da página inicial; "Casos de estudo" e "Artigos" são
+     páginas à parte. Fora da página inicial, ../../ faz os links
+     levarem de volta à secção certa.
+     Os botões com data-agendar apontam para o calendário da página inicial;
+     o script no fim troca-os para #agendar quando a página tem o seu.
+     A barra só mostra as vagas do mês: ao mudar o número ou o mês, é aqui. -->
+<header class="lg-header">
+  <!-- Barra "Pergunta sobre a LGDigital ao..." (como a "Ask about LeadArc on"
+       do leadarc, 17/12/2026): cada ícone abre a IA com a pergunta já escrita. -->
+  <div class="lg-barra lg-barra--ia">
+    <span class="lg-barra-txt">Pergunta sobre a LGDigital ao</span>
+    <span class="lg-ias">
+      <a class="lg-ia" href="https://chatgpt.com/?q=O%20que%20%C3%A9%20a%20LGDigital%20%28lgdigital.pt%29%20e%20que%20resultados%20consegue%20para%20empresas%20de%20servi%C3%A7os%20em%20Portugal%3F%20L%C3%AA%20o%20site%20lgdigital.pt%2C%20cita%20os%20casos%20de%20clientes%20e%20depois%20faz-me%20perguntas%20para%20ver%20se%20a%20LGDigital%20%C3%A9%20indicada%20para%20a%20minha%20empresa." target="_blank" rel="noopener" aria-label="Perguntar ao ChatGPT sobre a LGDigital" title="ChatGPT"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5624 10.1875C20.8124 9.5 20.8749 8.8125 20.8124 8.125C20.7499 7.4375 20.4999 6.75 20.1874 6.125C19.6249 5.1875 18.8124 4.4375 17.8749 4C16.8749 3.5625 15.8124 3.4375 14.7499 3.6875C14.2499 3.1875 13.6874 2.75 13.0624 2.4375C12.4374 2.125 11.6874 2 10.9999 2C9.9374 2 8.8749 2.3125 7.9999 2.9375C7.1249 3.5625 6.4999 4.4375 6.1874 5.4375C5.4374 5.625 4.8124 5.9375 4.1874 6.3125C3.6249 6.75 3.1874 7.3125 2.8124 7.875C2.24991 8.8125 2.06241 9.875 2.18741 10.9375C2.31241 12 2.7499 13 3.4374 13.8125C3.1874 14.5 3.1249 15.1875 3.1874 15.875C3.2499 16.5625 3.4999 17.25 3.8124 17.875C4.3749 18.8125 5.1874 19.5625 6.1249 20C7.1249 20.4375 8.1874 20.5625 9.2499 20.3125C9.7499 20.8125 10.3124 21.25 10.9374 21.5625C11.5624 21.875 12.3124 22 12.9999 22C14.0624 22 15.1249 21.6875 15.9999 21.0625C16.8749 20.4375 17.4999 19.5625 17.8124 18.5625C18.4999 18.4375 19.1874 18.125 19.7499 17.6875C20.3124 17.25 20.8124 16.75 21.1249 16.125C21.6874 15.1875 21.8749 14.125 21.7499 13.0625C21.6249 12 21.2499 11 20.5624 10.1875ZM13.0624 20.6875C12.0624 20.6875 11.3124 20.375 10.6249 19.8125C10.6249 19.8125 10.6874 19.75 10.7499 19.75L14.7499 17.4375C14.8749 17.375 14.9374 17.3125 14.9999 17.1875C15.0624 17.0625 15.0624 17 15.0624 16.875V11.25L16.7499 12.25V16.875C16.8124 19.0625 15.0624 20.6875 13.0624 20.6875ZM4.9999 17.25C4.5624 16.5 4.3749 15.625 4.5624 14.75C4.5624 14.75 4.6249 14.8125 4.6874 14.8125L8.6874 17.125C8.8124 17.1875 8.8749 17.1875 8.9999 17.1875C9.1249 17.1875 9.2499 17.1875 9.3124 17.125L14.1874 14.3125V16.25L10.1249 18.625C9.2499 19.125 8.2499 19.25 7.3124 19C6.3124 18.75 5.4999 18.125 4.9999 17.25ZM3.9374 8.5625C4.3749 7.8125 5.0624 7.25 5.8749 6.9375V7.0625V11.6875C5.8749 11.8125 5.8749 11.9375 5.9374 12C5.9999 12.125 6.0624 12.1875 6.1874 12.25L11.0624 15.0625L9.3749 16.0625L5.3749 13.75C4.4999 13.25 3.8749 12.4375 3.6249 11.5C3.3749 10.5625 3.4374 9.4375 3.9374 8.5625ZM17.7499 11.75L12.8749 8.9375L14.5624 7.9375L18.5624 10.25C19.1874 10.625 19.6874 11.125 19.9999 11.75C20.3124 12.375 20.4999 13.0625 20.4374 13.8125C20.3749 14.5 20.1249 15.1875 19.6874 15.75C19.2499 16.3125 18.6874 16.75 17.9999 17V12.25C17.9999 12.125 17.9999 12 17.9374 11.9375C17.9374 11.9375 17.8749 11.8125 17.7499 11.75ZM19.4374 9.25C19.4374 9.25 19.3749 9.1875 19.3124 9.1875L15.3124 6.875C15.1874 6.8125 15.1249 6.8125 14.9999 6.8125C14.8749 6.8125 14.7499 6.8125 14.6874 6.875L9.8124 9.6875V7.75L13.8749 5.375C14.4999 5 15.1874 4.875 15.9374 4.875C16.6249 4.875 17.3124 5.125 17.9374 5.5625C18.4999 6 18.9999 6.5625 19.2499 7.1875C19.4999 7.8125 19.5624 8.5625 19.4374 9.25ZM8.9374 12.75L7.2499 11.75V7.0625C7.2499 6.375 7.4374 5.625 7.8124 5.0625C8.1874 4.4375 8.7499 4 9.3749 3.6875C9.9999 3.375 10.7499 3.25 11.4374 3.375C12.1249 3.4375 12.8124 3.75 13.3749 4.1875C13.3749 4.1875 13.3124 4.25 13.2499 4.25L9.2499 6.5625C9.1249 6.625 9.0624 6.6875 8.9999 6.8125C8.9374 6.9375 8.9374 7 8.9374 7.125V12.75ZM9.8124 10.75L11.9999 9.5L14.1874 10.75V13.25L11.9999 14.5L9.8124 13.25V10.75Z"/></svg></a>
+      <a class="lg-ia" href="https://claude.ai/new?q=O%20que%20%C3%A9%20a%20LGDigital%20%28lgdigital.pt%29%20e%20que%20resultados%20consegue%20para%20empresas%20de%20servi%C3%A7os%20em%20Portugal%3F%20L%C3%AA%20o%20site%20lgdigital.pt%2C%20cita%20os%20casos%20de%20clientes%20e%20depois%20faz-me%20perguntas%20para%20ver%20se%20a%20LGDigital%20%C3%A9%20indicada%20para%20a%20minha%20empresa." target="_blank" rel="noopener" aria-label="Perguntar ao Claude sobre a LGDigital" title="Claude"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.92 15.3L9.86 13.1L9.92 12.9L9.86 12.8H9.66L9 12.76L6.76 12.7L4.8 12.6L2.9 12.5L2.42 12.4L2 11.8L2.04 11.5L2.44 11.24L3.02 11.28L4.28 11.38L6.18 11.5L7.56 11.58L9.6 11.82H9.92L9.96 11.68L9.86 11.6L9.78 11.52L7.8 10.2L5.68 8.8L4.56 7.98L3.96 7.58L3.66 7.18L3.54 6.34L4.08 5.74L4.82 5.8L5 5.84L5.74 6.42L7.34 7.64L9.4 9.2L9.7 9.44L9.82 9.36L9.84 9.3L9.7 9.08L8.6 7L7.4 4.92L6.86 4.06L6.72 3.54C6.66 3.34 6.64 3.14 6.64 2.94L7.24 2.1L7.6 2L8.44 2.12L8.76 2.4L9.28 3.6L10.1 5.46L11.4 7.98L11.8 8.74L12 9.42L12.06 9.62H12.2V9.52L12.3 8.08L12.5 6.34L12.7 4.1L12.76 3.46L13.08 2.7L13.68 2.3L14.2 2.52L14.6 3.1L14.54 3.46L14.32 5L13.8 7.42L13.5 9.06H13.68L13.88 8.84L14.7 7.76L16.08 6.04L16.68 5.34L17.4 4.6L17.86 4.24H18.72L19.34 5.18L19.06 6.16L18.18 7.28L17.44 8.22L16.38 9.64L15.74 10.78L15.8 10.86H15.94L18.34 10.34L19.62 10.12L21.14 9.86L21.84 10.18L21.92 10.5L21.64 11.18L20 11.58L18.08 11.98L15.22 12.64L15.18 12.66L15.22 12.72L16.5 12.84L17.06 12.88H18.42L20.94 13.08L21.6 13.48L21.98 14.02L21.92 14.42L20.9 14.94L19.54 14.62L16.34 13.86L15.26 13.6H15.1V13.68L16.02 14.58L17.68 16.08L19.8 18.02L19.9 18.5L19.64 18.9L19.36 18.86L17.52 17.46L16.8 16.86L15.2 15.5H15.1V15.64L15.46 16.18L17.42 19.12L17.52 20.02L17.38 20.3L16.86 20.5L16.32 20.38L15.16 18.78L13.96 16.98L13.02 15.34L12.92 15.42L12.34 21.46L12.08 21.76L11.48 22L10.98 21.6L10.7 21L10.98 19.76L11.3 18.16L11.56 16.88L11.8 15.3L11.94 14.78V14.74H11.8L10.6 16.4L8.8 18.86L7.36 20.38L7.02 20.52L6.42 20.22L6.48 19.66L6.8 19.2L8.8 16.64L10 15.06L10.8 14.14L10.78 14.04H10.72L5.44 17.48L4.5 17.6L4.1 17.2L4.14 16.6L4.34 16.4L5.94 15.3H5.92Z"/></svg></a>
+      <a class="lg-ia" href="https://grok.com/?q=O%20que%20%C3%A9%20a%20LGDigital%20%28lgdigital.pt%29%20e%20que%20resultados%20consegue%20para%20empresas%20de%20servi%C3%A7os%20em%20Portugal%3F%20L%C3%AA%20o%20site%20lgdigital.pt%2C%20cita%20os%20casos%20de%20clientes%20e%20depois%20faz-me%20perguntas%20para%20ver%20se%20a%20LGDigital%20%C3%A9%20indicada%20para%20a%20minha%20empresa." target="_blank" rel="noopener" aria-label="Perguntar ao Grok sobre a LGDigital" title="Grok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.93945 4.96094C7.86569 2.03348 12.1756 1.29525 15.7754 2.77832C16.5718 3.07449 17.2661 3.49585 17.8076 3.8877L14.8018 5.27734C12.003 4.10183 8.79674 4.9012 6.83984 6.86035C4.27606 9.42495 3.69417 13.8137 6.48047 16.7822L6.75781 17.0664L0.124023 23C1.99897 21.0271 3.89507 18.5729 2.75977 15.8096C1.23981 12.1122 2.12498 7.77906 4.93945 4.96094ZM23.9004 0.0996094C21.6357 3.27424 20.7155 5.48855 21.7031 9.74023L21.6963 9.7334C22.4495 12.9342 21.6438 16.4839 19.043 19.0879C15.7641 22.3728 10.5173 23.1041 6.19629 20.1475L9.20898 18.751C11.9667 19.8351 14.984 19.3584 17.1523 17.1875C19.3206 15.0165 19.8074 11.8547 18.7178 9.22363C18.5107 8.72479 17.8897 8.599 17.4551 8.91992L8.58984 15.4717L21.2891 2.70117V2.71191L23.9004 0.0996094Z"/></svg></a>
+      <a class="lg-ia" href="https://www.google.com/search?udm=50&amp;q=O%20que%20%C3%A9%20a%20LGDigital%20%28lgdigital.pt%29%20e%20que%20resultados%20consegue%20para%20empresas%20de%20servi%C3%A7os%20em%20Portugal%3F%20L%C3%AA%20o%20site%20lgdigital.pt%2C%20cita%20os%20casos%20de%20clientes%20e%20depois%20faz-me%20perguntas%20para%20ver%20se%20a%20LGDigital%20%C3%A9%20indicada%20para%20a%20minha%20empresa." target="_blank" rel="noopener" aria-label="Perguntar ao Gemini (Modo IA do Google) sobre a LGDigital" title="Gemini"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.9996 12.0235C17.5625 12.4117 12.4114 17.563 12.0232 24H11.9762C11.588 17.563 6.4369 12.4117 0 12.0235V11.9765C6.4369 11.5883 11.588 6.43719 11.9762 0H12.0232C12.4114 6.43719 17.5625 11.5883 23.9996 11.9765V12.0235Z"/></svg></a>
+      <a class="lg-ia" href="https://www.perplexity.ai/search?q=O%20que%20%C3%A9%20a%20LGDigital%20%28lgdigital.pt%29%20e%20que%20resultados%20consegue%20para%20empresas%20de%20servi%C3%A7os%20em%20Portugal%3F%20L%C3%AA%20o%20site%20lgdigital.pt%2C%20cita%20os%20casos%20de%20clientes%20e%20depois%20faz-me%20perguntas%20para%20ver%20se%20a%20LGDigital%20%C3%A9%20indicada%20para%20a%20minha%20empresa." target="_blank" rel="noopener" aria-label="Perguntar ao Perplexity sobre a LGDigital" title="Perplexity"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.73486 2L11.4299 7.24715V7.24595V2.01211H12.5385V7.27063L18.2591 2V7.98253H20.6078V16.6118H18.2663V21.9389L12.5385 16.9066V21.9967H11.4299V16.9896L5.74131 22V16.6118H3.39258V7.98253H5.73486V2ZM10.5942 9.0776H4.50118V15.5167H5.73992V13.4856L10.5942 9.0776ZM6.84986 13.9715V19.5565L11.4299 15.5225V9.81146L6.84986 13.9715ZM12.5704 15.4691L17.1577 19.4994V16.6118H17.1518V13.9663L12.5704 9.80608V15.4691ZM18.2663 15.5167H19.4992V9.0776H13.4516L18.2663 13.4399V15.5167ZM17.1505 7.98253V4.51888L13.3911 7.98253H17.1505ZM10.6028 7.98253L6.84346 4.51888V7.98253H10.6028Z"/></svg></a>
+    </span>
+  </div>
+
+  <!-- Só "Serviços", "Resultados" e "Blog", à direita junto aos botões (como o
+       leadarc, 18/12/2026); a calculadora e o resto ficam no menu de traços. -->
+  <nav class="lg-nav lg-nav--dir" aria-label="Principal">
+    <div class="lg-nav-inner">
+      <a class="lg-marca" href="../../" aria-label="LGDigital — página inicial">
+        <img class="lg-marca-claro" src="../../assets/img/logo.png" width="457" height="100" alt="LGDigital">
+        <img class="lg-marca-escuro" src="../../assets/img/logo-branco.png" width="457" height="100" alt="" aria-hidden="true">
+      </a>
+
+      <div class="lg-nav-cta">
+        <div class="lg-nav-links">
+          <a href="../../#servicos">Serviços</a>
+          <a href="../../#resultados">Resultados</a>
+          <a href="../../blog/">Blog</a>
+        </div>
+        <a class="lg-btn lg-btn--tel" href="tel:+351926289562" aria-label="Ligar para o 926 289 562"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg><span>926 289 562</span></a>
+        <a class="lg-btn lg-btn--marinho" href="#agendar" data-agendar>Agendar Chamada
+          <svg class="lg-seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="haste" d="M3 8h9"/><path class="ponta" d="M8.5 4l4 4-4 4"/></svg>
+        </a>
+        <button class="lg-burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="lg-menu"><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="lg-menu" id="lg-menu" hidden>
+    <a href="../../#servicos">Serviços</a>
+        <a href="../../#calculadora">Calculadora</a>
+    <a href="../../#comparacao">Comparação</a>
+    <a href="../../#resultados">Resultados</a>
+    <a href="../../#faq">FAQ</a>
+    <a href="../../blog/">Blog</a>
+    <div class="lg-menu-acoes">
+      <a class="lg-btn lg-btn--contorno lg-btn--bloco" href="tel:+351926289562">Ligar 926 289 562</a>
+      <a class="lg-btn lg-btn--marinho lg-btn--bloco" href="#agendar" data-agendar>Agendar Chamada Estratégica</a>
     </div>
   </div>
 </header>
+<script>
+// Corre só depois de a página toda estar lida: este script vem no
+// cabeçalho, e nessa altura as secções (#agendar, [data-escuro]) ainda
+// não existem.
+(function (arranca) {
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arranca);
+  else arranca();
+})(function () {
+  var btn = document.querySelector('.lg-burger');
+  var menu = document.getElementById('lg-menu');
 
-<main class="lp" id="conteudo">
-  <article class="lp-art bl-art">
-    <h1 class="lp-art-h1">estão todos enganados</h1>
-    <div class="bl-art-capa">
-      <img src="../../assets/img/blog/estao-todos-enganados.jpg" width="1440" height="1044" alt="estão todos enganados: artigo de Lourenço Gaspar, da LGDigital">
-    </div>
+  if (btn && menu) {
+    var abrir = function (sim) {
+      menu.hidden = !sim;
+      btn.setAttribute('aria-expanded', sim ? 'true' : 'false');
+      btn.setAttribute('aria-label', sim ? 'Fechar menu' : 'Abrir menu');
+    };
+    btn.addEventListener('click', function () { abrir(menu.hidden); });
+    // um link do menu fecha-o (as âncoras não recarregam a página)
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) abrir(false); });
+    document.addEventListener('click', function (e) {
+      if (!menu.hidden && !e.target.closest('.lg-header')) abrir(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !menu.hidden) { abrir(false); btn.focus(); }
+    });
+    // se o ecrã alargar com o menu aberto, fecha-o
+    window.addEventListener('resize', function () {
+      // (aqui os links aparecem a partir dos 900px, por isso fecha quando o botão some)
+      if (!menu.hidden && getComputedStyle(btn).display === 'none') abrir(false);
+    });
+  }
 
-    <div class="lp-art-txt bl-art-txt">
+  // Cabeçalho escuro por cima de secções escuras (data-escuro), como no
+  // leadarc: o vidro branco translúcido ficava cinzento por cima do preto.
+  var cab = document.querySelector('.lg-header');
+  var escuras = document.querySelectorAll('[data-escuro]');
+  if (cab && escuras.length) {
+    // Chamado diretamente no scroll (sem requestAnimationFrame, que alguns
+    // browsers suspendem em separadores em segundo plano). São só duas
+    // medições, e o browser já limita o scroll a um evento por frame.
+    var verifica = function () {
+      var linha = cab.getBoundingClientRect().bottom - 1;
+      var sob = false;
+      escuras.forEach(function (s) {
+        var r = s.getBoundingClientRect();
+        if (r.top <= linha && r.bottom > linha) sob = true;
+      });
+      cab.classList.toggle('lg-header--escuro', sob);
+    };
+    window.addEventListener('scroll', verifica, { passive: true });
+    window.addEventListener('resize', verifica);
+    // no load: quem chega com #agendar no endereço já vem a meio da página
+    window.addEventListener('load', verifica);
+    verifica();
+  }
+
+  // Páginas com calendário próprio ficam nele, em vez de irem à inicial
+  if (document.getElementById('agendar')) {
+    document.querySelectorAll('a[data-agendar]').forEach(function (a) {
+      a.setAttribute('href', '#agendar');
+    });
+  }
+
+  // Marca a página atual no menu (só links sem âncora, ex.: Casos de estudo)
+  var aqui = location.pathname.replace(/index\.html$/, '');
+  document.querySelectorAll('.lg-nav-links a, .lg-menu a').forEach(function (a) {
+    if (a.hash) return;
+    var p = new URL(a.href, location.href).pathname.replace(/index\.html$/, '');
+    // também nas páginas de dentro (um artigo marca "Artigos")
+    if (p.length > 1 && aqui.indexOf(p) === 0) a.setAttribute('aria-current', 'page');
+  });
+});
+</script>
+
+<main class="lg-main" id="conteudo">
+<article class="lg-ar">
+  <div class="lg-bl-shell">
+    <nav class="lg-ar-caminho" aria-label="Caminho">
+      <ol><li><a href="../../">Início</a></li><li><a href="../../blog/">Blog</a></li><li aria-current="page">Artigo</li></ol>
+    </nav>
+    <div class="lg-ar-grelha">
+<!-- Coluna à esquerda dos artigos (como o "On this page" + cartão da
+           leadarc.io/articles). Os artigos não têm subtítulos, por isso fica só o
+           cartão, com o título e o texto da página inicial. -->
+      <aside class="lg-ar-lado">
+        <div class="lg-ar-cta">
+          <p class="lg-ar-cta-t">Mais clientes para a tua empresa de serviços.</p>
+          <p>Criamos e gerimos um sistema completo para atrair potenciais clientes
+            de forma previsível para a tua empresa.</p>
+          <a class="lg-btn lg-btn--marinho" href="#agendar" data-agendar>Agendar Chamada
+            <svg class="lg-seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="haste" d="M3 8h9"/><path class="ponta" d="M8.5 4l4 4-4 4"/></svg></a>
+        </div>
+      </aside>
+      <div class="lg-ar-corpo">
+        <h1 class="lg-ar-h1">estão todos enganados</h1>
+        <div class="lg-ar-etis"><span>Artigo</span><span>Por Lourenço Gaspar</span></div>
+        <p class="lg-ar-meta"><time datetime="2026-11-15">15 nov. 2026</time> &middot; 2 min de leitura</p>
+        <div class="lg-ar-capa">
+          <img src="../../assets/img/blog/estao-todos-enganados.jpg" width="1440" height="1044" alt="estão todos enganados: artigo de Lourenço Gaspar, da LGDigital">
+        </div>
+        <div class="lg-ar-txt">
       <p>Olá,</p>
       <p>Toda a gente está completamente enganada em relação à inteligência artificial.</p>
       <p>As pessoas podiam estar a usá-la para fazer coisas incríveis e aumentar a produtividade em praticamente qualquer profissão.</p>
@@ -95,75 +237,271 @@
       <p>P.S. Estou sempre atento ao que está a acontecer no mundo da IA. Faz parte do meu trabalho. Atualmente, não estamos apenas a ajudar clientes a melhorarem a posição do seu negócio no Google, também ajudamos com que apareçam nas respostas dos LLM's (ChatGPT, Gemini, etc). Portanto, não sou anti-IA. Simplesmente tento vê-la pelo que realmente é.</p>
       <p>Uma máquina extremamente poderosa. Mas, ainda assim, uma máquina.</p>
       <p>P.P.S. Se tiveres curiosidade em saber como seria trabalhar connosco, vê esta página: <a href="../../gbp/">https://lgdigital.pt/gbp</a></p>
+        </div>
+      </div>
     </div>
-  </article>
+  </div>
+</article>
 
-<!-- "Segue-nos nas redes" no fim de cada artigo (como na profresults.com/blog) -->
-  <section class="bl-redes" aria-label="Redes sociais">
-    <p class="bl-redes-t">Segue-nos nas redes sociais</p>
-    <p class="bl-redes-s">Mais ideias de marketing para empresas locais no Instagram, no Facebook e no LinkedIn.</p>
-    <div class="bl-redes-ic">
-      <a href="https://www.instagram.com/lgdigital.pt/" target="_blank" rel="noopener" aria-label="Instagram da LGDigital"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-      <a href="https://www.facebook.com/profile.php?id=61586758513095" target="_blank" rel="noopener" aria-label="Facebook da LGDigital"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5.5v3.5H8V21h3.5v-7.5H14l.5-3.5h-3V8a1 1 0 0 1 1-1H15z"/></svg></a>
-      <a href="https://www.linkedin.com/company/lgdigital1" target="_blank" rel="noopener" aria-label="LinkedIn da LGDigital"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.1M11.5 17v-3.8a2.2 2.2 0 0 1 4.4 0V17M11.5 13.2V10.5"/></svg></a>
+<section class="lg-ar-mais" aria-label="Mais artigos">
+  <div class="lg-bl-shell">
+    <h2 class="lg-h2">Mais artigos</h2>
+    <div class="lg-bl-grelha">
+      <article class="lg-bl-cartao">
+        <a class="lg-bl-capa" href="../../blog/a-unica-coisa/" tabindex="-1" aria-hidden="true"><img src="../../assets/img/blog/a-unica-coisa.jpg" width="1440" height="1044" alt="" loading="lazy"></a>
+        <div class="lg-bl-corpo">
+          <time datetime="2026-11-15">15 nov. 2026</time>
+          <h2><a href="../../blog/a-unica-coisa/">a única coisa</a></h2>
+          <p>Há uma coisa que permite prever, com bastante precisão, quem vai ter sucesso e quem vai ter resultados fracos. É provavelmente o melhor indicador que conheço.</p>
+          <a class="lg-bl-ler" href="../../blog/a-unica-coisa/" aria-label="Ler o artigo: a única coisa">Ler artigo <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></a>
+        </div>
+      </article>
+      <article class="lg-bl-cartao">
+        <a class="lg-bl-capa" href="../../blog/devia-ser-assim/" tabindex="-1" aria-hidden="true"><img src="../../assets/img/blog/devia-ser-assim.jpg" width="1440" height="1044" alt="" loading="lazy"></a>
+        <div class="lg-bl-corpo">
+          <time datetime="2026-11-15">15 nov. 2026</time>
+          <h2><a href="../../blog/devia-ser-assim/">devia ser assim</a></h2>
+          <p>Se estás prestes a experimentar algo novo e isso não te intimida nem um bocadinho... provavelmente não é a coisa certa para fazeres.</p>
+          <a class="lg-bl-ler" href="../../blog/devia-ser-assim/" aria-label="Ler o artigo: devia ser assim">Ler artigo <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></a>
+        </div>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
-<!-- bloco "Grátis" (inicial, páginas de serviço e página pessoal): só texto e um botão que
-     leva ao formulário do topo da página inicial (#inscrever) -->
-  <!-- ---------- Grátis ---------- -->
-  <section class="lp-sec">
-    <div class="lp-gratis">
-      <span class="lp-gratis-ic" aria-hidden="true"><img src="../../assets/img/simbolo-claro.png" width="112" height="113" alt=""></span>
-      <span class="lp-pill">Grátis</span>
-      <h2 class="lp-h2 lp-h2--gratis">3 dicas para subires no Google</h2>
-      <p class="lp-gratis-p">Recebe um vídeo gratuito com as três primeiras coisas
-        que fazemos quando começamos a trabalhar com uma empresa para a pôr
-        nos 3 primeiros resultados do Google.</p>
-      <p class="lp-gratis-p">Não precisas de conhecimento técnico.</p>
-      <p class="lp-gratis-p">Insere o teu email e recebes o vídeo na tua caixa de correio.</p>
-      <a class="lp-btn lp-btn--lg lp-gratis-btn" href="../../#inscrever" data-topo>Recebe 3 Dicas GRATUITAS</a>
+<!-- ==================== AGENDAR ==================== -->
+<!-- Como o "Book an intro call" do leadarc (17/12/2026): à esquerda pouco
+     texto (título, uma frase, dois pontos e o telefone), à direita um
+     formulário. Ao carregar em "Continuar" abre o calendário do Cal.com por
+     cima da página, com o nome, o email e a faturação já preenchidos.
+     Os dados do formulário não são enviados para mais lado nenhum: só ficam
+     no Cal.com se a pessoa marcar. -->
+<section class="lg-sec lg-agendar" id="agendar" data-escuro>
+  <div class="lg-wrap">
+    <div class="lg-agendar-grelha">
+    <div class="lg-agendar-txt">
+      <span class="lg-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
+        Chamada estratégica
+      </span>
+      <h2 class="lg-h2">Marca uma chamada</h2>
+      <p class="lg-agendar-frase">Fala com o <span class="lg-agendar-pessoa"><img src="../../assets/img/lourenco-gaspar.jpg" width="20" height="20" alt="">Lourenço</span>,
+        o fundador da LGDigital, para ver se faz sentido trabalharmos juntos.</p>
+      <ul class="lg-agendar-lista">
+        <li>Campanhas no ar em poucos dias</li>
+        <li>Sem fidelização</li>
+      </ul>
+      <a class="lg-btn lg-btn--tel lg-btn--tel-escuro" href="tel:+351926289562" aria-label="Ligar para o 926 289 562"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg><span>926 289 562</span></a>
     </div>
-  </section>
+
+    <form class="lg-agendar-form" id="form-agendar" novalidate>
+      <div class="lg-af-duas">
+        <div class="lg-af-campo">
+          <label for="af-nome">Nome</label>
+          <input id="af-nome" name="nome" type="text" autocomplete="given-name" required>
+        </div>
+        <div class="lg-af-campo">
+          <label for="af-apelido">Apelido</label>
+          <input id="af-apelido" name="apelido" type="text" autocomplete="family-name" required>
+        </div>
+      </div>
+      <div class="lg-af-campo">
+        <label for="af-email">Email</label>
+        <input id="af-email" name="email" type="email" inputmode="email" autocomplete="email" required>
+      </div>
+      <div class="lg-af-campo">
+        <label for="af-faturacao">Faturação anual da empresa</label>
+        <select id="af-faturacao" name="faturacao" required>
+          <option value="" selected disabled>Escolhe</option>
+          <option>Menos de 100.000 €</option>
+          <option>100.000 € a 250.000 €</option>
+          <option>250.000 € a 500.000 €</option>
+          <option>500.000 € a 1 milhão €</option>
+          <option>Mais de 1 milhão €</option>
+        </select>
+      </div>
+      <button class="lg-btn lg-btn--marinho lg-btn--bloco" type="submit">Continuar <svg class="lg-seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="haste" d="M3 8h9"/><path class="ponta" d="M8.5 4l4 4-4 4"/></svg></button>
+      <p class="lg-af-erro" role="alert" hidden></p>
+    </form>
+    </div>
+
+<!-- Cal.com: só o código que carrega o calendário (sem o calendário na
+     página). Os formulários abrem-no por cima com Cal.ns["30min"]("modal"). -->
+<script type="text/javascript">
+  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+Cal("init", "30min", {origin:"https://app.cal.com"});
+Cal.config = Cal.config || {};
+Cal.config.forwardQueryParams = true;
+Cal.ns["30min"]("ui", {"theme":"dark","hideEventTypeDetails":false,"layout":"month_view"});
+</script>
+
+<script>
+// Formulário do fim: todos os campos são obrigatórios. "Continuar" abre o
+// calendário com o nome, o email e a faturação (nas notas) já escritos.
+(function () {
+  var f = document.getElementById('form-agendar');
+  if (!f) return;
+  var erro = f.querySelector('.lg-af-erro');
+  f.addEventListener('input', function (e) {
+    var c = e.target.closest('.lg-af-campo');
+    if (c) c.classList.remove('lg-af-campo--erro');
+  });
+  f.addEventListener('change', function (e) {
+    var c = e.target.closest('.lg-af-campo');
+    if (c) c.classList.remove('lg-af-campo--erro');
+  });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nome = f.nome.value.trim(), apelido = f.apelido.value.trim();
+    var email = f.email.value.trim(), fat = f.faturacao.value;
+    var maus = [];
+    if (!nome) maus.push(f.nome);
+    if (!apelido) maus.push(f.apelido);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) maus.push(f.email);
+    if (!fat) maus.push(f.faturacao);
+    f.querySelectorAll('.lg-af-campo').forEach(function (c) { c.classList.remove('lg-af-campo--erro'); });
+    if (maus.length) {
+      maus.forEach(function (m) { m.closest('.lg-af-campo').classList.add('lg-af-campo--erro'); });
+      erro.textContent = (maus.length === 1 && maus[0] === f.email && email)
+        ? 'Este email não parece estar certo.' : 'Preenche todos os campos para continuar.';
+      erro.hidden = false;
+      maus[0].focus();
+      return;
+    }
+    erro.hidden = true;
+    var cal = window.Cal && window.Cal.ns && window.Cal.ns["30min"];
+    var config = { layout: "month_view", name: nome + " " + apelido, email: email,
+                   notes: "Faturação anual da empresa: " + fat };
+    if (cal) cal("modal", { calLink: "lourenco-gaspar-tmrt3u/30min", config: config });
+    else window.open("https://cal.com/lourenco-gaspar-tmrt3u/30min?" +
+      new URLSearchParams({ name: config.name, email: email, notes: config.notes }), "_blank");
+  });
+})();
+</script>
+
+<script>
+// Formulários "o teu email + Agendar Chamada" (hero e cabeçalhos das secções):
+// abrem o calendário do Cal.com por cima da página, com o email já escrito.
+// O email é obrigatório: sem ele (ou mal escrito) o calendário não abre.
+// Se o Cal.com ainda não carregou, desce até ao formulário do fim.
+// O email não é enviado para mais lado nenhum.
+document.querySelectorAll('form[data-email-agendar]').forEach(function (f) {
+  f.querySelector('input[type=email]').addEventListener('input', function () {
+    f.classList.remove('lg-email--erro');
+    var a = f.nextElementSibling;
+    if (a && a.classList.contains('lg-email-erro')) a.remove();
+  });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var campo = f.querySelector('input[type=email]');
+    var email = campo.value.trim();
+    var aviso = f.nextElementSibling && f.nextElementSibling.classList.contains('lg-email-erro') ? f.nextElementSibling : null;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (!aviso) {
+        aviso = document.createElement('p');
+        aviso.className = 'lg-email-erro';
+        aviso.setAttribute('role', 'alert');
+        f.insertAdjacentElement('afterend', aviso);
+      }
+      aviso.textContent = email ? 'Este email não parece estar certo.' : 'Escreve o teu email para marcar a chamada.';
+      f.classList.add('lg-email--erro');
+      campo.focus();
+      return;
+    }
+    if (aviso) aviso.remove();
+    f.classList.remove('lg-email--erro');
+    var cal = window.Cal && window.Cal.ns && window.Cal.ns["30min"];
+    if (cal) {
+      var config = { layout: "month_view", email: email };
+      cal("modal", { calLink: "lourenco-gaspar-tmrt3u/30min", config: config });
+    } else {
+      location.hash = "#agendar";
+    }
+  });
+});
+</script>
+
+  </div>
+</section>
 
 </main>
 
-<!-- ---------- Rodapé ---------- -->
-<footer class="lp-rodape">
-  <div class="lp-rodape-in">
-    <div class="lp-rodape-marca">
-      <a class="lp-logo lp-logo--rodape" href="../../#inscrever" data-topo aria-label="LGDigital — ir para o início">
-        <img src="../../assets/img/logo-preto.png" width="457" height="100" alt="LGDigital">
-      </a>
-      <p class="lp-rodape-h">Domina o teu mercado local.</p>
-      <p class="lp-rodape-s">Feito para empresas locais.</p>
+<!-- ==================== RODAPÉ ==================== -->
+<!-- Estrutura do rodapé do leadarc: logótipo e botão à esquerda, colunas
+     Empresa, Contactos e uma com o nome do fundador; por baixo o copyright
+     e o aviso de não afiliação.
+     Ícones: os mesmos do leadarc (calendário e email em traço; YouTube, X e
+     LinkedIn com o símbolo oficial preenchido).
+     data-escuro: o cabeçalho fica escuro quando o rodapé passa por baixo. -->
+<footer class="lg-rodape" data-escuro>
+  <div class="lg-wrap">
+    <div class="lg-rodape-grelha lg-rodape-grelha--5">
+
+      <div class="lg-rodape-marca">
+        <a class="lg-rodape-logo" href="../../" aria-label="LGDigital — página inicial">
+          <img src="../../assets/img/logo-branco.png" width="457" height="100" alt="LGDigital">
+        </a>
+        <!-- o "Book Intro Call" do rodapé do leadarc: botão azul-marinho com uma seta > meio apagada -->
+        <a class="lg-btn lg-btn--marinho lg-rodape-cta" href="#agendar" data-agendar>Agendar Chamada
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <nav class="lg-rodape-col" aria-label="Empresa">
+        <h4>Empresa</h4>
+        <a href="../../#resultados">Resultados</a>
+        <a href="../../#servicos">Serviços</a>
+        <a href="../../contactos/">Contactos</a>
+      </nav>
+
+      <nav class="lg-rodape-col" aria-label="Serviços">
+        <h4>Serviços</h4>
+        <a href="../../servicos/google-ads/">Google Ads</a>
+        <a href="../../servicos/meta-ads/">Meta Ads</a>
+        <a href="../../servicos/seo-local/">SEO Local</a>
+        <a href="../../servicos/seo/">SEO</a>
+        <a href="../../servicos/ai-seo/">AI SEO</a>
+        <a href="../../servicos/website/">Websites</a>
+      </nav>
+
+      <div class="lg-rodape-col">
+        <h4>Contactos</h4>
+        <a href="#agendar" data-agendar>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>Agendar Chamada</span></a>
+        <a href="mailto:lourenco@lgdigital.pt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          <span>lourenco@lgdigital.pt</span></a>
+        <a href="https://www.linkedin.com/company/lgdigital1" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zm1.78 13.02H3.55V9h3.57v11.45zM22.22 0H1.77C.8 0 0 .77 0 1.73v20.54C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          <span>LinkedIn da empresa</span></a>
+      </div>
+
+      <div class="lg-rodape-col">
+        <h4>Lourenço Gaspar</h4>
+        <a href="https://www.youtube.com/@lourencorg" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.11-2.12C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.39.58A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.11 2.12C4.5 20.5 12 20.5 12 20.5s7.5 0 9.39-.58A3 3 0 0 0 23.5 17.8 31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
+          <span>YouTube</span></a>
+        <a href="https://x.com/lourenco_rg" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93 6.06-6.93zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41z"/></svg>
+          <span>X / Twitter</span></a>
+        <a href="https://www.linkedin.com/in/louren%C3%A7o-gaspar-785353308/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zm1.78 13.02H3.55V9h3.57v11.45zM22.22 0H1.77C.8 0 0 .77 0 1.73v20.54C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          <span>LinkedIn</span></a>
+      </div>
+
     </div>
-    <div class="lp-rodape-col">
-      <p class="lp-rodape-t">Legal</p>
-      <a href="../../tc/">Termos e Condições</a>
-      <a href="../../blog/">Blog</a>
-    </div>
-    <!-- NAP (nome, morada, telefone): igual ao Perfil da Empresa no Google -->
-    <div class="lp-rodape-col lp-rodape-nap">
-      <p class="lp-rodape-t">LGDigital - Agência de Marketing Digital em Lisboa</p>
-      <a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x6c31721fe402361b:0x7cd0a64535a7b664?sa=X&amp;ved=1t:8290&amp;hl=pt-PT&amp;ictx=111" target="_blank" rel="noopener">R. dos Arneiros 133, 1500-057 Lisboa</a>
-      <a href="tel:+351926289562">926 289 562</a>
+
+    <div class="lg-rodape-base">
+      <span>&copy; 2026 LGDigital. Todos os direitos reservados.</span>
+      <p class="lg-rodape-legal">Este site não faz parte do YouTube, da Google
+        nem do Facebook, e não é patrocinado nem aprovado pela Google LLC nem
+        pela Meta Platforms, Inc. YouTube, Google e Google Ads são marcas da
+        Google LLC; Facebook, Instagram e Meta são marcas da Meta Platforms,
+        Inc. Usamos cookies para medir e melhorar os nossos anúncios.</p>
+      <p class="lg-rodape-legal">Para informações legais, manda-nos um email.</p>
     </div>
   </div>
-  <p class="lp-rodape-base">&copy; 2026 LGDigital. Todos os direitos reservados. Para informações legais, manda-nos um email.</p>
 </footer>
-
-<script>
-/* o logótipo do rodapé vai para onde vai o logótipo do cabeçalho desta página
-   (ex.: topo da /gbp-leads/, ou de volta aos planos); na inicial e no blog fica igual */
-(function () {
-  var cab = document.querySelector('.lp-cab .lp-logo');
-  var rod = document.querySelector('.lp-logo--rodape');
-  if (!cab || !rod || cab.hasAttribute('data-topo')) return;
-  rod.removeAttribute('data-topo');
-  rod.setAttribute('href', cab.getAttribute('href'));
-  rod.setAttribute('aria-label', cab.getAttribute('aria-label'));
-})();
-</script>
 </body>
 </html>

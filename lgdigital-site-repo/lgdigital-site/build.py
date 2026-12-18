@@ -489,14 +489,16 @@ BLOG = [
 MESES_CURTOS = ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."]
 
 
-def blog_cartoes(base):
+def blog_cartoes(base, sem=None, quantos=None):
     """Cartões da /blog/ (como a leadarc.io/articles): capa, data, título,
-    resumo e botão, pela ordem da lista BLOG."""
+    resumo e botão, pela ordem da lista BLOG. sem/quantos servem o "Mais
+    artigos" no fim de cada artigo (tira o próprio e mostra só alguns)."""
     seta = ('<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" '
             'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
             '<path d="M3 8h9M8.5 4l4 4-4 4"/></svg>')
     cartoes = []
-    for slug, titulo, resumo, data in BLOG:
+    lista = [x for x in BLOG if x[0] != sem][:quantos]
+    for slug, titulo, resumo, data in lista:
         t, r = html.escape(titulo), html.escape(resumo)
         a, m, d = data.split("-")
         quando = "%d %s %s" % (int(d), MESES_CURTOS[int(m) - 1], a)
@@ -533,7 +535,7 @@ PAGES.append(dict(
 for _slug, _titulo, _resumo, _data in BLOG:
     PAGES.append(dict(
         out="blog/%s/index.html" % _slug, src="blog-" + _slug, base="../../", home="../../",
-        body="tema-landing", css="landing.css", fontes=FONTES_INTER, cor="#EFEBE5",
+        body="tema-home",   # desenho da leadarc.io/articles desde 18/12/2026
         nome=_titulo, pai=("Blog", "blog/"),
         title="LGDigital | %s" % _titulo, desc=_resumo,
         og="assets/img/blog/%s.jpg" % _slug, og_tam=(1440, 1044), og_alt=_titulo,
@@ -659,6 +661,20 @@ def render(folder, base, home):
     body = "\n\n".join(read(p).strip() for p in sections(folder))
     if "{{blog_cartoes}}" in body:
         body = body.replace("{{blog_cartoes}}", blog_cartoes(base))
+    if "{{blog_meta}}" in body:
+        # artigo do blog: data e tempo de leitura (200 palavras por minuto),
+        # e "Mais artigos" com os dois primeiros da lista que não são este
+        slug = folder[len("blog-"):]
+        data = next(x[3] for x in BLOG if x[0] == slug)
+        a, m, d = data.split("-")
+        txt = re.search(r'<div class="lg-ar-txt">(.*?)</div>\s*</div>\s*</div>', body, re.S).group(1)
+        palavras = len(re.sub(r"<[^>]+>", " ", txt).split())
+        meta = ('<p class="lg-ar-meta"><time datetime="%s">%d %s %s</time> &middot; %d min de leitura</p>'
+                % (data, int(d), MESES_CURTOS[int(m) - 1], a, max(1, round(palavras / 200))))
+        mais = ('<section class="lg-ar-mais" aria-label="Mais artigos">\n  <div class="lg-bl-shell">\n'
+                '    <h2 class="lg-h2">Mais artigos</h2>\n    <div class="lg-bl-grelha">\n%s\n    </div>\n'
+                '  </div>\n</section>' % blog_cartoes(base, sem=slug, quantos=2))
+        body = body.replace("{{blog_meta}}", meta).replace("{{blog_mais}}", mais)
     return body.replace("{{base}}", base).replace("{{home}}", home or "./")
 
 

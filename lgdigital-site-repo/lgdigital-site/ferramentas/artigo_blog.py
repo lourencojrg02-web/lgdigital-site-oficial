@@ -29,6 +29,50 @@ def troca_m(m):
     return '<a href="%s">https://lgdigital.pt/%s</a>%s' % (href, bruto.lstrip("/"), fim)
 
 
+def moldura(slug, titulo, corpo):
+    """O ficheiro do artigo, no desenho da leadarc.io/articles (desde 18/12/2026):
+    caminho no topo, coluna à esquerda com o cartão de agendar, título,
+    etiquetas, data e tempo de leitura ({{blog_meta}}), capa, texto e
+    "Mais artigos" ({{blog_mais}}). O build.py preenche as marcas a partir
+    da lista BLOG."""
+    t = html.escape(titulo)
+    return f'''<!-- ==================== /blog/{slug}/ ==================== -->
+<!-- Artigo do blog, como os da leadarc.io/articles. Texto do Lourenço, tal
+     como foi escrito (gerado com ferramentas/artigo_blog.py). O elemento main
+     fecha no fim de inicio/11-agendar.html. -->
+@include _partials/header-inicio.html
+
+<main class="lg-main" id="conteudo">
+<article class="lg-ar">
+  <div class="lg-bl-shell">
+    <nav class="lg-ar-caminho" aria-label="Caminho">
+      <ol><li><a href="{{{{home}}}}">Início</a></li><li><a href="{{{{base}}}}blog/">Blog</a></li><li aria-current="page">Artigo</li></ol>
+    </nav>
+    <div class="lg-ar-grelha">
+@include _partials/blog-lado.html
+      <div class="lg-ar-corpo">
+        <h1 class="lg-ar-h1">{t}</h1>
+        <div class="lg-ar-etis"><span>Artigo</span><span>Por Lourenço Gaspar</span></div>
+        {{{{blog_meta}}}}
+        <div class="lg-ar-capa">
+          <img src="{{{{base}}}}assets/img/blog/{slug}.jpg" width="1440" height="1044" alt="{t}: artigo de Lourenço Gaspar, da LGDigital">
+        </div>
+        <div class="lg-ar-txt">
+{corpo}
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+{{{{blog_mais}}}}
+
+@include inicio/11-agendar.html
+
+@include _partials/rodape-inicio.html
+'''
+
+
 def gera(slug, titulo, linhas):
     corpo, lista, tipo = [], [], ["ul"]
     def fecha_lista():
@@ -65,33 +109,7 @@ def gera(slug, titulo, linhas):
         fecha_lista()
         corpo.append("      <p>%s</p>" % links(html.escape(l, quote=False)))
     fecha_lista()
-    t = html.escape(titulo)
-    src = f'''<!-- ==================== /blog/{slug}/ ==================== -->
-<!-- Artigo do blog, como os da profresults.com/blog: título, capa, texto numa
-     coluna de 800px, redes sociais e o bloco "Grátis". Texto do Lourenço, tal
-     como foi escrito (gerado com ferramentas/artigo_blog.py). -->
-@include _partials/lp-cab-blog.html
-
-<main class="lp" id="conteudo">
-  <article class="lp-art bl-art">
-    <h1 class="lp-art-h1">{t}</h1>
-    <div class="bl-art-capa">
-      <img src="{{{{base}}}}assets/img/blog/{slug}.jpg" width="1440" height="1044" alt="{t}: artigo de Lourenço Gaspar, da LGDigital">
-    </div>
-
-    <div class="lp-art-txt bl-art-txt">
-{chr(10).join(corpo)}
-    </div>
-  </article>
-
-@include _partials/lp-redes.html
-
-@include _partials/lp-gratis.html
-
-</main>
-
-@include _partials/lp-rodape.html
-'''
+    src = moldura(slug, titulo, chr(10).join(corpo))
     d = ROOT / "src" / ("blog-" + slug)
     d.mkdir(exist_ok=True)
     (d / "01-conteudo.html").write_text(src, encoding="utf-8")
