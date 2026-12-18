@@ -1258,10 +1258,17 @@ h1,h2,h3,h4{margin:0;}
 .lg-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 
 /* botão azul-marinho (o "Book Intro Call" do leadarc) */
-.lg-btn--marinho{color:#fff;border-color:rgba(1,19,68,.5);
-  background:radial-gradient(70% 140% at 0% 0%,#011344 0%,#031C58 28%,rgba(3,28,88,0) 72%),linear-gradient(180deg,#1B49B8,#0B2F8A);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.16);}
-.lg-btn--marinho:hover{filter:brightness(1.12);}
+.lg-btn--marinho{color:#fff;border-color:rgba(1,19,68,.5);background-color:#0137AF;
+  background-image:radial-gradient(70% 140% at 0% 0%,#011344 0%,#031C58 28%,rgba(3,28,88,0) 72%),
+    radial-gradient(60% 120% at 62% 0%,#2F68D9 0%,rgba(47,104,217,0) 70%),
+    radial-gradient(75% 150% at 0% 100%,#1E54FC 0%,#0D46E9 34%,rgba(13,70,233,0) 74%),
+    radial-gradient(80% 160% at 100% 100%,#01226C 0%,#012880 30%,rgba(1,40,128,0) 74%);
+  background-size:170% 170%;background-position:0% 0%;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 1px 2px rgba(0,0,0,.05);
+  transition:background-position .6s,box-shadow .3s;}
+.lg-btn--marinho:hover,.lg-btn--marinho:focus-visible{background-color:#0137AF;background-position:85% 75%;
+  box-shadow:inset 0 0 0 999px rgba(1,19,68,.16);}
+@media(prefers-reduced-motion:reduce){.lg-btn--marinho{transition:none;}}
 .lg-header--escuro .lg-nav-cta .lg-btn--marinho{border-color:rgba(255,255,255,.18);}
 
 /* botão do telefone na navegação */
@@ -1290,19 +1297,22 @@ h1,h2,h3,h4{margin:0;}
 }
 
 /* email + botão numa só caixa */
-.lg-email{display:flex;align-items:center;gap:6px;width:100%;max-width:440px;margin:26px auto 0;
-  padding:5px;background:#fff;border:1px solid var(--lg-line-2);border-radius:12px;box-shadow:var(--lg-sombra);}
-.lg-email input{flex:1;min-width:0;height:38px;padding:0 10px;border:0;background:transparent;
-  font:inherit;font-size:15px;color:var(--lg-ink);outline:none;}
-.lg-email input::placeholder{color:var(--lg-faint);}
-.lg-email:focus-within{border-color:var(--lg-azul);box-shadow:0 0 0 3px var(--lg-azul-suave);}
-.lg-email .lg-btn{height:38px;padding:0 14px;font-size:14px;flex:none;}
+/* igual ao do leadarc: caixa de 46px, botão dentro, numa só linha também no telemóvel */
+.lg-email{display:flex;align-items:center;width:100%;max-width:440px;height:46px;margin:26px auto 0;
+  padding:4px;background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:12px;
+  box-shadow:0 1px 2px rgba(0,0,0,.05);transition:box-shadow .15s,border-color .15s;}
+.lg-email input{flex:1 1 auto;width:0;min-width:0;height:100%;padding:0 8px 0 9px;border:0;border-radius:8px;
+  background:transparent;font:inherit;font-size:16px;line-height:1;color:var(--lg-ink);outline:none;appearance:none;}
+.lg-email input::placeholder{color:rgba(115,115,115,.72);opacity:1;}
+.lg-email:focus-within{border-color:#0D48DA;box-shadow:0 0 0 3px rgba(13,72,218,.24);}
+.lg-email .lg-btn{flex:0 0 auto;height:100%;padding:0 14px;border-radius:8px;font-size:15px;}
+.lg-email .lg-btn:focus-visible{outline:2px solid #0D48DA;outline-offset:1px;}
 .lg-email--hero{margin-top:30px;}
 .lg-email--esq{margin-left:0;}
-@media(max-width:420px){
-  .lg-email{flex-direction:column;align-items:stretch;}
-  .lg-email input{height:44px;text-align:center;}
-  .lg-email .lg-btn{height:44px;}
+@media(min-width:640px){.lg-email input,.lg-email .lg-btn{font-size:14px;}}
+@media(max-width:380px){
+  .lg-email .lg-btn{padding:0 10px;font-size:14px;}
+  .lg-email input{padding:0 4px 0 6px;}
 }
 .lg-hero-nota{margin:18px 0 0;font-size:14px;color:var(--lg-subtle);}
 .lg-hero-nota a{color:var(--lg-ink-2);text-decoration:underline;text-underline-offset:3px;}
