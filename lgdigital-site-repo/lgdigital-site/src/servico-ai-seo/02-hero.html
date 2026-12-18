@@ -26,8 +26,24 @@
       </span>
     </div>
 
-    <h1 class="lg-h1">A tua empresa <span class="lg-azul">recomendada pelo
-      ChatGPT</span>.<span class="lg-icone-h" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l1.9 5 5 1.9-5 1.9-1.9 5-1.9-5-5-1.9 5-1.9 1.9-5Z" stroke="#171717" stroke-width="1.9" stroke-linejoin="round"/><circle cx="18.8" cy="18.6" r="3.4" fill="#0091FF" stroke="#fff" stroke-width="1.7"/></svg></span></h1>
+    <h1 class="lg-h1">A tua empresa <span class="lg-azul">recomendada</span><br>
+      <span class="lg-azul">pelo <span class="lg-ai-nome" aria-hidden="true"><span id="aiName">ChatGPT</span><span class="lg-caret"></span></span></span><span class="lg-sr">ChatGPT, Gemini, Google, Perplexity, Claude e Copilot</span>.<span class="lg-icone-h" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l1.9 5 5 1.9-5 1.9-1.9 5-1.9-5-5-1.9 5-1.9 1.9-5Z" stroke="#171717" stroke-width="1.9" stroke-linejoin="round"/><circle cx="18.8" cy="18.6" r="3.4" fill="#0091FF" stroke="#fff" stroke-width="1.7"/></svg></span></h1>
+    <script>
+    // Escreve e apaga os nomes das IAs no título (como a versão anterior
+    // desta página). Com "reduzir movimento" fica só "ChatGPT".
+    (function () {
+      var NOMES = ["ChatGPT", "Gemini", "Google", "Perplexity", "Claude", "Copilot"];
+      var el = document.getElementById("aiName");
+      if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var ni = 0, ci = NOMES[0].length, apaga = true;
+      setTimeout(function escreve() {
+        if (apaga) { ci--; if (ci <= 0) { apaga = false; ni = (ni + 1) % NOMES.length; } }
+        else { ci++; if (ci >= NOMES[ni].length) { apaga = true; el.textContent = NOMES[ni]; return setTimeout(escreve, 2200); } }
+        el.textContent = NOMES[ni].slice(0, Math.max(ci, 0));
+        setTimeout(escreve, apaga ? 45 : 85);
+      }, 2200);
+    })();
+    </script>
 
     <p class="lg-lede">Quando os teus clientes perguntam ao ChatGPT, ao
       Gemini ou à IA do Google a quem ligar, trabalhamos para a resposta

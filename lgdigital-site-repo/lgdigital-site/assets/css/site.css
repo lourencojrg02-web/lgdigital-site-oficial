@@ -1662,3 +1662,10 @@ h1,h2,h3,h4{margin:0;}
   .lg-nav--dir .lg-nav-links{display:none;}
   .lg-nav--dir .lg-burger{display:inline-block;}
 }
+
+/* AI SEO: nome da IA escrito e apagado no título, com cursor a piscar */
+.lg-ai-nome{white-space:nowrap;}
+.lg-caret{display:inline-block;width:3px;height:.82em;margin-left:3px;border-radius:2px;background:currentColor;
+  vertical-align:-.06em;animation:lg-pisca 1s steps(1) infinite;}
+@keyframes lg-pisca{50%{opacity:0;}}
+@media(prefers-reduced-motion:reduce){.lg-caret{animation:none;}}
