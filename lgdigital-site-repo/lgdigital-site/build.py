@@ -265,7 +265,7 @@ PAGES = [
 
     # Contactos: informações do negócio (NAP), email, chamada, redes e mapa
     dict(out="contactos/index.html", src="contactos", base="../", home="../",
-         body="tema-landing", css="landing.css", fontes=FONTES_INTER, cor="#EFEBE5",
+         body="tema-home",   # desenho novo desde 18/12/2026
          nome="Contactos",
          title="Contactos | LGDigital - Agência de Marketing Digital em Lisboa",
          desc="Fala com a LGDigital, agência de marketing digital em Lisboa. R. dos Arneiros 133, 1500-057 Lisboa. Telefone 926 289 562. Marca uma chamada estratégica gratuita."),
