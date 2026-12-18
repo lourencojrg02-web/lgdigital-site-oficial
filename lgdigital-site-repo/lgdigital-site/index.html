@@ -30,7 +30,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/cal-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cal-sans-ui-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=43f62393">
+<link rel="stylesheet" href="assets/css/site.css?v=f2946344">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://lgdigital.pt/#organizacao","name":"LGDigital","alternateName":["LGDigital - Agência de Marketing Digital em Lisboa"],"url":"https://lgdigital.pt/","logo":"https://lgdigital.pt/assets/img/logo.png","image":"https://lgdigital.pt/assets/img/og.png","description":"A LGDigital é uma agência de marketing digital em Lisboa que ajuda empresas locais a alcançar mais clientes, colocando a sua mensagem à frente das pessoas certas, no momento certo. Fazemos SEO, SEO local, AI SEO, Google Ads e Meta Ads.","priceRange":"€€","areaServed":{"@type":"Country","name":"Portugal"},"address":{"@type":"PostalAddress","streetAddress":"R. dos Arneiros 133","postalCode":"1500-057","addressLocality":"Lisboa","addressCountry":"PT"},"telephone":"+351926289562","hasMap":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x6c31721fe402361b:0x7cd0a64535a7b664","sameAs":["https://www.instagram.com/lgdigital.pt/","https://www.facebook.com/profile.php?id=61586758513095","https://www.linkedin.com/company/lgdigital1"],"knowsAbout":["SEO","SEO Local","Google Ads","Meta Ads","AI SEO","Geração de leads","Empresas de serviços"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://lgdigital.pt/#site","url":"https://lgdigital.pt/","name":"LGDigital","inLanguage":"pt-PT","publisher":{"@id":"https://lgdigital.pt/#organizacao"}}</script>
@@ -306,8 +306,6 @@
         Serviços
       </span>
       <h2 class="lg-h2">Tudo o que a tua empresa precisa para <span class="lg-azul">ser encontrada</span>.</h2>
-      <p class="lg-sub">Podes começar por um. Dizemos-te na chamada por onde
-        faz sentido começar no teu caso.</p>
     </div>
 
     <div class="lg-ben lg-serv">
@@ -374,8 +372,6 @@
         Como funciona
       </span>
       <h2 class="lg-h2">Sem reuniões a mais. Sem relatórios que <span class="lg-azul">ninguém lê</span>.</h2>
-      <p class="lg-sub">Quatro passos. Da tua parte, só precisamos dos acessos
-        e de atenderes o telefone.</p>
       <form class="lg-email" data-email-agendar novalidate>
         <label class="lg-sr" for="email-processo">O teu email</label>
         <input id="email-processo" name="email" type="email" inputmode="email" autocomplete="email" placeholder="O teu email" required>
@@ -471,9 +467,11 @@
 </section>
 
 <!-- ==================== CALCULADORA ==================== -->
-<!-- Os números são do visitante e a conta é aritmética simples, à vista.
-     O cartão escuro diz "Projeção" de propósito. O investimento começa nos
-     1.000&nbsp;€, o mínimo com que trabalhamos. -->
+<!-- Desenho da calculadora "Pricing" do leadarc (18/12/2026): um só cartão
+     com borda azul, à esquerda os números do visitante (campo + barra), à
+     direita o painel escuro com o retorno, as barras e o funil.
+     Os números são do visitante e a conta é aritmética simples, à vista.
+     O investimento começa nos 1.000&nbsp;€, o mínimo com que trabalhamos. -->
 <section class="lg-sec" id="calculadora">
   <div class="lg-wrap">
     <div class="lg-cab">
@@ -482,56 +480,93 @@
         Calculadora
       </span>
       <h2 class="lg-h2">Quanto poderia a tua empresa <span class="lg-azul">ganhar</span> com anúncios?</h2>
-      <p class="lg-sub">Simula o potencial de faturação e rentabilidade das
-        tuas campanhas com base nos números do teu negócio.</p>
     </div>
 
-    <div class="lg-calc">
-      <form class="lg-cartao lg-calc-campos" id="calc">
-        <p class="lg-calc-titulo">Os teus números</p>
-
-        <label class="lg-campo">
-          <span class="lg-campo-rotulo">Investimento mensal em anúncios <b id="c-orcamento">1.500&nbsp;€</b></span>
-          <input type="range" id="orcamento" min="1000" max="10000" step="100" value="1500">
-          <span class="lg-campo-limites"><span>1.000&nbsp;€</span><span>10.000&nbsp;€</span></span>
-        </label>
-
-        <label class="lg-campo">
-          <span class="lg-campo-rotulo">Custo por contacto <b id="c-cpl">25&nbsp;€</b></span>
-          <input type="range" id="cpl" min="5" max="150" step="1" value="25">
-          <span class="lg-campo-limites"><span>5&nbsp;€</span><span>150&nbsp;€</span></span>
-        </label>
-
-        <label class="lg-campo">
-          <span class="lg-campo-rotulo">Contactos que fechas <b id="c-fecho">20%</b></span>
-          <input type="range" id="fecho" min="5" max="60" step="1" value="20">
-          <span class="lg-campo-limites"><span>5%</span><span>60%</span></span>
-        </label>
-
-        <label class="lg-campo">
-          <span class="lg-campo-rotulo">Valor médio de um cliente <b id="c-ticket">1.200&nbsp;€</b></span>
-          <input type="range" id="ticket" min="100" max="25000" step="100" value="1200">
-          <span class="lg-campo-limites"><span>100&nbsp;€</span><span>25.000&nbsp;€</span></span>
-        </label>
-      </form>
-
-      <div class="lg-calc-saida">
-        <p class="lg-calc-titulo">Projeção mensal</p>
-        <div class="lg-calc-grelha">
-          <div class="lg-calc-num"><b id="r-leads">60</b><span>Contactos</span></div>
-          <div class="lg-calc-num"><b id="r-clientes">12</b><span>Clientes</span></div>
-          <div class="lg-calc-num"><b id="r-cac">125&nbsp;€</b><span>Custo por cliente</span></div>
-          <div class="lg-calc-num"><b id="r-receita">14.400&nbsp;€</b><span>Valor gerado</span></div>
+    <div class="lg-roi" id="calc">
+      <!-- esquerda: os números do visitante -->
+      <div class="lg-roi-esq">
+        <div class="lg-roi-topo">
+          <span class="lg-roi-pill">Investimento em anúncios</span>
+          <p class="lg-roi-preco"><b id="c-orcamento">1.500&nbsp;€</b><span>/ mês</span><small>mínimo de 1.000&nbsp;€</small></p>
         </div>
-        <div class="lg-calc-destaque">
-          <span>Retorno bruto sobre o investimento em anúncios</span>
-          <b id="r-roas">9,6x</b>
+
+        <div class="lg-roi-campo">
+          <div class="lg-roi-linha">
+            <label for="n-orcamento">Investimento por mês</label>
+            <span class="lg-roi-caixa"><input id="n-orcamento" data-liga="orcamento" inputmode="numeric" autocomplete="off" value="1.500"><i>€</i></span>
+          </div>
+          <input type="range" id="orcamento" min="1000" max="10000" step="100" value="1500" aria-label="Investimento por mês">
+          <div class="lg-roi-atalhos" role="group" aria-label="Valores rápidos do investimento">
+            <button type="button" data-valor="1000">1k</button>
+            <button type="button" data-valor="1500">1,5k</button>
+            <button type="button" data-valor="2000">2k</button>
+            <button type="button" data-valor="3000">3k</button>
+            <button type="button" data-valor="5000">5k</button>
+            <button type="button" data-valor="10000">10k</button>
+          </div>
         </div>
-        <p class="lg-calc-aviso" id="r-aviso" hidden>Com estes números os anúncios
+
+        <div class="lg-roi-teus">
+          <h3>Os teus números</h3>
+          <div class="lg-roi-grelha">
+            <div class="lg-roi-campo">
+              <label for="n-ticket">Valor médio de um cliente</label>
+              <span class="lg-roi-caixa"><input id="n-ticket" data-liga="ticket" inputmode="numeric" autocomplete="off" value="1.200"><i>€</i></span>
+              <input type="range" id="ticket" min="100" max="25000" step="100" value="1200" aria-label="Valor médio de um cliente">
+            </div>
+            <div class="lg-roi-campo">
+              <label for="n-fecho">Contactos que fechas</label>
+              <span class="lg-roi-caixa"><input id="n-fecho" data-liga="fecho" inputmode="numeric" autocomplete="off" value="20"><i>%</i></span>
+              <input type="range" id="fecho" min="5" max="60" step="1" value="20" aria-label="Contactos que fechas">
+            </div>
+            <div class="lg-roi-campo lg-roi-campo--largo">
+              <label for="n-cpl">Custo por contacto</label>
+              <span class="lg-roi-caixa"><input id="n-cpl" data-liga="cpl" inputmode="numeric" autocomplete="off" value="25"><i>€</i></span>
+              <input type="range" id="cpl" min="5" max="150" step="1" value="25" aria-label="Custo por contacto">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- direita: o resultado -->
+      <div class="lg-roi-dir">
+        <span class="lg-roi-brilho lg-roi-brilho--a" aria-hidden="true"></span>
+        <span class="lg-roi-brilho lg-roi-brilho--b" aria-hidden="true"></span>
+
+        <div class="lg-roi-bloco">
+          <span class="lg-roi-rotulo">Retorno por mês</span>
+          <p class="lg-roi-x"><b id="r-roas">9,6</b><span>x</span></p>
+          <div class="lg-roi-sob">
+            <p>Valor gerado por cada euro investido em anúncios.</p>
+            <p class="lg-roi-chip"><span>Custo por cliente</span><b id="r-cac">125&nbsp;€</b></p>
+          </div>
+        </div>
+
+        <div class="lg-roi-bloco lg-roi-barras" aria-hidden="true">
+          <div class="lg-roi-barra">
+            <div class="lg-roi-barra-cab"><span>Valor gerado</span><b id="r-receita">14.400&nbsp;€</b></div>
+            <div class="lg-roi-trilho"><i class="lg-roi-verde" id="b-receita" style="width:100%"></i></div>
+          </div>
+          <div class="lg-roi-barra">
+            <div class="lg-roi-barra-cab"><span>Investimento em anúncios</span><b id="r-invest">1.500&nbsp;€</b></div>
+            <div class="lg-roi-trilho"><i class="lg-roi-branco" id="b-invest" style="width:10%"></i></div>
+          </div>
+        </div>
+
+        <div class="lg-roi-bloco">
+          <h3 class="lg-roi-funil-t">Com <span id="r-orc-t">1.500&nbsp;€</span> por mês em anúncios</h3>
+          <ol class="lg-roi-funil">
+            <li><b id="r-orc">1.500&nbsp;€</b><span class="lg-roi-col"><i id="f-orc" style="--h:100%"></i></span><em>Investimento</em></li>
+            <li><b id="r-leads">60</b><span class="lg-roi-col"><i id="f-leads" style="--h:60%"></i></span><em>Contactos</em></li>
+            <li><b id="r-clientes">12</b><span class="lg-roi-col"><i class="lg-roi-verde" id="f-clientes" style="--h:30%"></i></span><em>Clientes</em></li>
+          </ol>
+        </div>
+
+        <p class="lg-roi-aviso" id="r-aviso" hidden>Com estes números os anúncios
           não se pagam. Nesse caso o problema não é a campanha &mdash; é a
           margem ou a taxa de fecho. Falamos sobre isso na chamada.</p>
-        <span class="lg-calc-espaco"></span>
-        <a class="lg-btn lg-btn--azul lg-btn--lg lg-btn--bloco" href="#agendar">Agendar Chamada Estratégica
+
+        <a class="lg-roi-btn" href="#agendar"><span>Agendar Chamada</span>
           <svg class="lg-seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="haste" d="M3 8h9"/><path class="ponta" d="M8.5 4l4 4-4 4"/></svg>
         </a>
       </div>
@@ -542,22 +577,29 @@
 
 <script>
 (function () {
-  var form = document.getElementById('calc');
-  if (!form) return;
+  var raiz = document.getElementById('calc');
+  if (!raiz) return;
   var ids = ['orcamento', 'cpl', 'fecho', 'ticket'];
   var c = {};
   ids.forEach(function (id) { c[id] = document.getElementById(id); });
+  var $ = function (id) { return document.getElementById(id); };
 
   // Separador de milhares à mão: o CLDR de pt-PT usa espaço e só agrupa a
   // partir das 5 casas (1200 sairia "1200"). O resto do site escreve 1.200&nbsp;€.
-  var eur = function (n) {
-    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '\u00a0€';
-  };
+  var mil = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+  var eur = function (n) { return mil(n) + ' €'; };
   var dec = function (n) { return n.toFixed(1).replace('.', ','); };
 
   function pinta(el) {
     var p = (el.value - el.min) / (el.max - el.min) * 100;
     el.style.setProperty('--p', p + '%');
+  }
+
+  // altura das colunas do funil: escala logarítmica, como no leadarc,
+  // para que 12 clientes ao lado de 60 contactos ainda se vejam
+  function altura(n, max) {
+    if (n <= 0) return 6;
+    return Math.max(10, Math.min(100, Math.log(n + 1) / Math.log(max + 1) * 100));
   }
 
   function calcular() {
@@ -566,22 +608,64 @@
     var leads = orc / cpl, clientes = leads * fecho, receita = clientes * ticket,
         cac = clientes >= 1 ? orc / clientes : 0, roas = receita / orc;
 
-    document.getElementById('c-orcamento').textContent = eur(orc);
-    document.getElementById('c-cpl').textContent = eur(cpl);
-    document.getElementById('c-fecho').textContent = Math.round(fecho * 100) + '%';
-    document.getElementById('c-ticket').textContent = eur(ticket);
+    $('c-orcamento').textContent = eur(orc);
+    $('r-roas').textContent = dec(roas);
+    $('r-cac').textContent = cac ? eur(cac) : '—';
+    $('r-receita').textContent = eur(receita);
+    $('r-invest').textContent = eur(orc);
+    var topo = Math.max(receita, orc);
+    $('b-receita').style.width = (receita / topo * 100) + '%';
+    $('b-invest').style.width = Math.max(2, orc / topo * 100) + '%';
 
-    document.getElementById('r-leads').textContent = Math.floor(leads);
-    document.getElementById('r-clientes').textContent = clientes < 1 ? dec(clientes) : Math.floor(clientes);
-    document.getElementById('r-cac').textContent = cac ? eur(cac) : '—';
-    document.getElementById('r-receita').textContent = eur(receita);
-    document.getElementById('r-roas').textContent = dec(roas) + 'x';
+    $('r-orc-t').textContent = eur(orc);
+    $('r-orc').textContent = eur(orc);
+    $('r-leads').textContent = Math.floor(leads);
+    $('r-clientes').textContent = clientes < 1 ? dec(clientes) : Math.floor(clientes);
+    $('f-leads').style.setProperty('--h', altura(leads, 2000) + '%');
+    $('f-clientes').style.setProperty('--h', altura(clientes, 2000) + '%');
+
     // quando a conta não fecha, dizemos que não fecha
-    document.getElementById('r-aviso').hidden = roas >= 1;
+    $('r-aviso').hidden = roas >= 1;
     ids.forEach(function (id) { pinta(c[id]); });
+    [].forEach.call(raiz.querySelectorAll('.lg-roi-atalhos button'), function (b) {
+      b.setAttribute('aria-pressed', +b.dataset.valor === orc ? 'true' : 'false');
+    });
   }
 
-  form.addEventListener('input', calcular);
+  // a barra escreve na caixa
+  function escreve(id) {
+    var caixa = raiz.querySelector('[data-liga="' + id + '"]');
+    if (caixa && document.activeElement !== caixa) {
+      caixa.value = id === 'fecho' ? c[id].value : mil(c[id].value);
+    }
+  }
+  ids.forEach(function (id) {
+    c[id].addEventListener('input', function () { escreve(id); calcular(); });
+  });
+
+  // a caixa escreve na barra (o valor fica dentro dos limites da barra)
+  [].forEach.call(raiz.querySelectorAll('[data-liga]'), function (caixa) {
+    var id = caixa.dataset.liga, barra = c[id];
+    caixa.addEventListener('input', function () {
+      var n = parseInt(caixa.value.replace(/\D/g, ''), 10);
+      if (isNaN(n)) return;
+      barra.value = Math.min(+barra.max, Math.max(+barra.min, n));
+      calcular();
+    });
+    caixa.addEventListener('blur', function () {
+      caixa.value = id === 'fecho' ? barra.value : mil(barra.value);
+    });
+    caixa.addEventListener('keydown', function (e) { if (e.key === 'Enter') caixa.blur(); });
+  });
+
+  [].forEach.call(raiz.querySelectorAll('.lg-roi-atalhos button'), function (b) {
+    b.addEventListener('click', function () {
+      c.orcamento.value = b.dataset.valor;
+      escreve('orcamento');
+      calcular();
+    });
+  });
+
   calcular();
 })();
 </script>
