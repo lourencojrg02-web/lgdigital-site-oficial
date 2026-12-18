@@ -63,13 +63,13 @@ h1,h2,h3,h4{margin:0;}
   --lg-line-2:rgba(0,0,0,.10);
   --lg-cross:rgba(0,0,0,.15);
 
-  /* #0091FF só em texto grande (títulos): com branco por cima dá 3,2:1.
-     Botões e links usam #0076D1, que passa os 4,5:1. */
-  --lg-azul:#0091FF;
-  --lg-azul-forte:#0076D1;
-  --lg-azul-hover:#0066B8;
-  --lg-azul-suave:rgba(0,145,255,.10);
-  --lg-azul-tinta:#EEF6FE;
+  /* desde 18/12/2026: o azul-marinho dos botões (#0137AF) em todas as letras
+     azuis (antes #0091FF, o azul do logo, e #0076D1). Branco por cima passa os 4,5:1. */
+  --lg-azul:#0137AF;
+  --lg-azul-forte:#0137AF;
+  --lg-azul-hover:#012880;
+  --lg-azul-suave:rgba(1,55,175,.10);
+  --lg-azul-tinta:#EEF3FF;
 
   --lg-escuro:#141414;
   --lg-preto:#0A0A0A;
