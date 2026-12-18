@@ -1649,3 +1649,16 @@ h1,h2,h3,h4{margin:0;}
 .lg-ai-garantias{gap:18px;}
 .lg-ai-garantias h3{margin:0 0 4px;font-size:16px;letter-spacing:-.01em;}
 .lg-ai-garantias p{margin:0;font-size:14.5px;line-height:1.55;color:var(--lg-text);}
+
+/* Cabeçalho da inicial e dos serviços: "Serviços" e "Resultados" à direita,
+   junto aos botões, como o leadarc (18/12/2026). Aparecem a partir dos 900px. */
+.lg-nav--dir .lg-nav-links{gap:0;margin-right:2px;}
+.lg-nav--dir .lg-nav-links a{display:inline-flex;align-items:center;height:32px;padding:0 11px;border-radius:10px;}
+@media(max-width:1199px){
+  .lg-nav--dir .lg-nav-links{display:flex;}
+  .lg-nav--dir .lg-burger{display:none;}
+}
+@media(max-width:899px){
+  .lg-nav--dir .lg-nav-links{display:none;}
+  .lg-nav--dir .lg-burger{display:inline-block;}
+}
