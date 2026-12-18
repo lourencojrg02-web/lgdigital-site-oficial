@@ -138,9 +138,11 @@ h1,h2,h3,h4{margin:0;}
 .lg-btn--dark{background:var(--lg-ink-2);color:#FAFAFA;border-color:var(--lg-ink-2);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 1px 2px rgba(0,0,0,.05);}
 .lg-btn--dark:hover{background:var(--lg-ink);border-color:var(--lg-ink);}
-.lg-btn--azul{background:var(--lg-azul-forte);color:#fff;border-color:var(--lg-azul-forte);
+/* botões azuis no azul-escuro dos botões de agendar (#0137AF) desde 18/12/2026;
+   as letras azuis continuam em --lg-azul */
+.lg-btn--azul{background:#0137AF;color:#fff;border-color:#0137AF;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 1px 2px rgba(0,0,0,.08);}
-.lg-btn--azul:hover{background:var(--lg-azul-hover);border-color:var(--lg-azul-hover);}
+.lg-btn--azul:hover{background:#012880;border-color:#012880;}
 .lg-btn--contorno{background:#fff;color:var(--lg-ink-2);border-color:var(--lg-line-2);
   box-shadow:0 1px 2px rgba(0,0,0,.04);}
 .lg-btn--contorno:hover{background:#FAFAFA;border-color:rgba(0,0,0,.18);}
@@ -1486,10 +1488,10 @@ h1,h2,h3,h4{margin:0;}
   background:rgba(239,68,68,.14);color:#FECACA;}
 .lg-roi-aviso[hidden]{display:none;}
 .lg-roi-btn{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:auto;
-  padding:14px 18px;border:1px solid #0D48DA;border-radius:11px;background:#0D48DA;color:#fff;
+  padding:14px 18px;border:1px solid #0137AF;border-radius:11px;background:#0137AF;color:#fff;
   font-size:15.5px;font-weight:600;text-decoration:none;box-shadow:0 10px 24px -12px rgba(13,72,218,.65);
   transition:background .15s;}
-.lg-roi-btn:hover{background:#0B3FC2;}
+.lg-roi-btn:hover{background:#012880;}
 .lg-roi-btn .lg-seta{width:16px;height:16px;}
 @media(min-width:640px){
   .lg-roi-esq,.lg-roi-dir{padding:28px 32px;}
