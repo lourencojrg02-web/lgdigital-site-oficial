@@ -1830,3 +1830,6 @@ h1,h2,h3,h4{margin:0;}
 .lg-eu-cta h2{margin:0;font-size:24px;line-height:1.2;letter-spacing:-.018em;}
 .lg-eu-cta p{margin:8px 0 20px;font-size:16px;color:var(--lg-subtle);}
 @media(max-width:480px){.lg-eu-cta{padding:20px;}.lg-eu-cta .lg-btn{width:100%;padding:0 12px;justify-content:center;}}
+.lg-lg-corpo .lg-eu-intro{margin-top:16px;}
+.lg-eu-intro p{margin:0;}
+.lg-eu-cta p + p{margin-top:-8px;}

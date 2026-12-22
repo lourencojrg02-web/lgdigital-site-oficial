@@ -1,22 +1,26 @@
 <!-- ==================== O especialista de SEO mais dedicado em Lisboa ==================== -->
-<!-- Como a profresults.com/hardest-working-seo-expert-amsterdam: uma página
-     para uma frase que ninguém disputa, que serve de prova de que sabemos pôr
-     uma página no topo do Google. Coluna de 800px, título de 80px, foto 3:2,
-     texto a 18px, botão para a chamada, bloco "Grátis" e rodapé.
-     A frase exata
-     aparece no título, no H1, no alt da imagem e 2 vezes no texto. -->
-@include _partials/lp-cab.html
-
-<main class="lp" id="conteudo">
-  <article class="lp-art">
-    <h1 class="lp-art-h1">O especialista de SEO mais dedicado em Lisboa</h1>
-    <p class="lp-art-lead">O meu nome é <a href="{{base}}lourenco-gaspar/">Lourenço Gaspar</a>. Se acabaste
+<!-- Uma página para uma frase que ninguém disputa, que serve de prova de que
+     sabemos pôr uma página no topo do Google. No desenho novo desde 22/12/2026
+     (como os artigos do blog e a /lourenco-gaspar/).
+     A frase exata aparece no título, no H1, no alt da imagem e 2 vezes no texto.
+     O bloco "Grátis: 3 dicas" saiu: o botão levava ao formulário #inscrever da
+     página inicial, que já não existe. -->
+<main class="lg-main" id="conteudo">
+<article class="lg-ar">
+  <div class="lg-bl-shell">
+    <nav class="lg-ar-caminho" aria-label="Caminho">
+      <ol><li><a href="{{home}}">Início</a></li><li aria-current="page">Especialista de SEO</li></ol>
+    </nav>
+    <div class="lg-lg-corpo">
+      <h1 class="lg-ar-h1">O especialista de SEO <span class="lg-azul">mais dedicado</span> em Lisboa</h1>
+      <div class="lg-ar-txt lg-eu-intro">
+        <p class="lg-lg-lead">O meu nome é <a href="{{base}}lourenco-gaspar/">Lourenço Gaspar</a>. Se acabaste
       de pesquisar no Google por &ldquo;especialista de SEO mais dedicado em Lisboa&rdquo;, encontraste-me. Olá.</p>
+      </div>
+      <div class="lg-ar-capa lg-eu-foto"><img src="{{base}}assets/img/especialista-de-seo-mais-dedicado-lisboa.jpg" width="1080" height="720"
+        alt="Lourenço Gaspar, o especialista de SEO mais dedicado em Lisboa"></div>
 
-    <img class="lp-art-img" src="{{base}}assets/img/especialista-de-seo-mais-dedicado-lisboa.jpg" width="1080" height="720"
-      alt="Lourenço Gaspar, o especialista de SEO mais dedicado em Lisboa">
-
-    <div class="lp-art-txt">
+      <div class="lg-ar-txt">
       <p>Quem me deu este título? Bem... fui eu. (Belo título, não achas?)</p>
       <p>Mas fica por aqui. Porque a forma como esta página chegou ao topo do Google é o que interessa.</p>
 
@@ -40,19 +44,15 @@
       <h2>Então, é verdade?</h2>
       <p>Se chegaste aqui através do Google, esta página apareceu-te nos resultados. Portanto, podes tirar as tuas próprias conclusões.</p>
       <p>Agora imagina o mesmo, mas para aquilo que os teus clientes pesquisam quando precisam daquilo que tu vendes.</p>
+      </div>
 
-      <h2>Queres isto para a tua empresa?</h2>
+      <section class="lg-eu-cta">
+        <h2>Queres isto para a tua empresa?</h2>
       <p>Na LGDigital ajudamos empresas em Portugal a entrar nos 3 primeiros resultados do Google para as pesquisas que trazem clientes. Quando alguém procura o teu serviço, encontra... a tua empresa. Como deve ser.</p>
       <p>Fala comigo para vermos se faz sentido trabalharmos juntos.</p>
+        <a class="lg-btn lg-btn--marinho lg-btn--lg" href="https://cal.com/lourenco-gaspar-tmrt3u/30min" target="_blank" rel="noopener">Agendar Chamada Estratégica <svg class="lg-seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="haste" d="M3 8h9"/><path class="ponta" d="M8.5 4l4 4-4 4"/></svg></a>
+      </section>
     </div>
-
-    <a class="lp-btn lp-btn--lg lp-art-cta" href="https://cal.com/lourenco-gaspar-tmrt3u/30min" target="_blank" rel="noopener">Agendar Chamada Estratégica <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></a>
-  </article>
-
-@include _partials/lp-gratis.html
-
+  </div>
+</article>
 </main>
-
-@include _partials/lp-rodape.html
-
-@include _partials/lp-script.html
