@@ -286,7 +286,7 @@ PAGES = [
     # Página pessoal (abre a partir do cartão da equipa na /landing-page).
     # Fica no Google: serve para quem pesquisa o nome do Lourenço.
     dict(out="lourenco-gaspar/index.html", src="lourenco-gaspar", base="../", home="../",
-         body="tema-landing", css="landing.css", fontes=FONTES_INTER, cor="#EFEBE5",
+         body="tema-home",   # desenho novo desde 22/12/2026
          nome="Lourenço Gaspar", head=PESSOA_LD,
          title="Lourenço Gaspar | Fundador da LGDigital, Agência de Marketing Digital em Lisboa",
          desc="Lourenço Gaspar é o fundador da LGDigital, uma agência de marketing digital em Lisboa. Ajuda empresas de serviços e negócios locais a conseguir mais clientes com Google Ads, Meta Ads e SEO."),
