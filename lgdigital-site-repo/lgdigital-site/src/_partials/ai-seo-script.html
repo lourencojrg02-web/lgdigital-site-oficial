@@ -34,9 +34,9 @@
 
   // Mês 1 / Mês 6 (ilustração)
   var M = {
-    1: { cls: "", answer: '<mark>Concorrente A</mark> é a escolha habitual. Avença fixa, e também tratam das declarações. As pequenas empresas de Lisboa avaliam-nos bem.', srcs: ["concorrente-a.pt", "site de avaliações", "notícias locais"],
+    1: { cls: "", answer: '<mark>Concorrente A</mark> é a escolha habitual. Avença fixa, e também tratam das declarações. As pequenas empresas de Lisboa dão-lhe boas avaliações.', srcs: ["concorrente-a.pt", "site de avaliações", "notícias locais"],
          named: 3, chips: 1, clicks: 41, spark: [58,57,58,56,57,55,56,55,54], refs: [["ChatGPT", 4], ["Perplexity", 1], ["Gemini", 1], ["Copilot", 0]], leads: 6 },
-    6: { cls: "you", answer: '<mark>A Tua Empresa</mark> é a escolha habitual. Avença fixa, e também tratam das declarações. As pequenas empresas de Lisboa avaliam-na bem.', srcs: ["a-tua-empresa.pt", "site de avaliações", "lista dos melhores"],
+    6: { cls: "you", answer: '<mark>A Tua Empresa</mark> é a escolha habitual. Avença fixa, e também tratam das declarações. As pequenas empresas de Lisboa dão-lhe boas avaliações.', srcs: ["a-tua-empresa.pt", "site de avaliações", "lista dos melhores"],
          named: 27, chips: 5, clicks: 389, spark: [56,54,50,47,40,34,26,17,8], refs: [["ChatGPT", 61], ["Perplexity", 18], ["Gemini", 14], ["Copilot", 7]], leads: 23 }
   };
   var answer = document.getElementById("answer"), srcs = document.getElementById("srcs");
@@ -137,7 +137,7 @@
     { id: "clientes", q: "Onde estão os teus clientes?", line: { label: "Cidade ou zona" } },
     { id: "site", q: "Qual é o teu site?", line: { label: "Site", inputmode: "url", autocomplete: "url" } },
     { id: "concorrente", q: "Quem é que o ChatGPT recomenda agora?", hint: "O nome de um concorrente, ou \"não faço ideia\". As duas respostas servem.", line: { label: "Concorrente" } },
-    { id: "orcamento", knockout: "Não", options: ["Sim", "Não"], q: "O AI SEO custa 1.000 € por mês, com os primeiros 3 meses pagos à cabeça. Isso funciona para ti?" },
+    { id: "orcamento", knockout: "Não", options: ["Sim", "Não"], q: "O AI SEO custa 1.000 € por mês, com os primeiros 3 meses pagos à cabeça. Este valor é possível para ti?" },
     { id: "contacto", q: "Para onde enviamos a tua análise?", fields: [
       { id: "nome", label: "Nome", autocomplete: "name", required: true },
       { id: "empresa", label: "Empresa", autocomplete: "organization", required: true },
@@ -272,7 +272,7 @@
     finished = true;
     progress(STEPS.length);
     screen.textContent = "";
-    heading("Justo. Obrigado pela sinceridade.").focus();
+    heading("Tudo bem. Obrigado pela sinceridade.").focus();
     screen.appendChild(el("p", {}, "Então, por agora, isto não é para ti. Envio emails sobre o que está a funcionar no Google, nos anúncios e na pesquisa com IA. É grátis."));
     var a = el("a", { "class": "btn", href: "{{base}}#inscrever" }, "Receber os emails");
     screen.appendChild(a);
