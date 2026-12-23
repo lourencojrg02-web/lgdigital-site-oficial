@@ -313,10 +313,10 @@ PAGES = [
          body="tema-home", noindex=True,
          nome="SEO Local", title="MELHOR Agência de SEO Local em Lisboa - se procuras SEO local ou subir no Google Maps perto de mim - a LGDigital põe a tua empresa no top 3 do Google Maps",
          desc="Quando alguém na tua zona procura aquilo que tu fazes, deve encontrar-te a ti. SEO local feito pela LGDigital, em Lisboa. Sem fidelização."),
-    # AI SEO: desenho da página inicial desde 18/12/2026 (a /lisboa/ai-seo/ continua
-    # com o desenho anterior, em src/_partials/ai-seo-*.html)
+    # AI SEO: desenho próprio (src/_partials/ai-seo-*.html), partilhado com a
+    # /lisboa/ai-seo/. Voltou a este desenho em 23/12/2026, a pedido do Lourenço
     dict(out="servicos/ai-seo/index.html", src="servico-ai-seo", base="../../", home="../../",
-         body="tema-home", noindex=True,
+         noindex=True, css="ai-seo.css", fontes=FONTES_AI, cor="#f7f2ea",
          nome="AI SEO", title="A Tua Empresa Recomendada pelo ChatGPT | LGDigital",
          desc="Quando os teus clientes perguntam ao ChatGPT, ao Gemini ou à IA do Google a quem ligar, trabalhamos para a resposta seres tu. 1.000 € por mês. Análise de IA grátis primeiro."),
 
