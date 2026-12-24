@@ -702,7 +702,7 @@
     screen.textContent = "";
     heading("Tudo bem. Obrigado pela sinceridade.").focus();
     screen.appendChild(el("p", {}, "Então, por agora, isto não é para ti. Envio emails sobre o que está a funcionar no Google, nos anúncios e na pesquisa com IA. É grátis."));
-    var a = el("a", { "class": "btn", href: "../../#inscrever" }, "Receber os emails");
+    var a = el("a", { "class": "btn", href: "../../newsletter/" }, "Receber os emails");
     screen.appendChild(a);
     send("nao-qualificado");   // só para o Lourenço ler; quem visita não perde nada
   }
