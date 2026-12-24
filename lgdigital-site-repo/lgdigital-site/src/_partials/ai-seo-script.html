@@ -280,7 +280,7 @@
     screen.appendChild(el("p", {}, "Então, por agora, isto não é para ti. Envio emails sobre o que está a funcionar no Google, nos anúncios e na pesquisa com IA. É grátis."));
     var a = el("a", { "class": "btn", href: "{{base}}newsletter/" }, "Receber os emails");
     screen.appendChild(a);
-    send("nao-qualificado");   // só para o Lourenço ler; quem visita não perde nada
+    // quem responde "Não" ao preço não é enviado para o webhook (24/12/2026)
   }
 
   function open(prefill) {
