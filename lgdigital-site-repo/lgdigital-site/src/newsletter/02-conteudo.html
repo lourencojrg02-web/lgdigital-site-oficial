@@ -1,0 +1,58 @@
+<!-- ==================== NEWSLETTER ==================== -->
+<!-- Página de inscrição por email (24/12/2026), no desenho da página inicial.
+     O email vai para o mesmo webhook do Make das caixas de email da inicial,
+     com tipo=newsletter para se distinguir. -->
+<main class="lg-main" id="conteudo">
+<section class="lg-hero lg-nl" id="inicio">
+  <div class="lg-hero-fundo" aria-hidden="true"></div>
+  <div class="lg-wrap">
+    <div class="lg-fundador">
+      <img src="{{base}}assets/img/lourenco-gaspar.jpg" width="26" height="26" alt="">
+      <span>Newsletter do Lourenço Gaspar</span>
+    </div>
+    <h1 class="lg-h1">Aprende a conseguir <span class="lg-azul">mais clientes</span> para a tua empresa.</h1>
+    <p class="lg-lede">Recebe no teu email o que está a funcionar no Google,
+      nos anúncios e na pesquisa com IA. Para donos de empresas de serviços.</p>
+
+    <div id="nl-caixa">
+      <form class="lg-email lg-email--hero" id="nl-form" novalidate>
+        <label class="lg-sr" for="nl-email">O teu email</label>
+        <input id="nl-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="O teu email" required>
+        <button class="lg-btn lg-btn--marinho" type="submit">Quero receber</button>
+      </form>
+      <p class="lg-email-erro" id="nl-erro" role="alert" hidden></p>
+      <p class="lg-hero-nota">É grátis e sais quando quiseres. <a href="{{base}}pp/">Política de privacidade</a>.</p>
+    </div>
+    <div class="lg-nl-feito" id="nl-feito" tabindex="-1" hidden>
+      <h2>Estás inscrito.</h2>
+      <p>Vais receber os próximos emails em <b id="nl-qual"></b>.</p>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+(function () {
+  var WEBHOOK = "https://hook.eu1.make.com/9oqqrsfvlbntmd4332uip1ga45x51a0v";
+  var f = document.getElementById("nl-form"), campo = document.getElementById("nl-email"),
+      erro = document.getElementById("nl-erro");
+  campo.addEventListener("input", function () { erro.hidden = true; f.classList.remove("lg-email--erro"); });
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = campo.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      erro.textContent = email ? "Este email não parece estar certo." : "Escreve o teu email.";
+      erro.hidden = false; f.classList.add("lg-email--erro"); campo.focus();
+      return;
+    }
+    try {
+      fetch(WEBHOOK, { method: "POST", mode: "no-cors", keepalive: true,
+        body: new URLSearchParams({ email: email, tipo: "newsletter", pagina: location.href,
+          enviado: new Date().toISOString() }) }).catch(function () {});
+    } catch (x) {}
+    document.getElementById("nl-qual").textContent = email;
+    document.getElementById("nl-caixa").hidden = true;
+    var feito = document.getElementById("nl-feito");
+    feito.hidden = false; feito.focus();
+  });
+})();
+</script>

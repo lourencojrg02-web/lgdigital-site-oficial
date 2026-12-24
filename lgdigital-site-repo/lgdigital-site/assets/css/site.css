@@ -1875,3 +1875,9 @@ h1,h2,h3,h4{margin:0;}
   .lg-mu-lista h3{font-size:22px;}
   .lg-mu-lista p{font-size:16.5px;}
 }
+
+/* ---------- /newsletter/ ---------- */
+.lg-nl{min-height:calc(100svh - var(--lg-header));display:grid;align-items:center;}
+.lg-nl-feito{max-width:440px;margin:30px auto 0;padding:22px;background:#fff;border:1px solid var(--lg-line);border-radius:var(--lg-raio);outline:0;}
+.lg-nl-feito h2{margin:0 0 6px;font-size:22px;}
+.lg-nl-feito p{margin:0;overflow-wrap:anywhere;}

@@ -264,6 +264,12 @@ PAGES = [
                         "2026-11-11")),
 
     # Contactos: informações do negócio (NAP), email, chamada, redes e mapa
+    # Newsletter: inscrição por email (24/12/2026)
+    dict(out="newsletter/index.html", src="newsletter", base="../", home="../",
+         body="tema-home", noindex=True, nome="Newsletter",
+         title="Newsletter | LGDigital",
+         desc="Recebe no teu email o que está a funcionar no Google, nos anúncios e na pesquisa com IA. Para donos de empresas de serviços. É grátis."),
+
     dict(out="contactos/index.html", src="contactos", base="../", home="../",
          body="tema-home",   # desenho novo desde 18/12/2026
          nome="Contactos",
