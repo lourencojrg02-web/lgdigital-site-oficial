@@ -1869,4 +1869,9 @@ h1,h2,h3,h4{margin:0;}
 @media(min-width:900px){
   .lg-mu{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:stretch;}
   .lg-mu-lado{height:auto;min-height:680px;align-items:center;padding:0;}
+  .lg-mu-lista{display:flex;flex-direction:column;justify-content:center;}
+  .lg-mu-lista li{padding:28px 0;gap:20px;}
+  .lg-mu-icone svg{width:26px;height:26px;}
+  .lg-mu-lista h3{font-size:22px;}
+  .lg-mu-lista p{font-size:16.5px;}
 }
