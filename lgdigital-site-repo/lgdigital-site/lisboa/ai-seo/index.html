@@ -424,11 +424,11 @@
 
 <script>
 /* AI SEO: o mesmo comportamento da profresults.com/services/ai-seo, em português.
-   O formulário envia para o webhook do Make (WEBHOOK_ANALISE_IA). Enquanto estiver vazio,
+   O formulário envia para o webhook do Make (WEBHOOK_ANALISE_IA). Se ficar vazio,
    no fim manda marcar chamada no Cal.com, para não se perder o contacto. */
 (function () {
-  // webhook do Make que recebe as análises de IA grátis (o Lourenço manda o endereço)
-  var WEBHOOK_ANALISE_IA = '';
+  // webhook do Make que recebe as análises de IA grátis (24/12/2026)
+  var WEBHOOK_ANALISE_IA = 'https://hook.eu2.make.com/73bfegvtbeeb404xiopk27muuutpdxft';
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function milhares(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
 
