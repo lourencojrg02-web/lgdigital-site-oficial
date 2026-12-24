@@ -13,13 +13,17 @@
   function onScrollTop() { top.classList.toggle("solid", window.scrollY > 40); }
   window.addEventListener("scroll", onScrollTop, { passive: true }); onScrollTop();
 
-  // Topo: escreve os nomes das IAs
+  // Topo: escreve os nomes das IAs e troca o logótipo ao lado
   var NAMES = ["ChatGPT", "Gemini", "Google", "Perplexity", "Claude", "Copilot"];
-  var nameEl = document.getElementById("aiName");
+  var nameEl = document.getElementById("aiName"), logoEl = document.getElementById("aiLogo");
+  function setLogo(n) {
+    logoEl.querySelector("use").setAttribute("href", "#ia-" + n.toLowerCase());
+    logoEl.classList.remove("troca"); void logoEl.offsetWidth; logoEl.classList.add("troca");
+  }
   if (!reduce) {
     var ni = 0, ci = NAMES[0].length, del = true;
     (function type() {
-      if (del) { ci--; if (ci <= 0) { del = false; ni = (ni + 1) % NAMES.length; } }
+      if (del) { ci--; if (ci <= 0) { del = false; ni = (ni + 1) % NAMES.length; setLogo(NAMES[ni]); } }
       else { ci++; if (ci >= NAMES[ni].length) { del = true; nameEl.textContent = NAMES[ni]; return setTimeout(type, 2200); } }
       nameEl.textContent = NAMES[ni].slice(0, Math.max(ci, 0));
       setTimeout(type, del ? 45 : 85);
