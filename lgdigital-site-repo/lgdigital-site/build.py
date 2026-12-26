@@ -192,6 +192,13 @@ PAGES = [
          title="MELHOR Agência de Marketing Digital em Lisboa | LGDigital | Estás à procura de uma agência de marketing digital para Meta Ads, Google Ads ou SEO local? Colocamos a tua empresa no topo do Google",
          desc="Agência de marketing digital em Lisboa. Mais clientes para a tua empresa de serviços com SEO, SEO local, AI SEO, Google Ads e Meta Ads, sem depender do passa-palavra."),
 
+    # Versão inglesa da inicial (25/12/2026). Fonte: src/en, secção a secção
+    # como src/inicio. Só esta página existe em inglês.
+    dict(out="en/index.html", src="en", base="../", home="", body="tema-home", lang="en",
+         nome="Home", og_alt="LGDigital, digital marketing agency in Lisbon",
+         title="Digital Marketing Agency in Lisbon | LGDigital",
+         desc="Digital marketing agency in Lisbon, Portugal. More clients for your service business with SEO, local SEO, AI SEO, Google Ads and Meta Ads, without relying on word of mouth."),
+
     # SEO Local / top 3 no Google Maps (como a profresults.com/gbp). Abre a
     # partir do botão da /obrigado/.
     dict(out="gbp/index.html", src="gbp", base="../", home="../",
@@ -549,18 +556,16 @@ for _slug, _titulo, _resumo, _data in BLOG:
                        imagem="assets/img/blog/%s.jpg" % _slug, tipo="BlogPosting")))
 
 HEAD = """<!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 {robots}<link rel="canonical" href="{canonical}">
-<link rel="alternate" hreflang="pt-PT" href="{canonical}">
-<link rel="alternate" hreflang="x-default" href="{canonical}">
-<meta property="og:type" content="website">
+{hreflang}<meta property="og:type" content="website">
 <meta property="og:site_name" content="LGDigital">
-<meta property="og:locale" content="pt_PT">
+<meta property="og:locale" content="{locale}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canonical}">
@@ -742,7 +747,7 @@ def jsonld_para(pg, body):
                        "@id": SITE + "/#site", "url": SITE + "/", "name": "LGDigital",
                        "inLanguage": "pt-PT",
                        "publisher": {"@id": SITE + "/#organizacao"}})
-    else:
+    elif pg.get("lang") != "en":   # a versão inglesa só leva o FAQ (os outros dados são em português)
         # páginas locais (/lisboa/ e /lisboa/<zona ou serviço>/): a mesma empresa,
         # com a zona que a página serve em areaServed
         if pg["out"].startswith(("lisboa/", "contactos/")):
@@ -782,6 +787,14 @@ def jsonld_para(pg, body):
                      % json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in blocos) + "\n"
 
 
+def hreflang(pg, canonical):
+    """A inicial e a versão inglesa (/en/) apontam uma para a outra; o resto só tem português."""
+    linhas = [("pt-PT", canonical), ("x-default", canonical)]
+    if pg["out"] in ("index.html", "en/index.html"):
+        linhas = [("pt-PT", SITE + "/"), ("en", SITE + "/en/"), ("x-default", SITE + "/")]
+    return "".join('<link rel="alternate" hreflang="%s" href="%s">\n' % x for x in linhas)
+
+
 def head_for(pg, styles, base, jsonld=""):
     canonical = SITE + "/" + pg["out"].replace("index.html", "")
     extra = pg.get("head", "")
@@ -790,6 +803,8 @@ def head_for(pg, styles, base, jsonld=""):
         og_img=SITE + "/" + pg.get("og", "assets/img/og.png"),
         og_w=pg.get("og_tam", (1200, 630))[0], og_h=pg.get("og_tam", (1200, 630))[1],
         og_alt=html.escape(pg.get("og_alt", "LGDigital — anúncios que trazem clientes")),
+        lang=pg.get("lang", "pt-PT"), locale="en_GB" if pg.get("lang") == "en" else "pt_PT",
+        hreflang=hreflang(pg, canonical),
         robots=('<meta name="robots" content="noindex, nofollow">\n' if pg.get("noindex")
                 else '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">\n'),
         styles=styles, pixel=PIXEL if PIXEL_ID else "",
