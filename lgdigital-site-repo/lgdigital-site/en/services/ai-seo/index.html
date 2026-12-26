@@ -315,9 +315,8 @@
   <div class="wrap">
     <div class="pricegrid">
       <div class="rv">
-        <p class="was" id="was">When we take care of everything, prices start at</p>
-        <div class="launch" id="launch" hidden><span class="tag">AI SEO only</span><s>&euro;4,000 a month</s></div>
-        <div class="amount" aria-live="off"><sup>&euro;</sup><span id="amount">4,000</span></div>
+        <div class="launch"><span class="tag">AI SEO only</span></div>
+        <div class="amount"><sup>&euro;</sup><span>1,000</span></div>
         <p class="per">per month</p>
         <p class="terms">First 3 months paid upfront (&euro;3,000). After that, month to month. Stop whenever you want. Every page we make is yours to keep.</p>
         <div class="buy"><button class="btn" type="button" data-open>Get started<svg class="i"><use href="#i-arrow"/></svg></button><small>Free AI audit first.</small></div>
@@ -351,7 +350,7 @@
       <details><summary><span class="fi k3"><svg class="i"><use href="#i-wrench"/></svg></span>We already have someone doing our SEO.<svg class="i plus"><use href="#i-plus"/></svg></summary><p>Keep them. They work on Google. We work on what ChatGPT, Gemini and Google's AI read about you. The two don't get in each other's way.</p></details>
       <details><summary><span class="fi k1"><svg class="i"><use href="#i-users"/></svg></span>Who will I work with?<svg class="i plus"><use href="#i-plus"/></svg></summary><p>Me and my team, in Lisbon. You get updates on WhatsApp or by email, whichever you prefer.</p></details>
       <details><summary><span class="fi k2"><svg class="i"><use href="#i-cal"/></svg></span>What happens after the three months?<svg class="i plus"><use href="#i-plus"/></svg></summary><p>It carries on month to month. Stop whenever you want. Everything we build stays on your website and keeps working.</p></details>
-      <details><summary><span class="fi k3"><svg class="i"><use href="#i-files"/></svg></span>Is this the same as your other services?<svg class="i plus"><use href="#i-plus"/></svg></summary><p>No, it's different. Our done-for-you ads and SEO start at &euro;4,000 a month. This is just the AI part, for &euro;1,000.</p></details>
+      <details><summary><span class="fi k3"><svg class="i"><use href="#i-files"/></svg></span>Is this the same as your other services?<svg class="i plus"><use href="#i-plus"/></svg></summary><p>No, it's different. Ads and SEO are separate services, each from &euro;1,000 a month. This one covers just the AI part and costs &euro;1,000 a month.</p></details>
     </div>
   </div>
 </section>
@@ -498,20 +497,6 @@
   if (desk.addEventListener) desk.addEventListener("change", sizeHow);
   sizeHow();
   window.addEventListener("load", sizeHow);
-
-  // Preço: conta do preço do trabalho feito por nós até ao AI SEO
-  var amt = document.getElementById("amount"), counted = false;
-  var priceIO = new IntersectionObserver(function (es) {
-    if (!es[0].isIntersecting || counted) return;
-    counted = true; priceIO.disconnect();
-    function fin() { amt.textContent = "1,000"; document.getElementById("was").hidden = true; document.getElementById("launch").hidden = false; }
-    if (reduce) return fin();
-    setTimeout(function () {
-      var t0 = null;
-      (function step(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / 1400, 1); var v = Math.round((4000 - 3000 * (1 - Math.pow(1 - p, 3))) / 10) * 10; amt.textContent = milhares(v); if (p < 1) requestAnimationFrame(step); else fin(); })(performance.now());
-    }, 500);
-  }, { threshold: .5 });
-  priceIO.observe(amt);
 
   // Caixa do fim: exemplos a escrever-se sozinhos
   var askIn = document.getElementById("ask-for");

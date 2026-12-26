@@ -107,20 +107,6 @@
   sizeHow();
   window.addEventListener("load", sizeHow);
 
-  // Preço: conta do preço do trabalho feito por nós até ao AI SEO
-  var amt = document.getElementById("amount"), counted = false;
-  var priceIO = new IntersectionObserver(function (es) {
-    if (!es[0].isIntersecting || counted) return;
-    counted = true; priceIO.disconnect();
-    function fin() { amt.textContent = "1.000"; document.getElementById("was").hidden = true; document.getElementById("launch").hidden = false; }
-    if (reduce) return fin();
-    setTimeout(function () {
-      var t0 = null;
-      (function step(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / 1400, 1); var v = Math.round((4000 - 3000 * (1 - Math.pow(1 - p, 3))) / 10) * 10; amt.textContent = milhares(v); if (p < 1) requestAnimationFrame(step); else fin(); })(performance.now());
-    }, 500);
-  }, { threshold: .5 });
-  priceIO.observe(amt);
-
   // Caixa do fim: exemplos a escrever-se sozinhos
   var askIn = document.getElementById("ask-for");
   var EX = ["melhor canalizador em Lisboa", "contabilista para a minha padaria no Porto", "quem repara esquentadores depressa em Almada", "dentista aberto até tarde em Braga"];

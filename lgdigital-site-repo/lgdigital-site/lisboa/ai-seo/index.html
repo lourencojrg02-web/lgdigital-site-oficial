@@ -114,7 +114,7 @@
   <div class="wrap">
     <h1><span class="sr">AI SEO em Lisboa: </span>A tua empresa<br>recomendada pelo<br><span class="ai"><i id="aiLogo" aria-hidden="true"><svg><use href="#ia-chatgpt"/></svg></i><span id="aiName">ChatGPT</span><span class="caret" aria-hidden="true"></span></span></h1>
 <!-- AI SEO: resto da página, depois do H1 (igual à profresults.com/services/ai-seo,
-     pedido do Lourenço, 04/12/2026). Preço como o da Prof: conta de 4.000 € a 1.000 €,
+     pedido do Lourenço, 04/12/2026). Preço fixo de 1.000 € por mês,
      primeiros 3 meses à cabeça (escolha do Lourenço, 04/12/2026).
      "Testamos em nós primeiro": resposta real do Modo IA do Google, lida na sexta-feira,
      4 de dezembro de 2026, para "especialista de SEO mais dedicado em Lisboa" (cita
@@ -338,9 +338,8 @@
   <div class="wrap">
     <div class="pricegrid">
       <div class="rv">
-        <p class="was" id="was">Quando tratamos de tudo, os preços começam nos</p>
-        <div class="launch" id="launch" hidden><span class="tag">Só o AI SEO</span><s>4.000&nbsp;&euro; por mês</s></div>
-        <div class="amount" aria-live="off"><sup>&euro;</sup><span id="amount">4.000</span></div>
+        <div class="launch"><span class="tag">Só o AI SEO</span></div>
+        <div class="amount"><sup>&euro;</sup><span>1.000</span></div>
         <p class="per">por mês</p>
         <p class="terms">Primeiros 3 meses pagos à cabeça (3.000&nbsp;&euro;). Depois, mês a mês. Paras quando quiseres. Todas as páginas que fazemos ficam tuas.</p>
         <div class="buy"><button class="btn" type="button" data-open>Começar<svg class="i"><use href="#i-arrow"/></svg></button><small>Análise de IA grátis primeiro.</small></div>
@@ -375,7 +374,7 @@
       <details><summary><span class="fi k3"><svg class="i"><use href="#i-wrench"/></svg></span>Já temos alguém a tratar do SEO.<svg class="i plus"><use href="#i-plus"/></svg></summary><p>Mantém-no. Ele trabalha no Google. Nós trabalhamos no que o ChatGPT, o Gemini e a IA do Google leem sobre ti. Não se atropelam.</p></details>
       <details><summary><span class="fi k1"><svg class="i"><use href="#i-users"/></svg></span>Com quem vou trabalhar?<svg class="i plus"><use href="#i-plus"/></svg></summary><p>Comigo e com a minha equipa, em Lisboa. Recebes as novidades por WhatsApp ou por email, como preferires.</p></details>
       <details><summary><span class="fi k2"><svg class="i"><use href="#i-cal"/></svg></span>O que acontece depois dos três meses?<svg class="i plus"><use href="#i-plus"/></svg></summary><p>Continua mês a mês. Paras quando quiseres. Tudo o que construímos fica no teu site e continua a funcionar.</p></details>
-      <details><summary><span class="fi k3"><svg class="i"><use href="#i-files"/></svg></span>É o mesmo que os vossos outros serviços?<svg class="i plus"><use href="#i-plus"/></svg></summary><p>É diferente. Os anúncios e o SEO feitos por nós começam nos 4.000&nbsp;&euro; por mês. Este é só a parte da IA, por 1.000&nbsp;&euro;.</p></details>
+      <details><summary><span class="fi k3"><svg class="i"><use href="#i-files"/></svg></span>É o mesmo que os vossos outros serviços?<svg class="i plus"><use href="#i-plus"/></svg></summary><p>É diferente. Os anúncios e o SEO são serviços à parte, a partir de 1.000&nbsp;&euro; por mês cada um. Este trata só da parte da IA e custa 1.000&nbsp;&euro; por mês.</p></details>
     </div>
   </div>
 </section>
@@ -534,20 +533,6 @@
   if (desk.addEventListener) desk.addEventListener("change", sizeHow);
   sizeHow();
   window.addEventListener("load", sizeHow);
-
-  // Preço: conta do preço do trabalho feito por nós até ao AI SEO
-  var amt = document.getElementById("amount"), counted = false;
-  var priceIO = new IntersectionObserver(function (es) {
-    if (!es[0].isIntersecting || counted) return;
-    counted = true; priceIO.disconnect();
-    function fin() { amt.textContent = "1.000"; document.getElementById("was").hidden = true; document.getElementById("launch").hidden = false; }
-    if (reduce) return fin();
-    setTimeout(function () {
-      var t0 = null;
-      (function step(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / 1400, 1); var v = Math.round((4000 - 3000 * (1 - Math.pow(1 - p, 3))) / 10) * 10; amt.textContent = milhares(v); if (p < 1) requestAnimationFrame(step); else fin(); })(performance.now());
-    }, 500);
-  }, { threshold: .5 });
-  priceIO.observe(amt);
 
   // Caixa do fim: exemplos a escrever-se sozinhos
   var askIn = document.getElementById("ask-for");
