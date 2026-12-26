@@ -1881,3 +1881,14 @@ h1,h2,h3,h4{margin:0;}
 .lg-nl-feito{max-width:440px;margin:30px auto 0;padding:22px;background:#fff;border:1px solid var(--lg-line);border-radius:var(--lg-raio);outline:0;}
 .lg-nl-feito h2{margin:0 0 6px;font-size:22px;}
 .lg-nl-feito p{margin:0;overflow-wrap:anywhere;}
+
+/* ---------- switch de idioma PT/EN no cabeçalho ---------- */
+.lg-idioma{display:inline-flex;align-items:center;flex:none;height:36px;padding:3px;border-radius:999px;background:rgba(0,0,0,.06);transition:background-color .3s;}
+.lg-idioma > *{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:30px;padding:0 9px;border-radius:999px;
+  font-size:13px;font-weight:600;line-height:1;color:var(--lg-subtle);text-decoration:none;transition:color .15s,background-color .3s;}
+.lg-idioma a:hover{color:var(--lg-ink);}
+.lg-idioma a:focus-visible{outline:2px solid #0D48DA;outline-offset:1px;}
+.lg-idioma [aria-current]{background:#fff;color:var(--lg-ink);box-shadow:0 1px 3px rgba(0,0,0,.16);}
+.lg-header--escuro .lg-idioma{background:rgba(255,255,255,.12);}
+.lg-header--escuro .lg-idioma a{color:rgba(255,255,255,.72);}
+.lg-header--escuro .lg-idioma a:hover{color:#fff;}
