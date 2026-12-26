@@ -199,6 +199,33 @@ PAGES = [
          title="Digital Marketing Agency in Lisbon | LGDigital",
          desc="Digital marketing agency in Lisbon, Portugal. More clients for your service business with SEO, local SEO, AI SEO, Google Ads and Meta Ads, without relying on word of mouth."),
 
+    # Páginas de serviço em inglês (26/12/2026). Fontes: src/en-<serviço>, com as
+    # secções comuns de src/en. Fora do Google, como as portuguesas em /servicos/.
+    dict(out="en/services/google-ads/index.html", src="en-google-ads", base="../../../", home="../../",
+         body="tema-home", noindex=True, lang="en", og_alt="LGDigital, digital marketing agency in Lisbon",
+         nome="Google Ads", title="Google Ads Agency in Lisbon | Ads That Bring You Clients | LGDigital",
+         desc="Google Ads that bring you clients. LGDigital, a marketing agency in Lisbon, takes care of everything for you. From €1,000 a month."),
+    dict(out="en/services/meta-ads/index.html", src="en-meta-ads", base="../../../", home="../../",
+         body="tema-home", noindex=True, lang="en", og_alt="LGDigital, digital marketing agency in Lisbon",
+         nome="Meta Ads", title="Meta Ads Agency in Lisbon | Facebook and Instagram Ads | LGDigital",
+         desc="Facebook and Instagram ads that bring you clients. Done for you. No lock-in. From €1,000 a month."),
+    dict(out="en/services/local-seo/index.html", src="en-seo-local", base="../../../", home="../../",
+         body="tema-home", noindex=True, lang="en", og_alt="LGDigital, digital marketing agency in Lisbon",
+         nome="Local SEO", title="Local SEO Agency in Lisbon | Get Into the Google Maps Top 3 | LGDigital",
+         desc="When someone in your area searches for what you do, they should find you. Local SEO done by LGDigital, in Lisbon. No lock-in."),
+    dict(out="en/services/seo/index.html", src="en-seo", base="../../../", home="../../",
+         body="tema-home", noindex=True, lang="en", og_alt="LGDigital, digital marketing agency in Lisbon",
+         nome="SEO", title="SEO Agency in Lisbon | Show Up on Google Without Paying per Click | LGDigital",
+         desc="Show up on Google without paying for every click. SEO done for you. No lock-in."),
+    dict(out="en/services/website/index.html", src="en-website", base="../../../", home="../../",
+         body="tema-home", noindex=True, lang="en", og_alt="LGDigital, digital marketing agency in Lisbon",
+         nome="Websites", title="Websites in Lisbon | A Website That Makes the Phone Ring | LGDigital",
+         desc="Fast, clear websites built for one thing: getting people to call you or ask for a quote. Fixed price before we start."),
+    dict(out="en/services/ai-seo/index.html", src="en-ai-seo", base="../../../", home="../../",
+         css="ai-seo.css", fontes=FONTES_AI, cor="#f7f2ea", noindex=True, lang="en", og_alt="LGDigital, digital marketing agency in Lisbon",
+         nome="AI SEO", title="Your Business Recommended by ChatGPT | LGDigital",
+         desc="When your clients ask ChatGPT, Gemini or Google's AI who to call, we work to make you the answer. €1,000 a month. Free AI audit first."),
+
     # SEO Local / top 3 no Google Maps (como a profresults.com/gbp). Abre a
     # partir do botão da /obrigado/.
     dict(out="gbp/index.html", src="gbp", base="../", home="../",
@@ -787,11 +814,37 @@ def jsonld_para(pg, body):
                      % json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in blocos) + "\n"
 
 
+# --------------------------------------------------------------- Idiomas
+# Página portuguesa -> a mesma em inglês. O switch PT/EN do cabeçalho
+# ({{outra}} nas secções) leva à equivalente; sem par, vai para a inicial.
+IDIOMAS = {
+    "": "en/",
+    "servicos/google-ads/": "en/services/google-ads/",
+    "servicos/meta-ads/": "en/services/meta-ads/",
+    "servicos/seo-local/": "en/services/local-seo/",
+    "servicos/seo/": "en/services/seo/",
+    "servicos/ai-seo/": "en/services/ai-seo/",
+    "servicos/website/": "en/services/website/",
+}
+
+
+def outra_lingua(pg):
+    """Caminho, desde a raiz, da página equivalente na outra língua."""
+    aqui = pg["out"].replace("index.html", "")
+    if pg.get("lang") == "en":
+        return next((pt for pt, en in IDIOMAS.items() if en == aqui), "")
+    if aqui == "lisboa/ai-seo/":      # usa o mesmo cabeçalho que a /servicos/ai-seo/
+        aqui = "servicos/ai-seo/"
+    return IDIOMAS.get(aqui, "en/")
+
+
 def hreflang(pg, canonical):
-    """A inicial e a versão inglesa (/en/) apontam uma para a outra; o resto só tem português."""
+    """As páginas com par em IDIOMAS apontam uma para a outra; o resto só tem português."""
     linhas = [("pt-PT", canonical), ("x-default", canonical)]
-    if pg["out"] in ("index.html", "en/index.html"):
-        linhas = [("pt-PT", SITE + "/"), ("en", SITE + "/en/"), ("x-default", SITE + "/")]
+    aqui = pg["out"].replace("index.html", "")
+    pt = outra_lingua(pg) if pg.get("lang") == "en" else aqui
+    if pt in IDIOMAS:
+        linhas = [("pt-PT", SITE + "/" + pt), ("en", SITE + "/" + IDIOMAS[pt]), ("x-default", SITE + "/" + pt)]
     return "".join('<link rel="alternate" hreflang="%s" href="%s">\n' % x for x in linhas)
 
 
@@ -826,6 +879,7 @@ def build_site():
         versao = hashlib.md5((ROOT / "assets/css" / folha).read_bytes()).hexdigest()[:8]
         styles = '<link rel="stylesheet" href="%sassets/css/%s?v=%s">' % (pg["base"], folha, versao)
         corpo = render(pg["src"], pg["base"], pg["home"])
+        corpo = corpo.replace("{{outra}}", (pg["base"] + outra_lingua(pg)) or "./")
         p = ROOT / pg["out"]
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(head_for(pg, styles, pg["base"], jsonld_para(pg, corpo)) + corpo + FOOT,
@@ -864,7 +918,7 @@ def build_standalone():
     for pg in PAGES:
         if pg.get("arquivo"):
             continue
-        pagina = render(pg["src"], "", "#")
+        pagina = render(pg["src"], "", "#").replace("{{outra}}", "#")
         pagina = re.sub(r'src="assets/img/([^"]+)"',
                       lambda m: 'src="%s"' % inline_data("assets/img/" + m.group(1)), pagina)
         pagina = re.sub(r'href="(hvac|pp|tc|hvac-obrigado)/"', 'href="#"', pagina)

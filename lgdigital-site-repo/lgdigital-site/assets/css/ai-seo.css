@@ -320,3 +320,14 @@ dialog::backdrop { background: rgba(11,11,10,.4); backdrop-filter: blur(6px); -w
   * { animation: none !important; transition: none !important; }
   .rv { opacity: 1; transform: none; }
 }
+
+/* switch de idioma PT/EN no cabeçalho (como no site.css) */
+.lg-idioma { display: inline-flex; align-items: center; flex: none; height: 36px; padding: 3px; margin-left: auto; margin-right: 10px; border-radius: 999px; background: rgba(11,11,10,.07); }
+.lg-idioma > * { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; height: 30px; padding: 0 9px; border-radius: 999px; font-size: 13px; font-weight: 500; line-height: 1; color: var(--ink); opacity: .65; text-decoration: none; }
+.lg-idioma a:hover { opacity: 1; }
+.lg-idioma [aria-current] { background: #fff; opacity: 1; box-shadow: 0 1px 3px rgba(0,0,0,.16); }
+@media (max-width: 350px) {
+  .top .lg-idioma { margin-right: 6px; }
+  .top .lg-idioma > * { min-width: 28px; padding: 0 6px; }
+  .top .btn { padding: 10px 12px; gap: 6px; }
+}
