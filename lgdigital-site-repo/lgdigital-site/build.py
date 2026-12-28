@@ -223,8 +223,8 @@ PAGES = [
          desc="Fast, clear websites built for one thing: getting people to call you or ask for a quote. Fixed price before we start."),
     dict(out="en/services/ai-seo/index.html", src="en-ai-seo", base="../../../", home="../../",
          css="ai-seo.css", fontes=FONTES_AI, cor="#f7f2ea", noindex=True, lang="en", og_alt="LGDigital, digital marketing agency in Lisbon",
-         nome="AI SEO", title="Your Business Recommended by ChatGPT | LGDigital",
-         desc="When your clients ask ChatGPT, Gemini or Google's AI who to call, we work to make you the answer. €1,000 a month. Free AI audit first."),
+         nome="AI SEO", title="Get Your Business Recommended by ChatGPT | LGDigital",
+         desc="When your clients ask ChatGPT, Gemini or Google's AI who to call, we work to make you the answer. €1,000 a month. Free AI check first."),
 
     # SEO Local / top 3 no Google Maps (como a profresults.com/gbp). Abre a
     # partir do botão da /obrigado/.
