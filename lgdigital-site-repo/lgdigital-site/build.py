@@ -189,7 +189,7 @@ PAGES = [
     # A inicial de captação de emails (src/landing-page) fica guardada no src.
     dict(out="index.html", src="inicio", base="", home="", body="tema-home",
          nome="Início", head=PESSOA_SO_LD,
-         title="MELHOR Agência de Marketing Digital em Lisboa | LGDigital | Estás à procura de uma agência de marketing digital para Meta Ads, Google Ads ou SEO local? Colocamos a tua empresa no topo do Google",
+         title="LGDigital | Marketing Digital para Empresas de Serviços",
          desc="Agência de marketing digital em Lisboa. Mais clientes para a tua empresa de serviços com SEO, SEO local, AI SEO, Google Ads e Meta Ads, sem depender do passa-palavra."),
 
     # Versão inglesa da inicial (25/12/2026). Fonte: src/en, secção a secção
@@ -282,7 +282,7 @@ PAGES = [
     dict(out="lisboa/index.html", src="lisboa", base="../", home="../",
          body="tema-landing", css="landing.css", fontes=FONTES_GBP, cor="#EFEBE5",
          nome="Lisboa",
-         title="MELHOR Agência de Marketing Digital em Lisboa - Estás à procura de uma agência de marketing digital perto de ti para SEO, SEO local, AI SEO, Google Ads ou Meta Ads? A LGDigital põe a tua empresa no topo do Google",
+         title="Agência de Marketing Digital em Lisboa | LGDigital",
          desc="A LGDigital é uma agência de marketing digital em Lisboa: SEO, SEO local, Google Ads, Meta Ads e AI SEO. Feito por nós, sem fidelização."),
 
     # Página-prova de SEO (como a profresults.com/hardest-working-seo-expert-amsterdam)
@@ -878,6 +878,10 @@ def head_for(pg, styles, base, jsonld=""):
         bodyclass=(' class="%s"' % pg["body"]) if pg.get("body") else "")
 
 
+LINK_MELHOR = ('      <a href="%smelhor-agencia-de-marketing-digital-lisboa/">'
+               'Melhor agência de marketing digital em Lisboa</a>\n')
+
+
 def build_site():
     for pg in PAGES:
         if pg.get("arquivo"):           # fora do ar (o src fica guardado)
@@ -890,6 +894,8 @@ def build_site():
         styles = '<link rel="stylesheet" href="%sassets/css/%s?v=%s">' % (pg["base"], folha, versao)
         corpo = render(pg["src"], pg["base"], pg["home"])
         corpo = corpo.replace("{{outra}}", (pg["base"] + outra_lingua(pg)) or "./")
+        # rodapé das landing pages: o link para a página "melhor agência" só sai em /lisboa/
+        corpo = corpo.replace("<!-- link-melhor-agencia -->\n", LINK_MELHOR % pg["base"] if pg["out"].startswith("lisboa/") else "")
         for de, para in pg.get("trocas", ()):
             assert corpo.count(de) == 1, (pg["out"], de)
             corpo = corpo.replace(de, para)
