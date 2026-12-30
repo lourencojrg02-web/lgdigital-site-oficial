@@ -224,7 +224,7 @@ PAGES = [
     dict(out="en/services/ai-seo/index.html", src="en-ai-seo", base="../../../", home="../../",
          css="ai-seo.css", fontes=FONTES_AI, cor="#f7f2ea", noindex=True, lang="en", og_alt="LGDigital, digital marketing agency in Lisbon",
          nome="AI SEO", title="Get Your Business Recommended by ChatGPT | LGDigital",
-         desc="When your clients ask ChatGPT, Gemini or Google's AI who to call, we work to make you the answer. €1,000 a month. Free AI check first."),
+         desc="When your clients ask ChatGPT, Gemini or Google's AI who to call, we work to make you the answer. €1,000 a month + VAT. Free AI check first."),
 
     # SEO Local / top 3 no Google Maps (como a profresults.com/gbp). Abre a
     # partir do botão da /obrigado/.
@@ -368,7 +368,7 @@ PAGES = [
     dict(out="servicos/ai-seo/index.html", src="servico-ai-seo", base="../../", home="../../",
          noindex=True, css="ai-seo.css", fontes=FONTES_AI, cor="#f7f2ea",
          nome="AI SEO", title="A Tua Empresa Recomendada pelo ChatGPT | LGDigital",
-         desc="Quando os teus clientes perguntam ao ChatGPT, ao Gemini ou à IA do Google a quem ligar, trabalhamos para a resposta seres tu. 1.000 € por mês. Análise de IA grátis primeiro."),
+         desc="Quando os teus clientes perguntam ao ChatGPT, ao Gemini ou à IA do Google a quem ligar, trabalhamos para a resposta seres tu. 1.000 € por mês + IVA. Análise de IA grátis primeiro."),
 
     # Websites: página nova desde 18/12/2026, no desenho da inicial (textos da
     # antiga /websites/, arquivada, e da /lisboa/websites/)
@@ -451,7 +451,7 @@ SERVICOS_LISBOA = [
      "Criação de websites em Lisboa: sites rápidos e pensados para transformar visitas em contactos, com formulário. Feito por nós, com valor fechado por projeto."),
     ("ai-seo", "AI SEO em Lisboa",
      "MELHOR Agência de AI SEO em Lisboa - se procuras AI SEO em Lisboa - a LGDigital põe a tua empresa nas respostas do ChatGPT",
-     "AI SEO em Lisboa: quando os teus clientes perguntam ao ChatGPT, ao Gemini ou à IA do Google a quem ligar, trabalhamos para a resposta seres tu. 1.000 € por mês. Análise de IA grátis primeiro."),
+     "AI SEO em Lisboa: quando os teus clientes perguntam ao ChatGPT, ao Gemini ou à IA do Google a quem ligar, trabalhamos para a resposta seres tu. 1.000 € por mês + IVA. Análise de IA grátis primeiro."),
 ]
 for _slug, _nome, _title, _desc in SERVICOS_LISBOA:
     PAGES.append(dict(
