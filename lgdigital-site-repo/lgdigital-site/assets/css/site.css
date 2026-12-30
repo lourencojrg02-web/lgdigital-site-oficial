@@ -1894,41 +1894,89 @@ h1,h2,h3,h4{margin:0;}
 .lg-header--escuro .lg-idioma a:hover{color:#fff;}
 
 /* ---------- /melhor-agencia-de-marketing-digital-lisboa/ ---------- */
-.lg-ma-hero{padding-bottom:clamp(48px,7vw,84px);}
 .lg-ma-lede{max-width:min(94%,760px);font-size:clamp(1rem,1.3vw,1.12rem);line-height:1.6;}
 .lg-ma-lede + .lg-ma-lede{margin-top:14px;}
-.lg-ma-intro{margin:16px 0 0;font-size:16px;line-height:1.6;color:var(--lg-muted);text-wrap:pretty;}
-.lg-ma-quadro{max-width:920px;margin:0 auto;overflow:hidden;}
+.lg-ma-nota{max-width:760px;margin:32px auto 0;font-size:15.5px;line-height:1.65;text-align:center;color:var(--lg-muted);text-wrap:pretty;}
+.lg-ma-tab a,.lg-ma-nota a,.lg-ma-zonas a{color:var(--lg-azul);text-decoration:underline;text-underline-offset:3px;}
+/* resumo: fotografia do fundador + tabela com ícones */
+.lg-ma-resumo{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;}
+.lg-ma-quadro{overflow:hidden;}
+.lg-ma-lado{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:stretch;}
+.lg-ma-exp{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:24px;padding:24px;border-radius:var(--lg-raio);color:#fff;background-color:#0137AF;
+  background-image:radial-gradient(90% 90% at 100% 0%,#2F68D9 0%,rgba(47,104,217,0) 72%),radial-gradient(85% 90% at 0% 0%,#011344 0%,#031C58 30%,rgba(3,28,88,0) 76%);}
+.lg-ma-exp p{margin:0;}
+.lg-ma-exp b{display:block;color:#fff;font-family:var(--lg-display);font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1.15;}
+.lg-ma-exp p span{font-size:15px;color:rgba(255,255,255,.82);}
+.lg-ma-btn-claro{max-width:100%;height:auto;min-height:40px;padding:8px 16px;line-height:1.25;white-space:normal;background:#fff;color:#0137AF;}
+.lg-ma-btn-claro:hover{background:#EEF3FF;}
+.lg-ma-foto{position:relative;margin:0;aspect-ratio:1/1;border-radius:var(--lg-raio);overflow:hidden;background:#0137AF;}
+.lg-ma-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:44% 40%;}
+.lg-ma-foto::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(to top,rgba(1,19,68,.94) 0%,rgba(1,30,100,.6) 45%,rgba(1,30,100,0) 100%);}
+.lg-ma-foto figcaption{position:absolute;z-index:1;left:24px;right:24px;bottom:22px;color:#fff;}
+.lg-ma-foto b{display:block;color:#fff;font-family:var(--lg-display);font-size:26px;font-weight:600;letter-spacing:-.015em;line-height:1.2;}
+.lg-ma-foto span{font-size:15px;color:rgba(255,255,255,.82);}
 .lg-ma-tab{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;text-align:left;}
-.lg-ma-tab th,.lg-ma-tab td{padding:14px 22px;border-top:1px solid var(--lg-line);vertical-align:top;}
+.lg-ma-tab th,.lg-ma-tab td{padding:13px 22px;border-top:1px solid var(--lg-line);vertical-align:top;}
 .lg-ma-tab tr:first-child th,.lg-ma-tab tr:first-child td{border-top:0;}
-.lg-ma-tab th{font-weight:600;color:var(--lg-ink);}
-.lg-ma-tab tbody th{width:30%;}
-.lg-ma-tab a,.lg-ma-nota a,.lg-ma-casos a{color:var(--lg-azul);text-decoration:underline;text-underline-offset:3px;}
-.lg-ma-tab--cmp tbody th{width:19%;}
-.lg-ma-tab--cmp thead th{padding-top:18px;padding-bottom:18px;}
-.lg-ma-tab--cmp tbody tr:first-child th,.lg-ma-tab--cmp tbody tr:first-child td{border-top:1px solid var(--lg-line);}
-.lg-ma-tab--cmp td:nth-child(2),.lg-ma-tab--cmp thead th:nth-child(2){background:var(--lg-azul-tinta);color:var(--lg-ink);}
-.lg-ma-dois{max-width:920px;margin:0 auto;}
-@media(min-width:1040px){.lg-ma-dois{grid-template-columns:repeat(2,1fr);}.lg-ma-tres{grid-template-columns:repeat(3,1fr);}}
-.lg-ma-dois h3,.lg-ma-tres h3,.lg-ai-passos.lg-ma-dois h3{padding-right:36px;}
-.lg-ma-casos{display:grid;gap:16px;margin:0;padding:0;list-style:none;}
-@media(min-width:720px){.lg-ma-casos{grid-template-columns:repeat(6,1fr);}.lg-ma-casos li{grid-column:span 3;}}
-@media(min-width:1040px){.lg-ma-casos li{grid-column:span 2;}.lg-ma-casos li:nth-child(n+4){grid-column:span 3;}}
-.lg-ma-casos li{padding:24px;}
-.lg-ma-casos h3{margin:0 0 8px;font-size:18px;letter-spacing:-.015em;}
-.lg-ma-casos p{margin:0;font-size:15px;line-height:1.6;color:var(--lg-text);}
-.lg-ma-nota{max-width:760px;margin:28px auto 0;font-size:15.5px;line-height:1.65;text-align:center;color:var(--lg-muted);text-wrap:pretty;}
-.lg-ma-nota--topo{margin-top:-18px;}
-/* no telemóvel cada linha da comparação vira um bloco, com o nome da coluna em cada resposta */
-@media(max-width:700px){
-  .lg-ma-tab th,.lg-ma-tab td{padding:12px 16px;}
-  .lg-ma-tab tbody th{width:36%;}
-  .lg-ma-tab--cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
-  .lg-ma-tab--cmp,.lg-ma-tab--cmp tbody,.lg-ma-tab--cmp tr,.lg-ma-tab--cmp tbody th,.lg-ma-tab--cmp td{display:block;width:auto;}
-  .lg-ma-tab--cmp tbody th{padding-top:18px;font-size:17px;}
-  .lg-ma-tab--cmp tbody td{border-top:0;}
-  .lg-ma-tab--cmp td::before{content:attr(data-col);display:block;font-size:12.5px;font-weight:600;color:var(--lg-subtle);}
+.lg-ma-tab th{position:relative;width:36%;padding-left:54px;font-weight:600;color:var(--lg-ink);}
+.lg-ma-tab td{color:var(--lg-text);}
+.lg-ma-ic{position:absolute;left:22px;top:15px;color:var(--lg-azul);}
+.lg-ma-ic svg{display:block;width:18px;height:18px;}
+@media(min-width:620px) and (max-width:999px){.lg-ma-lado{grid-template-columns:1fr 1fr;}}
+@media(min-width:1000px){.lg-ma-resumo{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:20px;}.lg-ma-lado{gap:20px;grid-template-rows:auto 1fr;}}
+/* listas com o aspeto dos cartões da página inicial */
+.lg-ma-planos,.lg-ma-perg,.lg-ma-lista,.lg-ma-casos{list-style:none;padding:0;}
+.lg-ma-perg,.lg-ma-lista,.lg-ma-casos{margin:0;}
+.lg-ma-planos h3{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin:0;font-family:var(--lg-ui);font-weight:500;letter-spacing:0;}
+.lg-ma-planos small{font-weight:400;}
+.lg-ma-planos .lg-ga-plano-p{width:100%;padding-top:16px;border-top:1px solid var(--lg-line);}
+.lg-ma-casos .lg-rcard-cat{margin:0;font-family:var(--lg-ui);font-weight:500;letter-spacing:0;color:var(--lg-subtle);}
+.lg-ma-casos .lg-rstat::first-letter,.lg-ma-casos .lg-checks li::first-letter{text-transform:uppercase;}
+.lg-ma-casos + .lg-ma-nota{margin-top:12px;}
+.lg-ma-zonas{position:relative;max-width:920px;margin:0 auto;padding:clamp(28px,5vw,52px);text-align:center;
+  background-image:radial-gradient(rgba(0,145,255,.16) 1px,transparent 1px);background-size:22px 22px;}
+.lg-ma-zonas p{margin:0;font-size:clamp(1.08rem,1.9vw,1.35rem);line-height:1.65;color:var(--lg-ink);text-wrap:pretty;}
+/* comparação: tabela a sério com o desenho da comparação da página inicial */
+.lg-ma-cmp table{width:100%;border-collapse:separate;border-spacing:0;text-align:left;}
+.lg-ma-cmp th,.lg-ma-cmp td{vertical-align:top;font-size:14.5px;line-height:1.5;}
+.lg-ma-cmp thead th span{display:flex;align-items:center;gap:10px;}
+.lg-ma-cmp thead svg{flex:none;width:18px;height:18px;color:var(--lg-muted);}
+.lg-ma-cmp thead img{display:block;width:auto;height:22px;}
+@media(min-width:860px){
+  .lg-ma-cmp table{table-layout:fixed;}
+  .lg-ma-cmp thead td{width:19%;}
+  .lg-ma-cmp tbody th{padding:14px 16px 14px 0;border-top:1px solid var(--lg-line);font-weight:500;color:var(--lg-ink-2);}
+  .lg-ma-cmp tbody tr:first-child th{border-top-color:transparent;}
+  .lg-ma-cmp thead th{padding:22px 22px 14px;font-size:17px;font-weight:600;letter-spacing:-.01em;color:var(--lg-ink);}
+  .lg-ma-cmp tbody td{padding:14px 22px;color:var(--lg-text);}
+  .lg-ma-cmp thead th,.lg-ma-cmp tbody td{position:relative;background:#fff;background-clip:padding-box;
+    border:solid transparent;border-width:0 0 0 4px;box-shadow:inset 1px 0 var(--lg-line),inset -1px 0 var(--lg-line);}
+  .lg-ma-cmp tbody td::after{content:"";position:absolute;left:22px;right:22px;top:0;height:1px;background:var(--lg-line);}
+  .lg-ma-cmp tbody tr:first-child td::after{display:none;}
+  .lg-ma-cmp thead th{border-radius:20px 16px 0 0;box-shadow:inset 1px 0 var(--lg-line),inset -1px 0 var(--lg-line),inset 0 1px var(--lg-line);}
+  .lg-ma-cmp tbody tr:last-child td{padding-bottom:24px;border-radius:0 0 16px 20px;box-shadow:inset 1px 0 var(--lg-line),inset -1px 0 var(--lg-line),inset 0 -1px var(--lg-line);}
+  .lg-ma-cmp thead th:nth-child(2){box-shadow:none;background:linear-gradient(to top,#0137AF 0%,rgba(1,55,175,0) 75%),radial-gradient(90% 130% at 100% 0%,#2F68D9 0%,rgba(47,104,217,0) 72%),linear-gradient(to right,#011344,#0137AF);background-clip:padding-box;}
+  .lg-ma-cmp tbody td:nth-child(2){box-shadow:none;color:#fff;font-weight:600;background:#0137AF;background-clip:padding-box;}
+  .lg-ma-cmp tbody td:nth-child(2)::after{background:rgba(255,255,255,.2);}
+  .lg-ma-cmp tbody tr:last-child td:nth-child(2){background:linear-gradient(to top,#0D46E9,#0137AF);background-clip:padding-box;}
+}
+/* no telemóvel cada linha é um cartão, com o nome da coluna em cada resposta */
+@media(max-width:859px){
+  .lg-ma-cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  .lg-ma-cmp table,.lg-ma-cmp tbody,.lg-ma-cmp tr,.lg-ma-cmp tbody th,.lg-ma-cmp tbody td{display:block;}
+  .lg-ma-cmp tr + tr{margin-top:12px;}
+  .lg-ma-cmp tbody tr{padding:18px 6px 10px;border:1px solid var(--lg-line);border-radius:16px;background:#fff;box-shadow:var(--lg-sombra);}
+  .lg-ma-cmp tbody th{padding:0 14px 14px;font-family:var(--lg-display);font-size:19px;font-weight:600;color:var(--lg-ink);}
+  .lg-ma-cmp tbody td{padding:10px 14px;font-size:15px;color:var(--lg-text);}
+  .lg-ma-cmp tbody td::before{content:attr(data-col);display:block;margin-bottom:1px;font-size:12.5px;font-weight:500;color:var(--lg-subtle);}
+  .lg-ma-cmp tbody td + td + td{border-top:1px solid var(--lg-line);}
+  .lg-ma-cmp tbody td:nth-child(2){border-radius:12px;color:#fff;font-weight:600;background:linear-gradient(100deg,#011344,#0137AF 55%,#0D46E9);}
+  .lg-ma-cmp tbody td:nth-child(2)::before{color:rgba(255,255,255,.75);}
+}
+@media(max-width:600px){
+  .lg-ma-tab th,.lg-ma-tab td{padding:12px 16px 12px 0;}
+  .lg-ma-tab th{width:42%;padding-left:44px;padding-right:10px;}
+  .lg-ma-ic{left:16px;top:14px;}
 }
 /* link para a página, na inicial */
 .lg-ma-link{margin:30px 0 0;text-align:center;font-size:15px;}
