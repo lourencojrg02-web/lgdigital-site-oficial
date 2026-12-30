@@ -297,6 +297,16 @@ PAGES = [
                         "Lourenço Gaspar foi apelidado de “o especialista de SEO mais dedicado em Lisboa”. Aqui está a prova.",
                         "2026-11-11")),
 
+    # Melhor agência de marketing digital em Lisboa (30/12/2026). "trocas" muda
+    # só nesta página: o título da secção de agendar e, no rodapé, o link para
+    # ela própria (o Lourenço pediu para não repetir a expressão).
+    dict(out="melhor-agencia-de-marketing-digital-lisboa/index.html", src="melhor-agencia-lisboa", base="../", home="../", body="tema-home",
+         nome="Agência de marketing digital em Lisboa",
+         title="Melhor Agência de Marketing Digital em Lisboa | LGDigital",
+         desc="Agência de marketing digital em Lisboa com gestão desde 297 €/mês com IVA, sem fidelização e contas em teu nome. Google Ads, Meta Ads, SEO e AI SEO.",
+         trocas=[('<h2 class="lg-h2">Marca uma chamada</h2>', '<h2 class="lg-h2">Agenda a tua chamada estratégica gratuita.</h2>'),
+                 ('        <a href="../melhor-agencia-de-marketing-digital-lisboa/">Melhor agência de marketing digital em Lisboa</a>\n', "")]),
+
     # Contactos: informações do negócio (NAP), email, chamada, redes e mapa
     # Newsletter: inscrição por email (24/12/2026)
     dict(out="newsletter/index.html", src="newsletter", base="../", home="../",
@@ -777,7 +787,7 @@ def jsonld_para(pg, body):
     elif pg.get("lang") != "en":   # a versão inglesa só leva o FAQ (os outros dados são em português)
         # páginas locais (/lisboa/ e /lisboa/<zona ou serviço>/): a mesma empresa,
         # com a zona que a página serve em areaServed
-        if pg["out"].startswith(("lisboa/", "contactos/")):
+        if pg["out"].startswith(("lisboa/", "contactos/", "melhor-agencia-de-")):
             blocos.append(organizacao(pg["desc"], pg.get("zona", "Lisboa" if pg["out"].startswith("lisboa/") else None)))
         trilho = [{"@type": "ListItem", "position": 1, "name": "Início", "item": SITE + "/"}]
         if pg.get("pai"):                       # ex.: ("Artigos", "artigos/")
@@ -880,6 +890,10 @@ def build_site():
         styles = '<link rel="stylesheet" href="%sassets/css/%s?v=%s">' % (pg["base"], folha, versao)
         corpo = render(pg["src"], pg["base"], pg["home"])
         corpo = corpo.replace("{{outra}}", (pg["base"] + outra_lingua(pg)) or "./")
+        for de, para in pg.get("trocas", ()):
+            assert corpo.count(de) == 1, (pg["out"], de)
+            corpo = corpo.replace(de, para)
+
         p = ROOT / pg["out"]
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(head_for(pg, styles, pg["base"], jsonld_para(pg, corpo)) + corpo + FOOT,

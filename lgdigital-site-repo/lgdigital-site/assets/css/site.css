@@ -1892,3 +1892,44 @@ h1,h2,h3,h4{margin:0;}
 .lg-header--escuro .lg-idioma{background:rgba(255,255,255,.12);}
 .lg-header--escuro .lg-idioma a{color:rgba(255,255,255,.72);}
 .lg-header--escuro .lg-idioma a:hover{color:#fff;}
+
+/* ---------- /melhor-agencia-de-marketing-digital-lisboa/ ---------- */
+.lg-ma-hero{padding-bottom:clamp(48px,7vw,84px);}
+.lg-ma-lede{max-width:min(94%,760px);font-size:clamp(1rem,1.3vw,1.12rem);line-height:1.6;}
+.lg-ma-lede + .lg-ma-lede{margin-top:14px;}
+.lg-ma-intro{margin:16px 0 0;font-size:16px;line-height:1.6;color:var(--lg-muted);text-wrap:pretty;}
+.lg-ma-quadro{max-width:920px;margin:0 auto;overflow:hidden;}
+.lg-ma-tab{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;text-align:left;}
+.lg-ma-tab th,.lg-ma-tab td{padding:14px 22px;border-top:1px solid var(--lg-line);vertical-align:top;}
+.lg-ma-tab tr:first-child th,.lg-ma-tab tr:first-child td{border-top:0;}
+.lg-ma-tab th{font-weight:600;color:var(--lg-ink);}
+.lg-ma-tab tbody th{width:30%;}
+.lg-ma-tab a,.lg-ma-nota a,.lg-ma-casos a{color:var(--lg-azul);text-decoration:underline;text-underline-offset:3px;}
+.lg-ma-tab--cmp tbody th{width:19%;}
+.lg-ma-tab--cmp thead th{padding-top:18px;padding-bottom:18px;}
+.lg-ma-tab--cmp tbody tr:first-child th,.lg-ma-tab--cmp tbody tr:first-child td{border-top:1px solid var(--lg-line);}
+.lg-ma-tab--cmp td:nth-child(2),.lg-ma-tab--cmp thead th:nth-child(2){background:var(--lg-azul-tinta);color:var(--lg-ink);}
+.lg-ma-dois{max-width:920px;margin:0 auto;}
+@media(min-width:1040px){.lg-ma-dois{grid-template-columns:repeat(2,1fr);}.lg-ma-tres{grid-template-columns:repeat(3,1fr);}}
+.lg-ma-dois h3,.lg-ma-tres h3,.lg-ai-passos.lg-ma-dois h3{padding-right:36px;}
+.lg-ma-casos{display:grid;gap:16px;margin:0;padding:0;list-style:none;}
+@media(min-width:720px){.lg-ma-casos{grid-template-columns:repeat(6,1fr);}.lg-ma-casos li{grid-column:span 3;}}
+@media(min-width:1040px){.lg-ma-casos li{grid-column:span 2;}.lg-ma-casos li:nth-child(n+4){grid-column:span 3;}}
+.lg-ma-casos li{padding:24px;}
+.lg-ma-casos h3{margin:0 0 8px;font-size:18px;letter-spacing:-.015em;}
+.lg-ma-casos p{margin:0;font-size:15px;line-height:1.6;color:var(--lg-text);}
+.lg-ma-nota{max-width:760px;margin:28px auto 0;font-size:15.5px;line-height:1.65;text-align:center;color:var(--lg-muted);text-wrap:pretty;}
+.lg-ma-nota--topo{margin-top:-18px;}
+/* no telemóvel cada linha da comparação vira um bloco, com o nome da coluna em cada resposta */
+@media(max-width:700px){
+  .lg-ma-tab th,.lg-ma-tab td{padding:12px 16px;}
+  .lg-ma-tab tbody th{width:36%;}
+  .lg-ma-tab--cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  .lg-ma-tab--cmp,.lg-ma-tab--cmp tbody,.lg-ma-tab--cmp tr,.lg-ma-tab--cmp tbody th,.lg-ma-tab--cmp td{display:block;width:auto;}
+  .lg-ma-tab--cmp tbody th{padding-top:18px;font-size:17px;}
+  .lg-ma-tab--cmp tbody td{border-top:0;}
+  .lg-ma-tab--cmp td::before{content:attr(data-col);display:block;font-size:12.5px;font-weight:600;color:var(--lg-subtle);}
+}
+/* link para a página, na inicial */
+.lg-ma-link{margin:30px 0 0;text-align:center;font-size:15px;}
+.lg-ma-link a{color:var(--lg-azul);text-decoration:underline;text-underline-offset:3px;}

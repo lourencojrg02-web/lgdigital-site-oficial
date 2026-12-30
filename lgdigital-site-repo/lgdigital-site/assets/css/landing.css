@@ -765,3 +765,7 @@ article.lx-serv:hover{transform:none;box-shadow:none;}
   .gbp-q-grelha{grid-template-columns:1fr;}
   .gbp-q-seguinte{flex:1;}
 }
+
+/* /lisboa/: link para a página "melhor agência" */
+.lx-melhor{margin:32px 0 0;text-align:center;font-size:16px;}
+.lx-melhor a{color:inherit;text-decoration:underline;text-underline-offset:3px;}
